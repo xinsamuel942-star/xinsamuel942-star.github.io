@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法语专八备考工作台 · 总入口</title>
+<style>
+  :root{
+    --pink:#FFBFD4; --blue:#4096FF; --purple:#9254DE; --orange:#FF9843; --green:#52C41A;
+    --tx:#2f2b2e; --mut:#9a8f96; --line:#f4dfe7; --bg:#FFF8FB; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--tx); line-height:1.6;
+    padding:40px 20px; min-height:100vh;
+  }
+  .wrap{max-width:1000px;margin:0 auto}
+  .hero{text-align:center;margin-bottom:44px}
+  .badge{
+    display:inline-block;background:var(--pink);color:#7a2745;font-size:12px;font-weight:600;
+    padding:4px 14px;border-radius:999px;letter-spacing:1px;margin-bottom:16px;
+  }
+  .hero h1{font-size:30px;font-weight:700;letter-spacing:1px;margin-bottom:10px}
+  .hero p{color:var(--mut);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:16px;
+    padding:26px 24px;text-decoration:none;color:inherit;display:flex;gap:18px;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(242,143,175,.18);border-color:var(--pink)}
+  .icon{
+    flex:0 0 52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    background:var(--pink);
+  }
+  .card:nth-child(2) .icon{background:#dbeaff}
+  .card:nth-child(3) .icon{background:#ece0fb}
+  .card:nth-child(4) .icon{background:#ffe4cf}
+  .icon svg{width:28px;height:28px}
+  .body h2{font-size:17px;font-weight:600;margin-bottom:6px}
+  .body .en{font-size:11px;color:var(--mut);letter-spacing:.5px;text-transform:uppercase;margin-bottom:10px}
+  .body p{font-size:13px;color:var(--mut)}
+  .arrow{margin-left:auto;align-self:center;color:var(--mut);font-size:20px;flex:0 0 auto}
+  .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:40px;line-height:1.9}
+  @media(max-width:680px){
+    .grid{grid-template-columns:1fr}
+    .hero h1{font-size:24px}
+    body{padding:28px 16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">TFS-8 · 一站式备考</span>
+    <h1>法语专八备考工作台</h1>
+    <p>四个专属工作台，真题、词汇、语法全覆盖 · 数据自动保存在本机浏览器</p>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="exam.html">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c23b67" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h2>真题备考每日计划</h2>
+        <div class="en">Exam planner</div>
+        <p>真题分模块训练 + 每日计划 + 听写发音，冲刺 2027-03-20</p>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="card" href="vocab.html">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2f6fd0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/>
+          <path d="M8 7h8M8 11h8"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h2>单词 · 动词变位 · 深度考点</h2>
+        <div class="en">Vocabulary &amp; conjugations</div>
+        <p>318 词 / 34 动词 / 25 第三组动词 / 语法考点深度精讲</p>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="card" href="grammar-cornell.html">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7b3fb8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M3 10h6"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h2>语法全体系 · 康奈尔版</h2>
+        <div class="en">Grammar · Cornell method</div>
+        <p>27 张卡片五大类，康奈尔三栏笔记 + 错题归因 + 随机刷题</p>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="card" href="grammar-system.html">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#c96a1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/>
+        </svg>
+      </div>
+      <div class="body">
+        <h2>语法全体系 · 总览版</h2>
+        <div class="en">Grammar · overview</div>
+        <p>31 张卡片九段结构，双维筛选 + 辨析对比 + 掌握度追踪</p>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+  </div>
+
+  <div class="foot">
+    所有进度与笔记仅保存在你自己的浏览器中，不会上传到服务器。<br>
+    换设备或清理浏览器数据前，请在各工作台的「数据管理」中导出备份。
+  </div>
+</div>
+</body>
+</html>

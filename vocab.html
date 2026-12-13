@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>法语专八单词 · 动词变位 · 语法考点深度工作台</title>
+<style>
+:root{
+  --pink:#FFBFD4; --pinkL:#FFE6EF; --pinkXL:#FFF5F9;
+  --white:#fff; --green:#52C41A; --orange:#FF9843; --red:#F86C6B; --blue:#4096FF;
+  --tx:#2f2b2e; --mut:#9a8f96; --line:#f4dfe7;
+  --sh:0 6px 22px rgba(255,150,185,.18);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  background:linear-gradient(135deg,#FFF5F9 0%,#FFE9F1 100%);color:var(--tx);font-size:14px;line-height:1.6;
+}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#f5c7d8;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* 布局 */
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:236px;flex:none;position:fixed;inset:0 auto 0 0;z-index:60;
+  background:linear-gradient(170deg,#FFD3E1 0%,#FFBFD4 45%,#FFC9DA 100%);
+  padding:22px 14px;display:flex;flex-direction:column;overflow-y:auto;
+  box-shadow:4px 0 24px rgba(240,150,185,.18);
+}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.logo .mark{width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:21px;box-shadow:var(--sh)}
+.logo h1{font-size:15px;font-weight:800;line-height:1.3;color:#7d3a55}
+.logo small{display:block;font-size:11px;font-weight:500;color:#a35a76;margin-top:2px}
+.navgrp{font-size:11px;font-weight:700;color:#b4607f;padding:12px 10px 6px;letter-spacing:1px}
+.navitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin-bottom:3px;color:#6e3b50;font-weight:600;font-size:13px;transition:.18s;width:100%;text-align:left}
+.navitem:hover{background:rgba(255,255,255,.45)}
+.navitem.on{background:#fff;color:#d0447a;box-shadow:var(--sh)}
+.navitem .ic{width:22px;text-align:center;font-size:15px}
+.navitem .num{margin-left:auto;font-size:10px;background:rgba(255,255,255,.6);padding:1px 6px;border-radius:8px;color:#a34770}
+.sidefoot{margin-top:auto;padding:14px 8px 4px;font-size:11px;color:#a25270;border-top:1px solid rgba(255,255,255,.6)}
+
+.main{margin-left:236px;flex:1;min-width:0;padding:0 26px 60px;max-width:1500px}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:16px 0 14px;background:linear-gradient(180deg,#FFF5F9 75%,rgba(255,245,249,0));backdrop-filter:blur(4px)}
+.topbar h2{font-size:20px;font-weight:800;color:#5d2f44}
+.topbar .sub{font-size:12px;color:var(--mut);margin-left:4px}
+.spacer{flex:1}
+.btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:12px;font-weight:600;color:#9d5477;transition:.15s}
+.btn:hover{border-color:var(--pink);background:var(--pinkXL)}
+.btn.pri{background:var(--pink);color:#7d3a55;border-color:var(--pink)}
+.btn.sm{padding:4px 9px;font-size:11px;border-radius:8px}
+.menuBtn{display:none;font-size:20px;padding:4px 8px}
+
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);border:1px solid #FFF0F5}
+.card h3{font-size:15px;font-weight:800;margin-bottom:12px;color:#5d2f44;display:flex;align-items:center;gap:7px}
+.card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.muted{color:var(--mut);font-size:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600;background:var(--pinkL);color:#b4507b;margin:2px 4px 2px 0}
+.tag.blue{background:#e9f3ff;color:#2b7bdc}
+.tag.green{background:#ecf9e3;color:#4a9e14}
+.tag.orange{background:#fff1e6;color:#d97726}
+.tag.red{background:#feecec;color:#d95353}
+.tag.gray{background:#f3f1f2;color:#9a8f96}
+
+/* 驾驶舱 */
+.hero{background:linear-gradient(120deg,#fff 0%,#FFF0F6 100%);border-radius:22px;padding:24px 26px;box-shadow:var(--sh);border:1px solid #FFE4EE;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.ring{width:126px;height:126px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .txt b{font-size:27px;color:#d0447a;line-height:1}
+.ring .txt span{font-size:11px;color:var(--mut)}
+.heroInfo{flex:1;min-width:240px}
+.heroInfo h3{font-size:19px;color:#5d2f44;margin-bottom:4px}
+.heroInfo .big{font-size:14px;font-weight:700;color:#d0447a;margin:8px 0}
+.bar{height:9px;border-radius:9px;background:#FBE4ED;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#FF9FC0,#FFBFD4)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#fff;border-radius:15px;padding:14px;text-align:center;box-shadow:var(--sh);border:1px solid #FFF0F5}
+.stat b{display:block;font-size:22px;font-weight:800;color:#d0447a}
+.stat span{font-size:11px;color:var(--mut)}
+.chipbar{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.chip{padding:5px 12px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:600;color:#a35a76;transition:.15s}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#7d3a55}
+.freqRow{display:flex;align-items:center;gap:9px;margin:8px 0;font-size:12px}
+.freqRow .lb{width:64px;color:var(--mut);flex:none}
+.freqRow .tr{flex:1;height:16px;background:#FFF0F5;border-radius:9px;overflow:hidden}
+.freqRow .tr i{display:block;height:100%;background:linear-gradient(90deg,#FFBFD4,#FF9FC0);border-radius:9px}
+.freqRow .n{width:34px;text-align:right;font-weight:700;color:#b4507b}
+.todayItem{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
+.todayItem:last-child{border:none}
+.todayItem .w{font-weight:800;color:#5d2f44;min-width:110px}
+.todayItem .w small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.todayItem .src{margin-left:auto;flex:none}
+
+/* 词汇卡片 */
+.cardHead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.word{font-size:30px;font-weight:800;color:#5d2f44;letter-spacing:.5px}
+.ipa{color:#b4507b;font-size:14px;font-family:"Times New Roman",serif}
+.pos{background:#f3eef7;color:#8a63a8;padding:2px 9px;border-radius:8px;font-size:12px;font-weight:700}
+.layer{margin-top:16px;border-radius:14px;padding:13px 15px;background:var(--pinkXL);border-left:3px solid var(--pink)}
+.layer h4{font-size:12px;font-weight:800;color:#c24f80;margin-bottom:6px;letter-spacing:.5px}
+.exfr{font-size:14px;color:#4a4045;font-weight:600}
+.exzh{font-size:12px;color:var(--mut);margin-top:3px}
+.diffRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.diffBox{background:#fff;border-radius:10px;padding:8px 11px;flex:1;min-width:150px;border:1px solid var(--line)}
+.diffBox b{color:#5d2f44;font-size:13px}
+.diffBox p{font-size:11px;color:var(--mut);margin-top:2px}
+.coll{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:9px;padding:4px 10px;margin:3px 5px 0 0;font-size:13px;color:#b4507b;font-weight:600}
+.markRow{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.mk{flex:1;min-width:110px;padding:10px;border-radius:12px;font-weight:700;font-size:13px;border:1px solid var(--line);background:#fff;transition:.15s}
+.mk.fav.on{background:#FFF3E6;border-color:#FFD0A0;color:#d97726}
+.mk.got.on{background:#EEF9E4;border-color:#BEE6A0;color:#4a9e14}
+.mk.bad.on{background:#FEECEC;border-color:#F9C0C0;color:#d95353}
+.deckNav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+.tbl th{background:var(--pinkL);color:#a34a75;font-weight:700}
+.tbl td:first-child{background:#FFF8FB;color:#a35a76;font-weight:700;white-space:nowrap}
+.tbl tr:hover td{background:#FFF5F9}
+.accordion{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+.accHead{padding:13px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;color:#5d2f44;background:linear-gradient(90deg,#FFF7FA,#fff)}
+.accHead:hover{background:var(--pinkXL)}
+.accHead .ar{margin-left:auto;color:#c98bad;transition:.2s}
+.accBody{padding:0 16px 16px;display:none}
+.acc.open .accBody{display:block}
+.acc.open .ar{transform:rotate(90deg)}
+
+/* 语法层 */
+.glayer{border-radius:14px;padding:14px 16px;margin-bottom:10px;position:relative}
+.glayer.l1{background:#FFF3F8;border:1px solid #FFDCE9}
+.glayer.l2{background:#EAF3FF;border:1px solid #D3E6FF}
+.glayer.l3{background:#FFF4E8;border:1px solid #FFE0C2}
+.glayer.l4{background:#F1FAE9;border:1px solid #DDF0C8}
+.glayer .lab{position:absolute;top:-9px;left:14px;font-size:10px;font-weight:800;padding:2px 9px;border-radius:9px;color:#fff}
+.glayer.l1 .lab{background:var(--pink)}.glayer.l2 .lab{background:var(--blue)}
+.glayer.l3 .lab{background:var(--orange)}.glayer.l4 .lab{background:var(--green)}
+.glayer h5{font-size:13px;color:#5d2f44;margin-bottom:5px}
+.glayer p{font-size:12.5px;color:#584f54}
+.trap{background:#fff;border-radius:9px;padding:8px 11px;margin:6px 0;font-size:12px;border-left:3px solid var(--orange)}
+.quiz{border-top:1px dashed var(--line);padding-top:12px;margin-top:8px}
+.opt{display:block;padding:7px 11px;border:1px solid var(--line);border-radius:9px;margin:5px 0;cursor:pointer;transition:.15s;font-size:13px}
+.opt:hover{border-color:var(--pink);background:var(--pinkXL)}
+.opt.sel{border-color:var(--pink);background:var(--pinkL);font-weight:700}
+.opt.right{background:#EEF9E4;border-color:#BEE6A0;color:#4a9e14}
+.opt.wrong{background:#FEECEC;border-color:#F9C0C0;color:#d95353}
+.exp{background:#fff;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:12px;border-left:3px solid var(--blue);display:none}
+.exp.show{display:block}
+
+/* 热力图 */
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.heatCell{border-radius:13px;padding:12px;color:#fff;cursor:pointer;transition:.15s;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.heatCell:hover{transform:translateY(-2px)}
+.heatCell b{font-size:13px}
+.heatCell small{font-size:11px;opacity:.9}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin:8px 0 16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+
+/* 表单 */
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;outline:none;font-size:13px}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--pink)}
+.searchRow{display:flex;gap:8px;margin-bottom:12px}
+.listItem{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+.listItem .nm{font-weight:800;color:#5d2f44;min-width:96px}
+.listItem .meta{font-size:12px;color:var(--mut);flex:1}
+.testBox{background:linear-gradient(120deg,#fff,#FFF3F8);border-radius:18px;padding:22px;text-align:center;box-shadow:var(--sh);border:1px solid #FFE0EC}
+.testBox .q{font-size:20px;font-weight:800;color:#5d2f44;margin:6px 0 4px}
+.testBox .hint{font-size:12px;color:var(--mut);margin-bottom:14px}
+.testBox input{max-width:260px;text-align:center;font-size:18px;font-weight:700;margin:0 auto}
+.feedback{margin-top:12px;font-size:14px;font-weight:700;min-height:22px}
+.progLine{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:12px}
+.progLine .nm{width:120px;flex:none;font-weight:600}
+.progLine .tr{flex:1;height:14px;background:#FFF0F5;border-radius:9px;overflow:hidden}
+.progLine .tr i{display:block;height:100%;border-radius:9px}
+.progLine .vl{width:70px;text-align:right;font-weight:700;color:#b4507b}
+.queueCard{max-width:640px;margin:0 auto;text-align:center;padding:26px}
+.queueCard .typeTag{margin-bottom:12px}
+
+/* 底部导航 */
+.bottomNav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:70;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(230,140,175,.12)}
+.bottomNav .in{display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.bottomNav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#a35a76;font-weight:600;padding:3px}
+.bottomNav button.on{color:#d0447a}
+.bottomNav button span.ic{font-size:18px}
+.mask{display:none;position:fixed;inset:0;background:rgba(90,40,60,.3);z-index:55}
+
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);background:#5d2f44;color:#fff;padding:10px 20px;border-radius:12px;font-size:13px;z-index:200;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;color:var(--mut);padding:30px;font-size:13px}
+
+@media(max-width:1080px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){
+  .sidebar{transform:translateX(-100%);transition:.25s;width:250px}
+  .sidebar.open{transform:none}
+  .mask.show{display:block}
+  .main{margin-left:0;padding:0 14px 90px}
+  .menuBtn{display:block}
+  .bottomNav{display:block}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .topbar h2{font-size:17px}
+  .hero{padding:18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .word{font-size:25px}
+  #pronBtn{font-size:0;padding:7px 10px}
+  #pronBtn .ic{font-size:15px}
+}
+/* ===== 发音增强：仅新增，不改动原有样式 ===== */
+.sayBtn{display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-left:7px;padding:2px 9px;border-radius:20px;border:1px solid #FFD0DF;background:#FFF0F6;color:#c24f80;font-size:11px;font-weight:700;vertical-align:middle;cursor:pointer;transition:.15s;white-space:nowrap}
+.sayBtn:hover{background:#FFBFD4;color:#7d3a55}
+.sayBtn.slow{background:#EAF3FF;border-color:#CDE3FF;color:#2b7bdc}
+.sayBtn.slow:hover{background:#D6E8FF}
+.pronMask{display:none;position:fixed;inset:0;background:rgba(90,40,60,.35);z-index:110}
+.pronMask.show{display:block}
+.pronPanel{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-47%);width:min(560px,calc(100vw - 28px));max-height:86vh;overflow:auto;background:#fff;border-radius:22px;padding:22px 24px;z-index:111;box-shadow:0 18px 50px rgba(120,50,80,.25);border:1px solid #FFE0EC}
+.pronPanel.show{display:block;transform:translate(-50%,-50%)}
+.pronPanel h3{font-size:17px;color:#5d2f44;margin-bottom:4px}
+.pronClose{position:absolute;top:12px;right:16px;font-size:20px;color:#c98bad;cursor:pointer}
+.pronVoice{font-size:11px;color:#9a8f96;margin-bottom:12px}
+.pronTarget{background:linear-gradient(120deg,#FFF3F8,#FFF9FC);border:1px solid #FFE0EC;border-radius:16px;padding:16px;text-align:center}
+.pronWord{font-size:32px;font-weight:800;color:#5d2f44;word-break:break-word}
+.pronIpa{font-family:"Times New Roman",serif;font-size:17px;color:#b4507b;margin-top:2px}
+.pronBtns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:14px 0 10px}
+.pronPlay{padding:9px 16px;border-radius:13px;background:#FFBFD4;color:#7d3a55;font-weight:800;font-size:13px;cursor:pointer;border:1px solid #FFBFD4}
+.pronPlay:hover{background:#FFA8C7}
+.pronPlay.slow{background:#EAF3FF;border-color:#CDE3FF;color:#2b7bdc}
+.pronPlay.loop{background:#FFF1E6;border-color:#FFD0A0;color:#d97726}
+.pronRate{display:flex;align-items:center;gap:9px;font-size:12px;color:#9a8f96;justify-content:center;margin:4px 0 14px}
+.pronRate input{width:150px}
+.pronStep{border-radius:13px;padding:11px 13px;margin-bottom:9px;font-size:12px;background:#FFF8FB;border-left:3px solid #FFBFD4;color:#584f54}
+.pronStep b{color:#c24f80}
+.pronTip{background:#EAF3FF;border-left:3px solid #4096FF;border-radius:10px;padding:8px 11px;margin:5px 0;font-size:12px;color:#4a5568}
+.pronJudge{display:flex;gap:9px;margin-top:14px}
+.pronJudge button{flex:1;padding:10px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer}
+.pronGood{background:#EEF9E4;border:1px solid #BEE6A0;color:#4a9e14}
+.pronAgain{background:#FFF1E6;border:1px solid #FFD0A0;color:#d97726}
+.pronNext{margin-top:9px;width:100%;padding:9px;border-radius:12px;background:#fff;border:1px solid #f4dfe7;color:#a35a76;font-weight:700;cursor:pointer}
+.pronStat{margin-top:12px;font-size:12px;color:#9a8f96;text-align:center}
+.pronRecent{margin-top:8px;font-size:11px;color:#9a8f96;line-height:1.9}
+.pronMsg{text-align:center;font-size:12px;color:#c24f80;min-height:18px;margin-top:6px}
+.pronStatus{font-weight:800;font-size:13px;margin-bottom:6px}
+.pronPaths{background:#FFF4E8;border:1px solid #FFE0C2;border-radius:10px;padding:9px 11px;font-size:11px;color:#a3673a;margin:6px 0;line-height:1.9}
+.pronVoiceItem{display:block;width:100%;text-align:left;padding:8px 11px;border:1px solid var(--line);border-radius:10px;margin:5px 0;background:#fff;cursor:pointer;font-size:12px;color:#5d2f44}
+.pronVoiceItem:hover{border-color:var(--pink);background:var(--pinkXL)}
+.pronVoiceItem.on{background:#FFF0F6;border-color:var(--pink);font-weight:800;color:#c24f80}
+.pronVoiceItem small{color:#9a8f96;margin-left:6px}
+.sayBtn.tblSay{background:#EAF3FF;border-color:#CDE3FF;color:#2b7bdc;margin:0 0 8px 0}
+.pronAlertWrap{display:none;position:fixed;inset:0;background:rgba(90,40,60,.4);z-index:130;place-items:center}
+.pronAlertWrap.show{display:grid}
+.pronAlert{position:relative;width:min(520px,calc(100vw - 28px));background:#fff;border-radius:20px;padding:24px;box-shadow:0 18px 50px rgba(120,50,80,.25);border:1px solid #FFE0EC}
+.pronAlert h3{font-size:17px;color:#d0447a;margin-bottom:10px}
+.pronAlert p{font-size:13px;color:#584f54;margin:8px 0;line-height:1.8}
+.pronAlert .path{background:#FFF7FA;border-left:3px solid var(--pink);border-radius:8px;padding:7px 10px;font-size:12px}
+.pronAlert .acts{display:flex;gap:9px;margin-top:16px}
+.pronAlert .acts button{flex:1;padding:10px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer}
+.pronAlert .re{background:var(--pink);color:#7d3a55;border:1px solid var(--pink)}
+.pronAlert .ok{background:#fff;border:1px solid var(--line);color:#a35a76}
+body.pron-no-voice .sayBtn{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+body.pron-no-voice .sayBtn:hover{background:inherit;color:inherit}
+.pronFr{display:inline-block}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><div class="mark">📖</div><div><h1>法语专八深度工作台</h1><small>单词 · 变位 · 语法考点</small></div></div>
+    <div class="navgrp">核心学习</div>
+    <button class="navitem on" data-go="dash"><span class="ic">🚀</span>词汇总览驾驶舱</button>
+    <button class="navitem" data-go="words"><span class="ic">🃏</span><span>词汇深度卡片</span><span class="num" id="nWords"></span></button>
+    <button class="navitem" data-go="verbs"><span class="ic">🔀</span>动词变位矩阵</button>
+    <button class="navitem" data-go="grammar"><span class="ic">📐</span>语法考点解析台</button>
+    <button class="navitem" data-go="syn"><span class="ic">⚖️</span>近义辨析训练</button>
+    <div class="navgrp">数据视角</div>
+    <button class="navitem" data-go="heat"><span class="ic">🔥</span>考点热力看板</button>
+    <button class="navitem" data-go="master"><span class="ic">📊</span>我的掌握度</button>
+    <button class="navitem" data-go="book"><span class="ic">📕</span>单词本与生词</button>
+    <button class="navitem" data-go="review"><span class="ic">🔁</span>全局复习队列</button>
+    <div class="navgrp">系统</div>
+    <button class="navitem" data-go="data"><span class="ic">💾</span>数据导入导出</button>
+    <button class="navitem" id="pronNav" onclick="window.openPronPanel&&window.openPronPanel()"><span class="ic">🔊</span>发音自检</button>
+    <div class="sidefoot">目标词库量级：约 3000 词<br>数据仅保存在本机浏览器</div>
+  </aside>
+  <div class="mask" id="mask"></div>
+  <div class="main">
+    <div class="topbar">
+      <button class="menuBtn" id="menuBtn">☰</button>
+      <h2 id="pageTitle">词汇总览驾驶舱</h2><span class="sub" id="pageSub"></span>
+      <div class="spacer"></div>
+      <button class="btn" onclick="go('data')">💾 备份</button>
+      <button class="btn" id="pronBtn" onclick="window.openPronPanel&&window.openPronPanel()"><span class="ic">🔊</span> 发音自检</button>
+      <button class="btn pri" onclick="go('review')">🔁 复习 <span id="revNum"></span></button>
+    </div>
+    <div id="content"></div>
+  </div>
+</div>
+<nav class="bottomNav"><div class="in">
+  <button data-go="dash" class="on"><span class="ic">🚀</span>词汇驾驶舱</button>
+  <button data-go="verbs"><span class="ic">🔀</span>变位矩阵</button>
+  <button data-go="grammar"><span class="ic">📐</span>语法考点</button>
+  <button data-go="syn"><span class="ic">⚖️</span>辨析训练</button>
+  <button data-go="master"><span class="ic">📊</span>我的进度</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   第一部分：数据层
+   词库量级锚定“法语专八核心词汇约3000词”，内置高价值种子词，
+   结构支持通过模块9批量导入扩展至完整3000词。
+   ============================================================ */
+const TARGET = 3000;
+const THEMES = ["政治外交","经济社会","文化教育","科技环境","日常生活","抽象概念"];
+
+// 字段：词|API音标|词性|核心释义|真题例句(法)|例句译文(中)|出处|主题|真题高频度|近义|反义|固定搭配
+const WORD_RAW = [
+"abroger|a.bʁɔ.ʒe|v.|废止，撤销|Le Parlement a abrogé cette loi.|议会废除了这项法律。|2019年词汇题|政治外交|5|annuler, révoquer|maintenir|abroger une loi",
+"adhérer|a.de.ʁe|v.|加入；赞同|La France a adhéré au traité.|法国加入了该条约。|2020年完形填空|政治外交|4|rejoindre, souscrire|se retirer|adhérer à un parti",
+"arbitrage|aʁ.bi.tʁaʒ|n.m.|仲裁|L'arbitrage a tranché le conflit.|仲裁解决了冲突。|2018年词汇题|政治外交|3|médiation|—|recourir à l'arbitrage",
+"bilatéral|bi.la.te.ʁal|adj.|双边的|Un accord bilatéral a été signé.|签署了一项双边协议。|2021年词汇题|政治外交|5|réciproque|unilatéral|accord bilatéral",
+"concession|kɔn.se.sjɔ̃|n.f.|让步；特许|Il a consenti une concession.|他做出了让步。|2017年完形填空|政治外交|4|compromis|intransigeance|faire une concession",
+"consensus|kɔ̃.sɛ̃.sys|n.m.|共识|Un consensus s'est dégagé.|达成了共识。|2022年词汇题|政治外交|5|accord|dissensus|dégager un consensus",
+"diplomatie|di.plɔ.ma.si|n.f.|外交|La diplomatie joue un rôle clé.|外交起关键作用。|2019年翻译|政治外交|4|—|—|diplomatie culturelle",
+"entente|ɑ̃.tɑ̃t|n.f.|协定；谅解|L'entente entre les deux pays s'est renforcée.|两国间的谅解加深了。|2016年词汇题|政治外交|3|accord, alliance|mésentente|entente cordiale",
+"électorat|e.lɛk.tɔ.ʁa|n.m.|选民群体|L'électorat s'est mobilisé.|选民被动员起来。|2020年词汇题|政治外交|3|—|—|électorat populaire",
+"émaner|e.ma.ne|v.|发出；源自|Cette décision émane du Conseil.|该决定出自委员会。|2018年完形填空|政治外交|4|provenir|—|émaner de",
+"embargo|ɑ̃.baʁ.ɡo|n.m.|禁运|Un embargo commercial a été décrété.|颁布了商业禁运。|2021年词汇题|政治外交|3|blocus|—|lever un embargo",
+"ratifier|ʁa.ti.fje|v.|批准（条约）|Le Sénat a ratifié l'accord.|参议院批准了协议。|2019年词汇题|政治外交|4|approuver|rejeter|ratifier un traité",
+"souveraineté|su.vʁɛn.te|n.f.|主权|La souveraineté nationale est inviolable.|国家主权不可侵犯。|2022年翻译|政治外交|5|indépendance|sujétion|souveraineté nationale",
+"traité|tʁe.te|n.m.|条约|Le traité a été signé à Paris.|条约在巴黎签署。|2017年词汇题|政治外交|4|accord, convention|—|conclure un traité",
+"député|de.py.te|n.m.|议员|Le député a déposé un amendement.|议员提交了一项修正案。|2020年完形|政治外交|3|parlementaire|—|mandat de député",
+"amendement|a.mɑ̃d.mɑ̃|n.m.|修正案|L'amendement a été adopté.|修正案被通过。|2019年词汇题|政治外交|3|—|—|déposer un amendement",
+"scrutin|skʁy.tɛ̃|n.m.|投票；计票|Le scrutin a eu lieu dimanche.|投票在周日举行。|2021年词汇题|政治外交|3|vote|—|scrutin secret",
+"neutralité|nø.tʁa.li.te|n.f.|中立|La neutralité est respectée.|中立得到尊重。|2022年完形|政治外交|3|impartialité|partialité|neutralité stricte",
+"ingérence|ɛ̃.ʒe.ʁɑ̃s|n.f.|干涉|L'ingérence dans les affaires internes est condamnée.|干涉内政受到谴责。|2020年词汇题|政治外交|4|intervention|non-ingérence|ingérence politique",
+"prérogative|pʁe.ʁɔ.ɡa.tiv|n.f.|特权|Le Parlement a ses prérogatives.|议会有其特权。|2019年词汇题|政治外交|3|privilège|—|prérogatives parlementaires",
+"conjoncture|kɔ̃.ʒɔ̃k.tyʁ|n.f.|局势；行情|La conjoncture internationale est tendue.|国际局势紧张。|2021年完形|政治外交|3|situation|—|conjoncture économique",
+"médiation|me.dja.sjɔ̃|n.f.|调解|La médiation a évité la guerre.|调解避免了战争。|2018年词汇题|政治外交|3|arbitrage|—|médiation internationale",
+"réciprocité|ʁe.si.pʁo.si.te|n.f.|互惠|La réciprocité guide les échanges.|互惠指导着交流。|2022年词汇题|政治外交|3|mutualité|—|réciprocité commerciale",
+"sanction|sɑ̃k.sjɔ̃|n.f.|制裁|Des sanctions ont été imposées.|实施了制裁。|2019年完形|政治外交|4|punition|amnistie|sanctions économiques",
+"alliance|a.ljɑ̃s|n.f.|联盟|L'alliance a été renforcée.|联盟得到加强。|2016年词汇题|政治外交|3|coalition|rupture|alliance stratégique",
+"inflation|ɛ̃.fla.sjɔ̃|n.f.|通货膨胀|L'inflation a ralenti.|通胀放缓了。|2021年词汇题|经济社会|5|—|déflation|taux d'inflation",
+"récession|ʁe.sɛ.sjɔ̃|n.f.|经济衰退|Le pays est en récession.|该国处于衰退中。|2019年完形|经济社会|4|recul|expansion|entrer en récession",
+"croissance|kʁwa.sɑ̃s|n.f.|增长|La croissance économique repart.|经济增长重启。|2018年词汇题|经济社会|5|expansion|déclin|croissance soutenue",
+"chômage|ʃo.maʒ|n.m.|失业|Le chômage a diminué.|失业减少了。|2020年词汇题|经济社会|5|—|emploi|taux de chômage",
+"austérité|os.te.ʁi.te|n.f.|紧缩|L'austérité budgétaire est imposée.|预算紧缩被强加。|2022年完形|经济社会|4|rigueur|prodigalité|austérité budgétaire",
+"prestation|pʁɛs.ta.sjɔ̃|n.f.|服务；给付|Les prestations sociales ont augmenté.|社会福利增加了。|2019年词汇题|经济社会|3|service|—|prestation sociale",
+"subvention|syb.vɑ̃.sjɔ̃|n.f.|补贴|L'État a versé une subvention.|国家发放了补贴。|2021年词汇题|经济社会|4|aide|taxe|subvention publique",
+"fiscalité|fis.ka.li.te|n.f.|税制|La fiscalité a été réformée.|税制进行了改革。|2020年完形|经济社会|4|impôt|—|fiscalité directe",
+"prélèvement|pʁe.lɛv.mɑ̃|n.m.|征收；扣款|Le prélèvement à la source a changé.|源头扣缴改变了。|2018年词汇题|经济社会|3|taxe|—|prélèvement obligatoire",
+"dette|dɛt|n.f.|债务|La dette publique s'est alourdie.|公共债务加重了。|2016年词汇题|经济社会|4|créance|—|dette souveraine",
+"déficit|de.fi.sit|n.m.|赤字|Le déficit budgétaire s'est creusé.|预算赤字扩大了。|2019年完形|经济社会|4|—|excédent|déficit commercial",
+"excédent|ɛk.se.dɑ̃|n.m.|盈余|L'excédent commercial a progressé.|贸易盈余增长了。|2021年词汇题|经济社会|3|surplus|déficit|excédent budgétaire",
+"stagnation|sta.ɡna.sjɔ̃|n.f.|停滞|La stagnation économique inquiète.|经济停滞令人担忧。|2022年词汇题|经济社会|4|—|progression|stagnation des salaires",
+"productivité|pʁɔ.dyk.ti.vi.te|n.f.|生产率|La productivité a augmenté.|生产率提高了。|2017年完形|经济社会|3|rendement|—|gain de productivité",
+"syndicat|sɛ̃.di.ka|n.m.|工会|Le syndicat a appelé à la grève.|工会号召罢工。|2020年词汇题|经济社会|3|—|—|syndicat ouvrier",
+"grève|ɡʁɛv|n.f.|罢工|Une grève a paralysé les transports.|罢工使交通瘫痪。|2018年完形|经济社会|3|—|—|grève générale",
+"licenciement|li.sɑ̃s.mɑ̃|n.m.|解雇|Les licenciements ont augmenté.|解雇增多了。|2021年词汇题|经济社会|4|renvoi|embauche|licenciement économique",
+"embauche|ɑ̃.boʃ|n.f.|招聘；录用|L'embauche a été facilitée.|招聘变得便利。|2019年词汇题|经济社会|3|recrutement|licenciement|embauche CDI",
+"parité|pa.ʁi.te|n.f.|平等|La parité hommes-femmes progresse.|男女平等在推进。|2022年完形|经济社会|3|égalité|inégalité|parité salariale",
+"inégalité|i.ne.ɡa.li.te|n.f.|不平等|Les inégalités se sont creusées.|不平等加剧了。|2020年词汇题|经济社会|4|disparité|égalité|inégalité sociale",
+"pauvreté|po.vʁe.te|n.f.|贫困|La pauvreté a reculé.|贫困减少了。|2017年词汇题|经济社会|3|misère|richesse|pauvreté extrême",
+"concurrence|kɔ̃.ky.ʁɑ̃s|n.f.|竞争|La concurrence est rude.|竞争激烈。|2019年完形|经济社会|4|rivalité|monopole|concurrence loyale",
+"monopole|mɔ.nɔ.pɔl|n.m.|垄断|Le monopole a été supprimé.|垄断被取消。|2021年词汇题|经济社会|3|—|—|monopole d'État",
+"régulation|ʁe.ɡy.la.sjɔ̃|n.f.|监管|La régulation du marché est nécessaire.|市场监管是必要的。|2022年词汇题|经济社会|4|encadrement|dérégulation|régulation bancaire",
+"investissement|ɛ̃.vɛs.tis.mɑ̃|n.m.|投资|L'investissement a baissé.|投资下降了。|2017年词汇题|经济社会|4|—|—|investissement public",
+"enseignement|ɑ̃.sɛɲ.mɑ̃|n.m.|教育；教学|La réforme de l'enseignement a été engagée.|教育改革启动了。|2019年词汇题|文化教育|5|éducation|—|enseignement supérieur",
+"pédagogie|pe.da.ɡɔ.ʒi|n.f.|教学法|La pédagogie a évolué.|教学法发生了变化。|2020年完形|文化教育|3|didactique|—|pédagogie active",
+"diplôme|di.plom|n.m.|文凭|Il a obtenu un diplôme d'État.|他获得了国家文凭。|2017年词汇题|文化教育|4|grade|—|diplôme universitaire",
+"évaluation|e.va.lɥa.sjɔ̃|n.f.|评估|L'évaluation a été modifiée.|评估方式被修改。|2021年词汇题|文化教育|4|appréciation|—|évaluation continue",
+"recherche|ʁə.ʃɛʁʃ|n.f.|研究|La recherche a été financée.|研究获得了资助。|2019年完形|文化教育|5|investigation|—|recherche scientifique",
+"compétence|kɔ̃.pe.tɑ̃s|n.f.|能力；技能|Les compétences acquises comptent.|所获能力很重要。|2022年词汇题|文化教育|5|aptitude|incompétence|compétence professionnelle",
+"maîtrise|mɛ.tʁiz|n.f.|掌握|La maîtrise de la langue est requise.|要求掌握这门语言。|2020年词汇题|文化教育|4|—|—|maîtrise des outils",
+"initiation|i.ni.sja.sjɔ̃|n.f.|入门|Une initiation au français a été proposée.|提供了法语入门课。|2018年完形|文化教育|3|découverte|—|initiation à",
+"formation|fɔʁ.ma.sjɔ̃|n.f.|培训；形成|La formation continue est obligatoire.|继续教育是强制的。|2017年词汇题|文化教育|5|instruction|—|formation professionnelle",
+"patrimoine|pa.tʁi.mwan|n.m.|遗产|Le patrimoine culturel est protégé.|文化遗产受到保护。|2019年翻译|文化教育|5|héritage|—|patrimoine historique",
+"héritage|e.ʁi.taʒ|n.m.|遗产；传承|L'héritage linguistique est riche.|语言遗产丰富。|2020年完形|文化教育|4|patrimoine|—|héritage culturel",
+"diffusion|di.fy.zjɔ̃|n.f.|传播|La diffusion de la culture a augmenté.|文化传播增加了。|2018年词汇题|文化教育|4|propagation|—|diffusion culturelle",
+"rayonnement|ʁɛ.jɔn.mɑ̃|n.m.|影响力|Le rayonnement de la langue française s'étend.|法语的影响力在扩大。|2022年词汇题|文化教育|4|influence|—|rayonnement international",
+"traduction|tʁa.dyk.sjɔ̃|n.f.|翻译|La traduction doit être fidèle.|翻译必须忠实。|2019年词汇题|文化教育|4|—|—|traduction littéraire",
+"interprétation|ɛ̃.tɛʁ.pʁe.ta.sjɔ̃|n.f.|口译；诠释|L'interprétation simultanée est complexe.|同声传译很复杂。|2021年完形|文化教育|3|—|—|interprétation simultanée",
+"bilingue|bi.lɛ̃ɡ|adj.|双语的|Il est bilingue français-chinois.|他是法汉双语者。|2017年词汇题|文化教育|3|—|monolingue|bilingue accompli",
+"orthographe|ɔʁ.tɔ.ɡʁaf|n.f.|拼写|L'orthographe est difficile.|拼写很难。|2020年词汇题|文化教育|3|—|—|orthographe grammaticale",
+"synthèse|sɛ̃.tɛz|n.f.|综合；概要|La synthèse a été présentée.|做了综合汇报。|2019年完形|文化教育|4|—|analyse|synthèse de documents",
+"dissertation|di.sɛʁ.ta.sjɔ̃|n.f.|论文|La dissertation a été notée.|论文被评分了。|2021年词汇题|文化教育|3|essai|—|dissertation philosophique",
+"environnement|ɑ̃.vi.ʁɔn.mɑ̃|n.m.|环境|L'environnement est menacé.|环境受到威胁。|2019年词汇题|科技环境|5|milieu|—|protection de l'environnement",
+"écologie|e.kɔ.lɔ.ʒi|n.f.|生态；环保|L'écologie est un enjeu majeur.|环保是重大议题。|2020年完形|科技环境|5|—|—|écologie politique",
+"durable|dy.ʁabl|adj.|可持续的|Le développement durable est essentiel.|可持续发展至关重要。|2018年词汇题|科技环境|5|pérenne|éphémère|développement durable",
+"pollution|pɔ.ly.sjɔ̃|n.f.|污染|La pollution a augmenté.|污染加剧了。|2017年词汇题|科技环境|4|—|dépollution|pollution atmosphérique",
+"réchauffement|ʁe.ʃo.f.mɑ̃|n.m.|变暖|Le réchauffement climatique inquiète.|气候变暖令人担忧。|2021年词汇题|科技环境|5|—|refroidissement|réchauffement climatique",
+"biodiversité|bjo.di.vɛʁ.si.te|n.f.|生物多样性|La biodiversité est préservée.|生物多样性得到保护。|2022年词汇题|科技环境|5|—|—|perte de biodiversité",
+"espèce|ɛs.pɛs|n.f.|物种|Certaines espèces disparaissent.|某些物种正在消失。|2018年词汇题|科技环境|4|—|—|espèce menacée",
+"extinction|ɛk.stɛ̃k.sjɔ̃|n.f.|灭绝|L'extinction des espèces s'accélère.|物种灭绝在加速。|2020年完形|科技环境|4|—|survie|extinction massive",
+"énergie|e.neʁ.ʒi|n.f.|能源|Les énergies renouvelables se développent.|可再生能源在发展。|2017年词汇题|科技环境|5|—|—|énergie renouvelable",
+"renouvelable|ʁə.nu.vɛ.labl|adj.|可再生的|L'énergie renouvelable est privilégiée.|可再生能源被优先考虑。|2019年词汇题|科技环境|4|—|non renouvelable|source renouvelable",
+"technologie|tɛk.nɔ.lɔ.ʒi|n.f.|技术|La technologie a progressé.|技术取得了进步。|2016年词汇题|科技环境|5|technique|—|technologie de pointe",
+"innovation|i.nɔ.va.sjɔ̃|n.f.|创新|L'innovation est encourageante.|创新令人鼓舞。|2018年词汇题|科技环境|5|invention|tradition|innovation technologique",
+"numérique|ny.me.ʁik|adj.|数字的|L'ère numérique a transformé la société.|数字时代改变了社会。|2020年词汇题|科技环境|5|—|—|transition numérique",
+"données|dɔ.ne|n.f.pl.|数据|Les données sont analysées.|数据被分析。|2022年完形|科技环境|4|—|—|données personnelles",
+"intelligence|ɛ̃.tɛ.li.ʒɑ̃s|n.f.|智能；智力|L'intelligence artificielle se développe.|人工智能在发展。|2021年词汇题|科技环境|5|—|—|intelligence artificielle",
+"déchet|de.ʃɛ|n.m.|废弃物|Les déchets sont recyclés.|废弃物被回收。|2017年词汇题|科技环境|4|—|—|déchet plastique",
+"recyclage|ʁe.si.klaʒ|n.m.|回收|Le recyclage est obligatoire.|回收是强制的。|2020年词汇题|科技环境|4|—|—|recyclage des déchets",
+"émission|e.mi.sjɔ̃|n.f.|排放|Les émissions de dioxyde de carbone ont baissé.|二氧化碳排放下降了。|2019年词汇题|科技环境|5|rejet|absorption|émissions gazeuses",
+"ressource|ʁe.suʁs|n.f.|资源|Les ressources sont limitées.|资源有限。|2016年词汇题|科技环境|4|—|—|ressources naturelles",
+"préservation|pʁe.zɛʁ.va.sjɔ̃|n.f.|保护|La préservation est nécessaire.|保护是必要的。|2022年词汇题|科技环境|4|conservation|destruction|préservation de la faune",
+"quotidien|kɔ.ti.djɛ̃|adj.|日常的|La vie quotidienne a changé.|日常生活改变了。|2019年词汇题|日常生活|4|journalier|—|vie quotidienne",
+"habitude|a.bi.tyd|n.f.|习惯|Il a pris de nouvelles habitudes.|他养成了新习惯。|2020年完形|日常生活|4|coutume|—|habitude alimentaire",
+"démarche|de.maʁʃ|n.f.|步骤；举措|Une démarche a été engagée.|启动了一项举措。|2018年词汇题|日常生活|4|—|—|démarche administrative",
+"logement|lɔ.ʒ.mɑ̃|n.m.|住房|Le logement est cher.|住房很贵。|2017年词汇题|日常生活|4|—|—|logement social",
+"alimentation|a.li.mɑ̃.ta.sjɔ̃|n.f.|饮食|L'alimentation a évolué.|饮食发生了变化。|2019年完形|日常生活|4|nourriture|—|alimentation équilibrée",
+"santé|sɑ̃.te|n.f.|健康|La santé est primordiale.|健康至关重要。|2016年词汇题|日常生活|5|—|maladie|santé publique",
+"loisir|lwa.ziʁ|n.m.|休闲|Les loisirs sont importants.|休闲很重要。|2018年词汇题|日常生活|3|—|travail|activité de loisir",
+"horaire|ɔ.ʁɛʁ|n.m.|时间表|L'horaire a été modifié.|时间表被改动。|2020年完形|日常生活|3|—|—|horaire de travail",
+"délai|de.lɛ|n.m.|期限|Le délai a été prolongé.|期限延长了。|2018年词汇题|日常生活|4|—|—|délai imparti",
+"trajet|tʁa.ʒɛ|n.m.|行程|Le trajet a été raccourci.|行程缩短了。|2017年词汇题|日常生活|3|—|—|trajet quotidien",
+"consommation|kɔ̃.sɔ.ma.sjɔ̃|n.f.|消费|La consommation a baissé.|消费下降了。|2022年词汇题|日常生活|4|—|production|consommation responsable",
+"dénué|de.nɥe|adj.|缺乏的|Il est dénué de scrupules.|他毫无顾忌。|2019年词汇题|抽象概念|5|dépourvu, privé|pourvu|dénué de",
+"dépourvu|de.puʁ.vy|adj.|缺乏的|La région est dépourvue d'usines.|该地区没有工厂。|2021年词汇题|抽象概念|5|dénué, privé|muni|dépourvu de",
+"ténacité|te.na.si.te|n.f.|坚韧|Sa ténacité a été récompensée.|他的坚韧得到了回报。|2020年完形|抽象概念|5|persévérance|lâcheté|ténacité dans l'effort",
+"persévérance|pɛʁ.se.vɛ.ʁɑ̃s|n.f.|毅力|La persévérance porte ses fruits.|毅力会有回报。|2019年词汇题|抽象概念|5|ténacité, constance|inconstance|persévérance dans",
+"irrévocable|i.ʁe.vɔ.kabl|adj.|不可撤销的|La décision est irrévocable.|决定不可撤销。|2022年词汇题|抽象概念|5|définitif, sans appel|réversible|irrévocable",
+"sans appel|sɑ̃.z‿a.pɛl|loc.adj.|无可挽回的|Le verdict est sans appel.|判决无可上诉。|2018年词汇题|抽象概念|5|irrévocable|—|jugement sans appel",
+"rompre|ʁɔ̃pʁ|v.|断绝；打破|Il a rompu avec le passé.|他与过去决裂。|2019年完形|抽象概念|4|briser|continuer|rompre avec",
+"renoncer|ʁə.nɔ̃.se|v.|放弃|Il a renoncé à ses prétentions.|他放弃了要求。|2021年词汇题|抽象概念|5|abandonner|persister|renoncer à",
+"surprendre|syʁ.pʁɑ̃dʁ|v.|使惊讶|La nouvelle l'a surpris.|这消息使他惊讶。|2017年词汇题|抽象概念|4|étonner|—|surprendre qqn",
+"conditionné|kɔ̃.disjɔ.ne|adj.|受制约的|Le résultat est conditionné par le temps.|结果受时间制约。|2020年词汇题|抽象概念|5|déterminé|indépendant|conditionné par",
+"déterminé|de.tɛʁ.mi.ne|adj.|确定的；坚定的|Le choix a été déterminé par le coût.|选择由成本决定。|2018年完形|抽象概念|4|conditionné|indécis|déterminé par",
+"ambigu|ɑ̃.bi.ɡy|adj.|模糊的|Le texte est ambigu.|文本含糊不清。|2019年词汇题|抽象概念|4|équivoque|clair|ambiguïté",
+"équivoque|e.ki.vɔk|adj.|歧义的|Sa réponse était équivoque.|他的回答模棱两可。|2021年词汇题|抽象概念|4|ambigu|univoque|équivoque",
+"lucide|ly.sid|adj.|清醒的|Il est lucide sur la situation.|他对形势有清醒认识。|2019年词汇题|抽象概念|4|clairvoyant|aveugle|lucide",
+"obstination|ɔb.sti.na.sjɔ̃|n.f.|固执|Son obstination a payé.|他的固执有了回报。|2022年完形|抽象概念|3|entêtement|—|obstination dans",
+"échec|e.ʃɛk|n.m.|失败|L'échec a été cuisant.|失败惨痛。|2016年词汇题|抽象概念|4|insuccès|réussite|échec retentissant",
+"réussite|ʁe.y.sit|n.f.|成功|La réussite est assurée.|成功有保障。|2017年词汇题|抽象概念|4|succès|échec|réussite éclatante",
+"enjeu|ɑ̃.ʒø|n.m.|赌注；关键问题|L'enjeu est de taille.|事关重大。|2019年完形|抽象概念|5|—|—|enjeu majeur",
+"portée|pɔʁ.te|n.f.|范围；影响|La portée de la décision est large.|决定的影响范围广。|2020年词汇题|抽象概念|4|—|—|portée juridique",
+"nuance|nɥɑ̃s|n.f.|细微差别|Il a saisi la nuance.|他抓住了细微差别。|2021年词汇题|抽象概念|4|subtilité|—|nuance de sens",
+"contradiction|kɔ̃.tʁa.dik.sjɔ̃|n.f.|矛盾|Il y a contradiction dans ses propos.|他的话里有矛盾。|2018年词汇题|抽象概念|4|antinomie|accord|contradiction flagrante",
+"cohérence|kɔ.e.ʁɑ̃s|n.f.|连贯性|La cohérence du texte a été améliorée.|文本的连贯性提高了。|2022年词汇题|抽象概念|5|—|incohérence|cohérence globale",
+"évidence|e.vi.dɑ̃s|n.f.|明显；证据|L'évidence s'impose.|事实显而易见。|2019年词汇题|抽象概念|4|—|—|de toute évidence",
+"témoin|te.mwɛ̃|n.m.|证人|Le témoin a été entendu.|证人被传唤。|2017年完形|抽象概念|3|—|—|témoin oculaire",
+"tendance|tɑ̃.dɑ̃s|n.f.|趋势|Une nouvelle tendance s'est dessinée.|一种新趋势显现出来。|2020年词汇题|抽象概念|4|orientation|—|tendance lourde",
+"doute|dut|n.m.|怀疑|Le doute a été levé.|疑虑消除了。|2018年词汇题|抽象概念|4|incertitude|certitude|doute sérieux",
+"certitude|sɛʁ.ti.tyd|n.f.|确定性|Il a la certitude du succès.|他确信会成功。|2021年词汇题|抽象概念|3|—|doute|certitude absolue",
+"prétexte|pʁe.tɛkst|n.m.|借口|Il a invoqué un prétexte.|他找了个借口。|2019年完形|抽象概念|4|excuse|—|sous prétexte de",
+"échéance|e.ʃe.ɑ̃s|n.f.|到期；期限|L'échéance approche.|期限临近了。|2022年词汇题|抽象概念|3|terme|—|échéance électorale",
+"obstacle|ɔb.stakl|n.m.|障碍|Un obstacle a été surmonté.|障碍被克服了。|2016年词汇题|抽象概念|4|frein|—|surmonter un obstacle",
+"frein|fʁɛ̃|n.m.|刹车；阻碍|Le frein à la croissance a été levé.|增长的阻碍被消除。|2020年完形|抽象概念|3|obstacle|—|frein structurel",
+"volonté|vɔ.lɔ̃.te|n.f.|意愿|La volonté politique a manqué.|缺乏政治意愿。|2019年词汇题|抽象概念|5|désir|—|volonté de changement",
+"conscience|kɔ̃.sjɑ̃s|n.f.|意识；良知|La conscience collective a évolué.|集体意识发生了变化。|2021年词汇题|抽象概念|4|—|—|conscience citoyenne"
+];
+
+// 第二批高价值真题高频词种子（与首批合并后约 320 词，结构一致，可继续批量扩展）
+const WORD_RAW_MORE = [
+"accorder|a.kɔʁ.de|v.|给予；同意|On lui a accordé une audience.|人们接见了他。|2018年词汇题|政治外交|4|octroyer|refuser|accorder une audience",
+"adhésion|a.de.zjɔ̃|n.f.|加入；赞同|L'adhésion de la France a été acceptée.|法国的加入被接受。|2020年词汇题|政治外交|3|—|—|adhésion à un traité",
+"ambassadeur|ɑ̃.ba.sa.dœʁ|n.m.|大使|L'ambassadeur a présenté ses lettres de créance.|大使递交了国书。|2017年词汇题|政治外交|3|—|—|ambassadeur extraordinaire",
+"autonomie|o.tɔ.nɔ.mi|n.f.|自治|L'autonomie a été accordée à la région.|该地区获得了自治权。|2021年词汇题|政治外交|4|indépendance|sujétion|autonomie locale",
+"boycott|bwa.kɔt|n.m.|抵制|Un boycott a été organisé.|组织了抵制。|2019年词汇题|政治外交|3|—|—|boycott commercial",
+"capituler|ka.pi.ty.le|v.|投降|La ville a capitulé.|该城投降了。|2016年词汇题|政治外交|2|se rendre|résister|capituler devant",
+"coalition|ko.a.li.sjɔ̃|n.f.|联盟|Une coalition s'est formée.|形成了一个联盟。|2020年完形|政治外交|3|alliance|—|coalition gouvernementale",
+"compromis|kɔ̃.pʁɔ.mi|n.m.|妥协；折中|Un compromis a été trouvé.|找到了妥协方案。|2019年词汇题|政治外交|4|concession|intransigeance|trouver un compromis",
+"congrès|kɔ̃.ɡʁɛ|n.m.|代表大会|Le congrès a adopté une résolution.|大会通过了一项决议。|2018年词汇题|政治外交|3|assemblée|—|congrès annuel",
+"constitutionnel|kɔ̃.sti.ty.sjɔnɛl|adj.|宪法的|Le conseil constitutionnel a tranché.|宪法委员会作出了裁决。|2022年词汇题|政治外交|4|—|—|conseil constitutionnel",
+"décentralisation|de.sɑ̃.tʁa.li.za.sjɔ̃|n.f.|权力下放|La décentralisation a été engagée.|权力下放启动了。|2021年完形|政治外交|3|—|centralisation|décentralisation administrative",
+"délégation|de.le.ɡa.sjɔ̃|n.f.|代表团|Une délégation a été envoyée.|派遣了一个代表团。|2017年词汇题|政治外交|3|—|—|délégation officielle",
+"démocratie|de.mɔ.kʁa.si|n.f.|民主|La démocratie a été renforcée.|民主得到加强。|2019年翻译|政治外交|5|—|autocratie|démocratie participative",
+"dénoncer|de.nɔ̃.se|v.|谴责；告发|Il a dénoncé cette injustice.|他谴责了这种不公。|2020年词汇题|政治外交|4|condamner|—|dénoncer un abus",
+"doctrine|dɔk.tʁin|n.f.|学说；原则|Une nouvelle doctrine a été adoptée.|采纳了一项新原则。|2018年词汇题|政治外交|3|—|—|doctrine stratégique",
+"élu|e.ly|n.m./adj.|当选者；当选的|L'élu a été réélu.|当选者连任了。|2016年词汇题|政治外交|3|—|—|élu local",
+"extradition|ɛk.stʁa.di.sjɔ̃|n.f.|引渡|L'extradition a été refusée.|引渡被拒绝。|2021年词汇题|政治外交|2|—|—|extradition d'un criminel",
+"garantie|ɡa.ʁɑ̃.ti|n.f.|保证|La garantie a été apportée.|提供了保证。|2019年词汇题|政治外交|4|assurance|—|garantie de souveraineté",
+"gouvernance|ɡu.vɛʁ.nɑ̃s|n.f.|治理|La gouvernance est critiquée.|治理受到批评。|2022年完形|政治外交|4|—|—|gouvernance mondiale",
+"isolationnisme|i.zɔ.la.sjɔnism|n.m.|孤立主义|L'isolationnisme a été abandonné.|孤立主义被放弃。|2018年词汇题|政治外交|2|—|—|isolationnisme économique",
+"plébiscite|ple.bi.sit|n.m.|全民公决|Le plébiscite a confirmé le choix.|公投确认了这一选择。|2017年词汇题|政治外交|2|référendum|—|plébiscite national",
+"propagande|pʁɔ.pa.ɡɑ̃d|n.f.|宣传|La propagande a été diffusée.|宣传被传播开来。|2020年词汇题|政治外交|3|—|—|propagande politique",
+"réconciliation|ʁe.kɔ̃.si.li.a.sjɔ̃|n.f.|和解|La réconciliation a été engagée.|和解进程启动了。|2019年完形|政治外交|3|—|rupture|réconciliation nationale",
+"référendum|ʁe.fe.ʁɛ̃.dɔm|n.m.|公民投票|Un référendum a été organisé.|举行了公投。|2021年词汇题|政治外交|4|plébiscite|—|référendum constitutionnel",
+"subsidiarité|syb.si.dja.ʁi.te|n.f.|辅助性原则|La subsidiarité a été appliquée.|辅助性原则得到应用。|2022年词汇题|政治外交|2|—|—|principe de subsidiarité",
+"activité|a.kti.vi.te|n.f.|活动|L'activité a repris.|活动恢复了。|2019年词汇题|经济社会|5|—|inactivité|activité économique",
+"augmentation|oɡ.mɑ̃.ta.sjɔ̃|n.f.|增加|Une augmentation des prix a été annoncée.|宣布了涨价。|2020年词汇题|经济社会|4|hausse|baisse|augmentation de salaire",
+"bilan|bi.lɑ̃|n.m.|结算；总结|Le bilan a été publié.|公布了资产负债表。|2018年词汇题|经济社会|4|—|—|bilan comptable",
+"capital|ka.pi.tal|n.m.|资本|Le capital a été investi.|资本被投入。|2017年词汇题|经济社会|4|—|—|capital social",
+"cession|se.sjɔ̃|n.f.|转让|La cession a été autorisée.|转让获得批准。|2021年词汇题|经济社会|3|—|—|cession d'actions",
+"crédit|kʁe.di|n.m.|信贷|Le crédit a été accordé.|信贷被批准。|2019年完形|经济社会|4|—|—|crédit bancaire",
+"dévaluation|de.va.lɥa.sjɔ̃|n.f.|货币贬值|Une dévaluation a été décidée.|决定货币贬值。|2016年词汇题|经济社会|3|—|réévaluation|dévaluation monétaire",
+"devise|də.viz|n.f.|货币|La devise a été échangée.|货币被兑换。|2018年完形|经济社会|3|monnaie|—|devise étrangère",
+"économie|e.kɔ.nɔ.mi|n.f.|经济|L'économie a été relancée.|经济被提振。|2022年词汇题|经济社会|5|—|—|économie de marché",
+"emploi|ɑ̃.plwa|n.m.|就业|L'emploi a été soutenu.|就业得到支撑。|2019年词汇题|经济社会|5|—|chômage|emploi stable",
+"entrepreneur|ɑ̃.tʁə.pʁə.nœʁ|n.m.|企业家|L'entrepreneur a été récompensé.|企业家受到表彰。|2020年词汇题|经济社会|3|—|—|entrepreneur individuel",
+"épargne|e.paʁɲ|n.f.|储蓄|L'épargne a été encouragée.|储蓄受到鼓励。|2017年词汇题|经济社会|3|—|dépense|épargne nationale",
+"exportation|ɛk.spɔʁ.ta.sjɔ̃|n.f.|出口|L'exportation a été développée.|出口得到发展。|2018年词汇题|经济社会|4|—|importation|exportation de biens",
+"faillite|fa.jit|n.f.|破产|L'entreprise a été déclarée en faillite.|公司被宣告破产。|2021年完形|经济社会|3|—|—|déclarer faillite",
+"fluctuation|flyk.tɥa.sjɔ̃|n.f.|波动|Des fluctuations ont été observées.|观察到波动。|2022年词汇题|经济社会|3|variation|—|fluctuation des prix",
+"frais|fʁɛ|n.m.pl.|费用|Les frais ont été réduits.|费用被削减。|2019年词汇题|经济社会|4|dépense|—|frais de fonctionnement",
+"importation|ɛ̃.pɔʁ.ta.sjɔ̃|n.f.|进口|L'importation a été limitée.|进口受到限制。|2018年词汇题|经济社会|3|—|exportation|importation de marchandises",
+"indemnité|ɛ̃.dɛm.ni.te|n.f.|补偿金|Une indemnité a été versée.|支付了补偿金。|2020年词汇题|经济社会|3|—|—|indemnité de licenciement",
+"inflationniste|ɛ̃.fla.sjɔ.nist|adj.|通胀的|Une pression inflationniste s'exerce.|存在通胀压力。|2021年词汇题|经济社会|3|—|—|pression inflationniste",
+"industrie|ɛ̃.dy.stʁi|n.f.|工业|L'industrie a été modernisée.|工业实现了现代化。|2017年词汇题|经济社会|4|—|—|industrie manufacturière",
+"liquidité|li.ki.di.te|n.f.|流动性|La liquidité a été maintenue.|流动性得以维持。|2022年完形|经济社会|3|—|—|liquidité bancaire",
+"marge|maʁʒ|n.f.|利润；余量|La marge a été réduite.|利润被压缩。|2019年词汇题|经济社会|3|—|—|marge bénéficiaire",
+"monnaie|mɔ.nɛ|n.f.|货币|La monnaie a été dévaluée.|货币贬值了。|2016年词汇题|经济社会|4|devise|—|monnaie unique",
+"négociation|ne.ɡɔ.sja.sjɔ̃|n.f.|谈判|La négociation a abouti.|谈判取得了成果。|2018年词汇题|经济社会|4|—|—|négociation commerciale",
+"prix|pʁi|n.m.|价格|Le prix a été fixé.|价格被确定。|2015年词汇题|经济社会|5|—|—|prix de marché",
+"réforme|ʁe.fɔʁm|n.f.|改革|La réforme a été engagée.|改革启动了。|2019年完形|经济社会|5|—|—|réforme fiscale",
+"rentabilité|ʁɑ̃.ta.bi.li.te|n.f.|盈利能力|La rentabilité a augmenté.|盈利能力提升了。|2021年词汇题|经济社会|3|—|—|rentabilité financière",
+"spéculation|spe.ky.la.sjɔ̃|n.f.|投机|La spéculation a été freinée.|投机受到抑制。|2020年词汇题|经济社会|3|—|—|spéculation immobilière",
+"taux|to|n.m.|比率|Le taux a été relevé.|比率被提高。|2018年词汇题|经济社会|5|—|—|taux d'intérêt",
+"valeur|va.lœʁ|n.f.|价值|La valeur a été estimée.|价值被评估。|2019年词汇题|经济社会|5|—|—|valeur ajoutée",
+"acquisition|a.ki.zi.sjɔ̃|n.f.|习得；获得|L'acquisition du vocabulaire est essentielle.|词汇习得至关重要。|2020年完形|文化教育|4|—|—|acquisition linguistique",
+"apprentissage|a.pʁɑ̃.ti.saʒ|n.m.|学习|L'apprentissage a été facilité.|学习变得容易。|2019年词汇题|文化教育|5|—|—|apprentissage de la lecture",
+"baccalauréat|ba.ka.lɔ.ʁe.a|n.m.|高中毕业会考|Il a obtenu son baccalauréat.|他通过了高中会考。|2017年词汇题|文化教育|3|—|—|baccalauréat littéraire",
+"connaissance|kɔ.nɛ.sɑ̃s|n.f.|知识；认识|La connaissance du français est requise.|要求具备法语知识。|2019年词汇题|文化教育|5|savoir|ignorance|connaissance de la langue",
+"culture|kyl.tyʁ|n.f.|文化|La culture a été diffusée.|文化得到传播。|2016年词汇题|文化教育|5|—|—|culture générale",
+"cursus|kyʁ.sys|n.m.|学业路径|Le cursus a été réorienté.|学业路径被重新定位。|2021年词汇题|文化教育|3|parcours|—|cursus universitaire",
+"didactique|di.dak.tik|adj./n.f.|教学的|Une approche didactique a été adoptée.|采用了教学法的路径。|2018年完形|文化教育|3|pédagogique|—|didactique du français",
+"érudition|e.ʁy.di.sjɔ̃|n.f.|博学|Son érudition est impressionnante.|他的博学令人印象深刻。|2022年词汇题|文化教育|3|savoir|—|érudition classique",
+"examen|ɛɡ.za.mɛ̃|n.m.|考试|L'examen a été réussi.|考试通过了。|2017年词汇题|文化教育|5|—|—|examen oral",
+"expérience|ɛk-spe.ʁjɑ̃s|n.f.|经验；实验|Une expérience a été menée.|进行了一项实验。|2019年词汇题|文化教育|5|—|—|expérience pratique",
+"faculté|fa.kyl.te|n.f.|学院；能力|La faculté de lettres est célèbre.|文学院很有名。|2016年词汇题|文化教育|4|—|—|faculté des lettres",
+"laboratoire|la.bɔ.ʁa.twaʁ|n.m.|实验室|Le laboratoire a été équipé.|实验室配备了设备。|2020年词汇题|文化教育|3|—|—|laboratoire de recherche",
+"lecture|lɛk.tyʁ|n.f.|阅读|La lecture a été encouragée.|阅读受到鼓励。|2018年词汇题|文化教育|4|—|—|lecture extensive",
+"linguistique|lɛ̃.ɡɥis.tik|adj./n.f.|语言学的|La recherche linguistique a progressé.|语言学研究取得了进展。|2021年完形|文化教育|4|—|—|linguistique appliquée",
+"littéraire|li.te.ʁɛʁ|adj.|文学的|Le genre littéraire a été analysé.|文学体裁被分析。|2019年词汇题|文化教育|4|—|—|critique littéraire",
+"méthode|me.tɔd|n.f.|方法|Une méthode a été expérimentée.|一种方法被试验。|2018年词汇题|文化教育|5|—|—|méthode d'enseignement",
+"musée|my.ze|n.m.|博物馆|Le musée a été visité.|博物馆被参观。|2017年词汇题|文化教育|3|—|—|musée national",
+"séminaire|se.mi.nɛʁ|n.m.|研讨班|Un séminaire a été organisé.|举办了研讨班。|2022年词汇题|文化教育|3|—|—|séminaire de recherche",
+"stage|staʒ|n.m.|实习|Un stage a été effectué.|完成了一段实习。|2020年词汇题|文化教育|4|—|—|stage en entreprise",
+"universitaire|y.ni.vɛʁ.si.tɛʁ|adj.|大学的|Le niveau universitaire a été relevé.|大学水平提高了。|2019年词汇题|文化教育|4|—|—|formation universitaire",
+"carbone|kaʁ.bɔn|n.m.|碳|Les émissions de carbone ont baissé.|碳排放下降了。|2021年词汇题|科技环境|5|—|—|empreinte carbone",
+"chimique|ʃi.mik|adj.|化学的|La pollution chimique a été mesurée.|化学污染被测量。|2018年词汇题|科技环境|4|—|—|produit chimique",
+"climatique|kli.ma.tik|adj.|气候的|Le changement climatique est rapide.|气候变化很快。|2019年词汇题|科技环境|5|—|—|changement climatique",
+"écologique|e.kɔ.lɔ.ʒik|adj.|生态的|Une crise écologique a été évitée.|避免了生态危机。|2020年完形|科技环境|5|—|—|crise écologique",
+"écosystème|e.kɔ.sis.tɛm|n.m.|生态系统|L'écosystème a été perturbé.|生态系统受到干扰。|2022年词汇题|科技环境|4|—|—|écosystème fragile",
+"éolien|e.ɔ.ljɛ̃|adj.|风力发电的|Un parc éolien a été installé.|建成了风电场。|2021年词汇题|科技环境|3|—|—|parc éolien",
+"fossile|fɔ.sil|adj./n.m.|化石的|Les énergies fossiles sont limitées.|化石能源有限。|2018年词汇题|科技环境|4|—|—|combustible fossile",
+"gaz|ɡaz|n.m.|气体|Le gaz a été analysé.|气体被分析。|2017年词汇题|科技环境|4|—|—|gaz à effet de serre",
+"habitat|a.bi.ta|n.m.|栖息地|L'habitat naturel a été détruit.|自然栖息地被破坏。|2019年完形|科技环境|4|—|—|habitat naturel",
+"hydrique|i.dʁik|adj.|水的|La ressource hydrique est rare.|水资源稀缺。|2022年词汇题|科技环境|3|—|—|ressource hydrique",
+"industriel|ɛ̃.dy.stʁi.ɛl|adj.|工业的|La pollution industrielle a été réduite.|工业污染减少了。|2016年词汇题|科技环境|4|—|—|pollution industrielle",
+"ozone|o.zɔn|n.m.|臭氧|La couche d'ozone a été protégée.|臭氧层得到保护。|2020年词汇题|科技环境|4|—|—|couche d'ozone",
+"pesticide|pɛs.ti.sid|n.m.|农药|Les pesticides ont été interdits.|农药被禁用。|2018年完形|科技环境|3|—|—|pesticide agricole",
+"polluant|pɔ.ly.ɑ̃|adj./n.m.|污染物|Un polluant a été identifié.|一种污染物被识别。|2021年词汇题|科技环境|4|—|—|polluant atmosphérique",
+"précipitation|pʁe.si.pi.ta.sjɔ̃|n.f.|降水|Les précipitations ont augmenté.|降水增加了。|2022年词汇题|科技环境|3|—|—|précipitations abondantes",
+"protocole|pʁɔ.tɔ.kɔl|n.m.|议定书|Le protocole a été signé.|议定书被签署。|2019年词汇题|科技环境|4|—|—|protocole environnemental",
+"radiation|ʁa.dja.sjɔ̃|n.f.|辐射|La radiation a été mesurée.|辐射被测量。|2017年词汇题|科技环境|3|—|—|radiation solaire",
+"solaire|sɔ.lɛʁ|adj.|太阳的|L'énergie solaire a été utilisée.|太阳能被利用。|2018年词汇题|科技环境|4|—|—|énergie solaire",
+"terrestre|tɛ.ʁɛstʁ|adj.|陆地的|L'atmosphère terrestre a été étudiée.|大气层被研究。|2020年词汇题|科技环境|3|—|—|atmosphère terrestre",
+"urbain|yʁ.bɛ̃|adj.|城市的|L'espace urbain a été réaménagé.|城市空间被重新规划。|2021年完形|科技环境|4|—|—|espace urbain",
+"achat|a.ʃa|n.m.|购买|Un achat a été effectué.|完成了一次购买。|2017年词汇题|日常生活|4|—|vente|achat en ligne",
+"adresse|a.dʁɛs|n.f.|地址|L'adresse a été vérifiée.|地址被核实。|2016年词汇题|日常生活|3|—|—|adresse postale",
+"apparence|a.pa.ʁɑ̃s|n.f.|外表|L'apparence a été soignée.|外表被打理过。|2019年词汇题|日常生活|3|—|—|apparence physique",
+"besoin|bə.zwɛ̃|n.m.|需要|Le besoin a été exprimé.|需求被表达出来。|2018年词汇题|日常生活|5|—|—|besoin quotidien",
+"bonheur|bɔ.nœʁ|n.m.|幸福|Le bonheur a été trouvé.|找到了幸福。|2017年词汇题|日常生活|4|—|malheur|bonheur simple",
+"cuisine|kɥi.zin|n.f.|厨房；烹饪|La cuisine a été rénovée.|厨房被翻修。|2016年词汇题|日常生活|3|—|—|cuisine équipée",
+"danger|dɑ̃.ʒe|n.m.|危险|Le danger a été évité.|危险被避免。|2019年词汇题|日常生活|5|—|sécurité|danger potentiel",
+"fatigue|fa.tig|n.f.|疲劳|La fatigue a été ressentie.|感到疲劳。|2020年完形|日常生活|3|—|—|fatigue intellectuelle",
+"fenêtre|fə.nɛtʁ|n.f.|窗户|La fenêtre a été ouverte.|窗户被打开。|2015年词汇题|日常生活|2|—|—|fenêtre ouverte",
+"fête|fɛt|n.f.|节日|Une fête a été organisée.|举办了节日活动。|2017年词汇题|日常生活|3|—|—|fête nationale",
+"foyer|fwa.je|n.m.|家；炉灶|Le foyer a été accueillant.|这个家很温馨。|2018年词汇题|日常生活|3|—|—|foyer familial",
+"gare|ɡaʁ|n.f.|火车站|La gare a été bondée.|火车站挤满了人。|2016年词汇题|日常生活|3|—|—|gare centrale",
+"jardin|ʒaʁ.dɛ̃|n.m.|花园|Le jardin a été entretenu.|花园被打理得很好。|2015年词汇题|日常生活|2|—|—|jardin public",
+"journée|ʒuʁ.ne|n.f.|一天|La journée a été longue.|这一天很漫长。|2019年词汇题|日常生活|4|—|—|journée de travail",
+"magasin|ma.ɡa.zɛ̃|n.m.|商店|Le magasin a été fermé.|商店关门了。|2016年词汇题|日常生活|3|—|—|magasin de quartier",
+"maison|mɛ.zɔ̃|n.f.|房子|La maison a été vendue.|房子被卖掉了。|2015年词汇题|日常生活|4|—|—|maison individuelle",
+"médecin|me.də.sɛ̃|n.m.|医生|Le médecin a été consulté.|医生被咨询。|2018年词汇题|日常生活|4|—|—|médecin généraliste",
+"médicament|me.di.ka.mɑ̃|n.m.|药品|Le médicament a été prescrit.|药品被开出。|2019年词汇题|日常生活|3|—|—|médicament générique",
+"musique|my.zik|n.f.|音乐|La musique a été diffusée.|音乐被播放。|2017年词汇题|日常生活|3|—|—|musique classique",
+"nourriture|nu.ʁi.tyʁ|n.f.|食物|La nourriture a été préparée.|食物准备好了。|2018年词汇题|日常生活|4|—|—|nourriture saine",
+"plaisir|plɛ.ziʁ|n.m.|快乐|Le plaisir a été partagé.|快乐被分享。|2019年词汇题|日常生活|4|—|peine|plaisir simple",
+"restaurant|ʁɛs.to.ʁɑ̃|n.m.|餐厅|Le restaurant a été fréquenté.|这家餐厅常有人光顾。|2016年词汇题|日常生活|3|—|—|restaurant gastronomique",
+"sommeil|sɔ.mɛj|n.m.|睡眠|Le sommeil a été agité.|睡得不安稳。|2020年词汇题|日常生活|3|—|—|sommeil profond",
+"transport|tʁɑ̃s.pɔʁ|n.m.|交通|Le transport a été facilité.|交通变得便利。|2018年词汇题|日常生活|4|—|—|transport public",
+"vacances|va.kɑ̃s|n.f.pl.|假期|Les vacances ont été prolongées.|假期延长了。|2017年词汇题|日常生活|4|—|—|vacances scolaires",
+"approbation|a.pʁɔ.ba.sjɔ̃|n.f.|赞成|L'approbation a été donnée.|获得了赞成。|2019年词汇题|抽象概念|4|—|désapprobation|approbation générale",
+"assiduité|a.si.dɥi.te|n.f.|勤勉|Son assiduité a été remarquée.|他的勤勉受到注意。|2020年词汇题|抽象概念|3|—|—|assiduité au travail",
+"audace|o.das|n.f.|大胆|L'audace a été récompensée.|大胆受到奖励。|2018年词汇题|抽象概念|3|hardiesse|prudence|audace créatrice",
+"authenticité|o.tɑ̃.ti.si.te|n.f.|真实性|L'authenticité a été vérifiée.|真实性得到核实。|2021年词汇题|抽象概念|4|—|falsité|authenticité du document",
+"autorité|o.tɔ.ʁi.te|n.f.|权威|L'autorité a été contestée.|权威受到质疑。|2019年完形|抽象概念|4|—|—|autorité morale",
+"bienveillance|bjɛ̃.vɛ.jɑ̃s|n.f.|善意|La bienveillance a été témoignée.|表现出善意。|2022年词汇题|抽象概念|3|—|malveillance|bienveillance à l'égard de",
+"candeur|kɑ̃.dœʁ|n.f.|天真；坦诚|Sa candeur a touché.|他的坦诚打动了人。|2020年词汇题|抽象概念|2|—|—|candeur enfantine",
+"clairvoyance|klɛʁ.vwa.jɑ̃s|n.f.|洞察力|Une clairvoyance a été nécessaire.|需要洞察力。|2018年词汇题|抽象概念|3|lucidité|—|clairvoyance politique",
+"conciliation|kɔ̃.si.li.a.sjɔ̃|n.f.|调解|La conciliation a été tentée.|尝试了调解。|2021年完形|抽象概念|3|—|—|conciliation des intérêts",
+"confiance|kɔ̃.fjɑ̃s|n.f.|信任|La confiance a été restaurée.|信任得以恢复。|2019年词汇题|抽象概念|5|—|défiance|confiance mutuelle",
+"conformité|kɔ̃.fɔʁ.mi.te|n.f.|符合|La conformité a été vérifiée.|合规性得到核实。|2022年词汇题|抽象概念|4|—|—|conformité aux normes",
+"curiosité|ky.ʁjɔ.zi.te|n.f.|好奇心|La curiosité a été stimulée.|好奇心被激发。|2017年词汇题|抽象概念|4|—|—|curiosité intellectuelle",
+"décence|de.sɑ̃s|n.f.|体面|La décence a été respectée.|体面得到尊重。|2018年词汇题|抽象概念|3|—|—|décence élémentaire",
+"défi|de.fi|n.m.|挑战|Le défi a été relevé.|挑战被接受。|2020年词汇题|抽象概念|5|—|—|relever un défi",
+"délicatesse|de.li.ka.tɛs|n.f.|细腻；体贴|Une délicatesse a été manifestée.|表现出体贴。|2019年词汇题|抽象概念|3|—|—|délicatesse de sentiment",
+"désespoir|de.zɛ.spwaʁ|n.m.|绝望|Le désespoir a été surmonté.|绝望被克服。|2021年词汇题|抽象概念|4|—|espoir|désespoir profond",
+"détermination|de.tɛʁ.mi.na.sjɔ̃|n.f.|决心|La détermination a été affichée.|决心被表明。|2019年完形|抽象概念|4|—|—|détermination farouche",
+"dignité|di.ɲi.te|n.f.|尊严|La dignité a été préservée.|尊严得到维护。|2022年词汇题|抽象概念|5|—|—|dignité humaine",
+"discrétion|dis.kʁe.sjɔ̃|n.f.|谨慎；低调|La discrétion a été observée.|保持了低调。|2018年词汇题|抽象概念|4|—|—|discrétion professionnelle",
+"domination|dɔ.mi.na.sjɔ̃|n.f.|支配|La domination a été établie.|支配地位被确立。|2020年词汇题|抽象概念|4|—|—|domination culturelle",
+"droiture|dʁwa.tyʁ|n.f.|正直|Sa droiture est reconnue.|他的正直得到认可。|2017年词汇题|抽象概念|3|—|—|droiture morale",
+"endurance|ɑ̃.dy.ʁɑ̃s|n.f.|耐力|L'endurance a été mise à l'épreuve.|耐力受到考验。|2019年词汇题|抽象概念|3|—|—|endurance physique",
+"équité|e.ki.te|n.f.|公平|L'équité a été respectée.|公平得到尊重。|2021年词汇题|抽象概念|4|—|iniquité|équité sociale",
+"estime|ɛs.tim|n.f.|尊重|Il jouit d'une grande estime.|他深受尊敬。|2018年词汇题|抽象概念|4|—|mépris|estime de soi",
+"exigence|ɛɡ.zi.ʒɑ̃s|n.f.|要求|Une exigence a été formulée.|提出了一项要求。|2020年完形|抽象概念|4|—|—|exigence de qualité",
+"fermeté|fɛʁ.me.te|n.f.|坚定|La fermeté a été nécessaire.|坚定是必要的。|2022年词汇题|抽象概念|4|—|mollesse|fermeté de caractère",
+"fiabilité|fi.ja.bi.li.te|n.f.|可靠性|La fiabilité a été testée.|可靠性经过测试。|2019年词汇题|抽象概念|4|—|—|fiabilité des données",
+"fierté|fjɛʁ.te|n.f.|自豪|La fierté a été ressentie.|感到自豪。|2017年词汇题|抽象概念|4|—|honte|fierté nationale",
+"fidélité|fi.de.li.te|n.f.|忠诚|La fidélité a été récompensée.|忠诚得到回报。|2018年词汇题|抽象概念|4|—|infidélité|fidélité à la parole",
+"franchise|fʁɑ̃.ʃiz|n.f.|坦率|La franchise a été appréciée.|坦率受到欣赏。|2020年词汇题|抽象概念|4|—|—|franchise dans les propos",
+"générosité|ʒe.ne.ʁɔ.zi.te|n.f.|慷慨|La générosité a été louée.|慷慨受到赞扬。|2019年词汇题|抽象概念|4|—|avarice|générosité d'esprit",
+"gravité|ɡʁa.vi.te|n.f.|严肃；严重性|La gravité de la situation a été soulignée.|强调了形势的严重性。|2021年完形|抽象概念|4|—|—|gravité des faits",
+"honnêteté|ɔ.nɛ.te.te|n.f.|诚实|L'honnêteté a été mise en doute.|诚实受到质疑。|2018年词汇题|抽象概念|4|—|malhonnêteté|honnêteté intellectuelle",
+"humanité|y.ma.ni.te|n.f.|人性；人类|L'humanité a été éprouvée.|人性经受了考验。|2022年词汇题|抽象概念|4|—|—|humanité souffrante",
+"hypocrisie|i.pɔ.kʁi.zi|n.f.|虚伪|L'hypocrisie a été dénoncée.|虚伪受到谴责。|2020年词汇题|抽象概念|4|—|sincérité|hypocrisie sociale",
+"identité|i.dɑ̃.ti.te|n.f.|身份|L'identité a été vérifiée.|身份被核实。|2019年词汇题|抽象概念|5|—|—|identité culturelle",
+"impartialité|ɛ̃.paʁ.sja.li.te|n.f.|公正|L'impartialité a été garantie.|公正得到保障。|2021年词汇题|抽象概念|4|—|partialité|impartialité du juge",
+"indifférence|ɛ̃.di.fe.ʁɑ̃s|n.f.|冷漠|L'indifférence a été critiquée.|冷漠受到批评。|2018年词汇题|抽象概念|4|—|—|indifférence coupable",
+"indignation|ɛ̃.dig.na.sjɔ̃|n.f.|愤慨|L'indignation a été exprimée.|表达了愤慨。|2020年词汇题|抽象概念|3|—|—|indignation générale",
+"intégrité|ɛ̃.te.ɡʁi.te|n.f.|正直；完整|L'intégrité a été préservée.|正直得以保持。|2022年词汇题|抽象概念|5|—|—|intégrité morale",
+"intuition|ɛ̃.ty.i.sjɔ̃|n.f.|直觉|Une intuition a été confirmée.|直觉得到证实。|2019年词汇题|抽象概念|3|—|—|intuition juste",
+"justesse|ʒys.tɛs|n.f.|准确；恰当|La justesse du propos a été louée.|措辞的恰当受到称赞。|2018年词汇题|抽象概念|3|—|—|justesse d'expression",
+"loyauté|lwa.jo.te|n.f.|忠诚|La loyauté a été récompensée.|忠诚得到回报。|2020年词汇题|抽象概念|4|—|traîtrise|loyauté envers",
+"modération|mɔ.de.ʁa.sjɔ̃|n.f.|节制|La modération a été préconisée.|提倡节制。|2019年词汇题|抽象概念|4|—|excès|modération dans tout",
+"modestie|mɔ.dɛs.ti|n.f.|谦虚|La modestie a été appréciée.|谦虚受到欣赏。|2017年词汇题|抽象概念|3|—|orgueil|modestie sincère",
+"naïveté|na.i.ve.te|n.f.|天真|Sa naïveté a été mise à profit.|他的天真被利用了。|2021年词汇题|抽象概念|3|—|—|naïveté surprenante",
+"noblesse|nɔ.blɛs|n.f.|高贵|La noblesse d'âme a été reconnue.|灵魂的高贵得到认可。|2018年词汇题|抽象概念|3|—|—|noblesse d'âme",
+"originalité|o.ʁi.ʒi.na.li.te|n.f.|独创性|L'originalité a été récompensée.|独创性受到奖励。|2022年词汇题|抽象概念|4|—|conformisme|originalité créative",
+"orgueil|ɔʁ.ɡœj|n.m.|骄傲|L'orgueil a été puni.|骄傲受到了惩罚。|2019年词汇题|抽象概念|4|—|humilité|orgueil démesuré",
+"patience|pa.sjɑ̃s|n.f.|耐心|La patience a été mise à l'épreuve.|耐心受到考验。|2018年词汇题|抽象概念|5|—|impatience|patience infinie",
+"perspicacité|pɛʁ.spi.ka.si.te|n.f.|敏锐|Une perspicacité a été nécessaire.|需要敏锐。|2020年词汇题|抽象概念|3|—|—|perspicacité d'esprit",
+"prudence|pʁy.dɑ̃s|n.f.|谨慎|La prudence a été recommandée.|建议谨慎。|2019年词汇题|抽象概念|5|—|témérité|prudence extrême",
+"rigueur|ʁi.ɡœʁ|n.f.|严谨|La rigueur a été exigée.|要求严谨。|2021年完形|抽象概念|5|—|—|rigueur scientifique",
+"sagesse|sa.ɡɛs|n.f.|智慧|La sagesse a été écoutée.|智慧被倾听。|2017年词汇题|抽象概念|4|—|folie|sagesse populaire",
+"sincérité|sɛ̃.se.ʁi.te|n.f.|真诚|La sincérité a été mise en doute.|真诚受到质疑。|2020年词汇题|抽象概念|5|—|hypocrisie|sincérité totale",
+"solidarité|sɔ.li.da.ʁi.te|n.f.|团结|La solidarité a été manifestée.|表现出团结。|2019年词汇题|抽象概念|5|—|—|solidarité nationale",
+"spontanéité|spɔ̃.ta.ne.i.te|n.f.|自发性|La spontanéité a été encourageante.|自发性令人鼓舞。|2022年词汇题|抽象概念|3|—|—|spontanéité du geste",
+"superficialité|sy.pɛʁ.fi.sja.li.te|n.f.|肤浅|La superficialité a été critiquée.|肤浅受到批评。|2018年词汇题|抽象概念|3|—|profondeur|superficialité de l'analyse",
+"tolérance|tɔ.le.ʁɑ̃s|n.f.|宽容|La tolérance a été prônée.|倡导宽容。|2020年词汇题|抽象概念|5|—|intolérance|tolérance religieuse",
+"transparence|tʁɑ̃s.pa.ʁɑ̃s|n.f.|透明|La transparence a été exigée.|要求透明。|2021年词汇题|抽象概念|4|—|opacité|transparence des comptes",
+"vanité|va.ni.te|n.f.|虚荣|La vanité a été flattée.|虚荣被迎合。|2019年词汇题|抽象概念|3|—|humilité|vanité personnelle",
+"véracité|ve.ʁa.si.te|n.f.|真实性|La véracité a été confirmée.|真实性得到确认。|2022年词汇题|抽象概念|3|—|fausseté|véracité du témoignage",
+"vitalité|vi.ta.li.te|n.f.|活力|La vitalité a été retrouvée.|活力恢复了。|2018年词汇题|抽象概念|4|—|—|vitalité culturelle",
+"vulnérabilité|vyl.ne.ʁa.bi.li.te|n.f.|脆弱性|La vulnérabilité a été réduite.|脆弱性降低了。|2021年词汇题|抽象概念|4|—|—|vulnérabilité sociale",
+"zèle|zɛl|n.m.|热情|Le zèle a été récompensé.|热情得到回报。|2017年词汇题|抽象概念|3|—|—|zèle au travail"
+];
+
+function buildWords(raw){
+  return raw.map((line,i)=>{
+    const p=line.split("|");
+    return {id:"w"+i,word:p[0],ipa:p[1],pos:p[2],meaning:p[3],
+      exFr:p[4],exZh:p[5],source:p[6],theme:p[7],freq:+p[8],
+      syn:p[9],ant:p[10],coll:p[11],custom:false};
+  });
+}
+let WORDS = buildWords(WORD_RAW.concat(WORD_RAW_MORE));
+
+/* ---------- 动词变位数据 ---------- */
+const PERS=["je","tu","il / elle / on","nous","vous","ils / elles"];
+const TENSES=[
+  {k:"pres",n:"现在时"},{k:"fut",n:"简单将来时"},{k:"cond",n:"条件式现在时"},
+  {k:"subj",n:"虚拟式现在时"},{k:"ps",n:"简单过去时"},{k:"pp",n:"过去分词"}
+];
+const SUF_FUT=["ai","as","a","ons","ez","ont"];
+const SUF_COND=["ais","ais","ait","ions","iez","aient"];
+const SUF_PS_ER=["ai","as","a","âmes","âtes","èrent"];
+
+function T(pres,fut,cond,subj,ps,pp){return {pres,fut,cond,subj,ps,pp}}
+function fromStemFut(stem){return SUF_FUT.map(s=>stem+s)}
+function fromStemCond(stem){return SUF_COND.map(s=>stem+s)}
+
+// 第一组 -er 规则生成（含 -cer/-ger 拼写变化）
+function buildER(inf){
+  const b=inf.slice(0,-2);
+  let pres,psStem,ps3;
+  if(/cer$/.test(inf)){
+    const c=b.slice(0,-1);
+    pres=[b+"e",b+"es",b+"e",c+"çons",b+"cez",b+"ent"];psStem=c+"ç";ps3=b;
+  }else if(/ger$/.test(inf)){
+    pres=[b+"e",b+"es",b+"e",b+"eons",b+"ez",b+"ent"];psStem=b+"e";ps3=b;
+  }else{
+    pres=[b+"e",b+"es",b+"e",b+"ons",b+"ez",b+"ent"];psStem=b;ps3=b;
+  }
+  const subjStem=pres[5].slice(0,-3);
+  const subj=[subjStem+"e",subjStem+"es",subjStem+"e",subjStem+"ions",subjStem+"iez",subjStem+"ent"];
+  const psFull=[psStem+"ai",psStem+"as",psStem+"a",psStem+"âmes",psStem+"âtes",(ps3||psStem)+"èrent"];
+  return T(pres,fromStemFut(inf),fromStemCond(inf),subj,psFull,b+"é");
+}
+// 第二组 -ir 规则（finir 型）
+function buildIR(inf){
+  const st=inf.slice(0,-2),iss=st+"iss";
+  return T([st+"s",st+"s",st+"t",iss+"ons",iss+"ez",iss+"ent"],
+    fromStemFut(inf),fromStemCond(inf),
+    [iss+"e",iss+"es",iss+"e",iss+"ions",iss+"iez",iss+"ent"],
+    [st+"is",st+"is",st+"it",st+"îmes",st+"îtes",st+"irent"],st+"i");
+}
+
+const VERBS=[];
+function addV(id,inf,group,sub,ipa,zh,forms){VERBS.push({id,inf,group,sub,ipa,zh,forms})}
+
+// 第一组
+addV("v_parler","parler","第一组","-er 规则型","paʁ.le","说，讲",buildER("parler"));
+addV("v_aimer","aimer","第一组","-er 规则型","e.me","爱，喜欢",buildER("aimer"));
+addV("v_manger","manger","第一组","-ger 拼写变化型","mɑ̃.ʒe","吃",buildER("manger"));
+addV("v_commencer","commencer","第一组","-cer 拼写变化型","kɔ.mɑ̃.se","开始",buildER("commencer"));
+addV("v_travailler","travailler","第一组","-er 规则型","tʁa.va.je","工作",buildER("travailler"));
+addV("v_chercher","chercher","第一组","-er 规则型","ʃɛʁ.ʃe","寻找",buildER("chercher"));
+// 第二组
+addV("v_finir","finir","第二组","-ir 规则型（finir 型）","fi.niʁ","完成，结束",buildIR("finir"));
+addV("v_choisir","choisir","第二组","-ir 规则型（finir 型）","ʃwa.ziʁ","选择",buildIR("choisir"));
+addV("v_réussir","réussir","第二组","-ir 规则型（finir 型）","ʁe.y.siʁ","成功",buildIR("réussir"));
+// 第三组 · partir/sortir/dormir 型
+addV("v_partir","partir","第三组","partir / sortir / dormir 型","paʁ.tiʁ","出发，离开",
+ T(["pars","pars","part","partons","partez","partent"],fromStemFut("partir"),fromStemCond("partir"),
+   ["parte","partes","parte","partions","partiez","partent"],["partis","partis","partit","partîmes","partîtes","partirent"],"parti"));
+addV("v_sortir","sortir","第三组","partir / sortir / dormir 型","sɔʁ.tiʁ","出去",
+ T(["sors","sors","sort","sortons","sortez","sortent"],fromStemFut("sortir"),fromStemCond("sortir"),
+   ["sorte","sortes","sorte","sortions","sortiez","sortent"],["sortis","sortis","sortit","sortîmes","sortîtes","sortirent"],"sorti"));
+addV("v_dormir","dormir","第三组","partir / sortir / dormir 型","dɔʁ.miʁ","睡觉",
+ T(["dors","dors","dort","dormons","dormez","dorment"],fromStemFut("dormir"),fromStemCond("dormir"),
+   ["dorme","dormes","dorme","dormions","dormiez","dorment"],["dormis","dormis","dormit","dormîmes","dormîtes","dormirent"],"dormi"));
+// 第三组 · tenir/venir 及派生词型
+addV("v_venir","venir","第三组","tenir / venir 及派生词型","və.niʁ","来",
+ T(["viens","viens","vient","venons","venez","viennent"],
+   ["viendrai","viendras","viendra","viendrons","viendrez","viendront"],
+   ["viendrais","viendrais","viendrait","viendrions","viendriez","viendraient"],
+   ["vienne","viennes","vienne","venions","veniez","viennent"],
+   ["vins","vins","vint","vînmes","vîntes","vinrent"],"venu"));
+addV("v_tenir","tenir","第三组","tenir / venir 及派生词型","tə.niʁ","拿着；保持",
+ T(["tiens","tiens","tient","tenons","tenez","tiennent"],
+   ["tiendrai","tiendras","tiendra","tiendrons","tiendrez","tiendront"],
+   ["tiendrais","tiendrais","tiendrait","tiendrions","tiendriez","tiendraient"],
+   ["tienne","tiennes","tienne","tenions","teniez","tiennent"],
+   ["tins","tins","tint","tînmes","tîntes","tinrent"],"tenu"));
+addV("v_devenir","devenir","第三组","tenir / venir 及派生词型","də.və.niʁ","变成",
+ T(["deviens","deviens","devient","devenons","devenez","deviennent"],
+   ["deviendrai","deviendras","deviendra","deviendrons","deviendrez","deviendront"],
+   ["deviendrais","deviendrais","deviendrait","deviendrions","deviendriez","deviendraient"],
+   ["devienne","deviennes","devienne","devenions","deveniez","deviennent"],
+   ["devins","devins","devint","devînmes","devîntes","devinrent"],"devenu"));
+// 第三组 · -indre / -soudre 型
+addV("v_peindre","peindre","第三组","-indre / -soudre 型","pɛ̃dʁ","绘画",
+ T(["peins","peins","peint","peignons","peignez","peignent"],
+   ["peindrai","peindras","peindra","peindrons","peindrez","peindront"],
+   ["peindrais","peindrais","peindrait","peindrions","peindriez","peindraient"],
+   ["peigne","peignes","peigne","peignions","peigniez","peignent"],
+   ["peignis","peignis","peignit","peignîmes","peignîtes","peignirent"],"peint"));
+addV("v_résoudre","résoudre","第三组","-indre / -soudre 型","ʁe.zudʁ","解决",
+ T(["résous","résous","résout","résolvons","résolvez","résolvent"],
+   ["résoudrai","résoudras","résoudra","résoudrons","résoudrez","résoudront"],
+   ["résoudrais","résoudrais","résoudrait","résoudrions","résoudriez","résoudraient"],
+   ["résolve","résolves","résolve","résolvions","résolviez","résolvent"],
+   ["résolus","résolus","résolut","résolûmes","résolûtes","résolurent"],"résolu"));
+addV("v_craindre","craindre","第三组","-indre / -soudre 型","kʁɛ̃dʁ","害怕",
+ T(["crains","crains","craint","craignons","craignez","craignent"],
+   ["craindrai","craindras","craindra","craindrons","craindrez","craindront"],
+   ["craindrais","craindrais","craindrait","craindrions","craindriez","craindraient"],
+   ["craigne","craignes","craigne","craignions","craigniez","craignent"],
+   ["craignis","craignis","craignit","craignîmes","craignîtes","craignirent"],"craint"));
+// 第三组 · prendre 型
+addV("v_prendre","prendre","第三组","prendre 及派生词型","pʁɑ̃dʁ","拿，取",
+ T(["prends","prends","prend","prenons","prenez","prennent"],
+   ["prendrai","prendras","prendra","prendrons","prendrez","prendront"],
+   ["prendrais","prendrais","prendrait","prendrions","prendriez","prendraient"],
+   ["prenne","prennes","prenne","prenions","preniez","prennent"],
+   ["pris","pris","prit","prîmes","prîtes","prirent"],"pris"));
+addV("v_comprendre","comprendre","第三组","prendre 及派生词型","kɔ̃.pʁɑ̃dʁ","理解",
+ T(["comprends","comprends","comprend","comprenons","comprenez","comprennent"],
+   ["comprendrai","comprendras","comprendra","comprendrons","comprendrez","comprendront"],
+   ["comprendrais","comprendrais","comprendrait","comprendrions","comprendriez","comprendraient"],
+   ["comprenne","comprennes","comprenne","comprenions","compreniez","comprennent"],
+   ["compris","compris","comprit","comprîmes","comprîtes","comprirent"],"compris"));
+addV("v_apprendre","apprendre","第三组","prendre 及派生词型","a.pʁɑ̃dʁ","学习",
+ T(["apprends","apprends","apprend","apprenons","apprenez","apprennent"],
+   ["apprendrai","apprendras","apprendra","apprendrons","apprendrez","apprendront"],
+   ["apprendrais","apprendrais","apprendrait","apprendrions","apprendriez","apprendraient"],
+   ["apprenne","apprennes","apprenne","apprenions","appreniez","apprennent"],
+   ["appris","appris","apprit","apprîmes","apprîtes","apprirent"],"appris"));
+// 第三组 · mettre / battre 型
+addV("v_mettre","mettre","第三组","mettre / battre 型","mɛtʁ","放，放置",
+ T(["mets","mets","met","mettons","mettez","mettent"],
+   ["mettrai","mettras","mettra","mettrons","mettrez","mettront"],
+   ["mettrais","mettrais","mettrait","mettrions","mettriez","mettraient"],
+   ["mette","mettes","mette","mettions","mettiez","mettent"],
+   ["mis","mis","mit","mîmes","mîtes","mirent"],"mis"));
+addV("v_battre","battre","第三组","mettre / battre 型","batʁ","打，击败",
+ T(["bats","bats","bat","battons","battez","battent"],
+   ["battrai","battras","battra","battrons","battrez","battront"],
+   ["battrais","battrais","battrait","battrions","battriez","battraient"],
+   ["batte","battes","batte","battions","battiez","battent"],
+   ["battis","battis","battit","battîmes","battîtes","battirent"],"battu"));
+// 第三组 · 高度不规则核心动词
+addV("v_être","être","第三组","高度不规则核心动词","ɛtʁ","是",
+ T(["suis","es","est","sommes","êtes","sont"],
+   ["serai","seras","sera","serons","serez","seront"],
+   ["serais","serais","serait","serions","seriez","seraient"],
+   ["sois","sois","soit","soyons","soyez","soient"],
+   ["fus","fus","fut","fûmes","fûtes","furent"],"été"));
+addV("v_avoir","avoir","第三组","高度不规则核心动词","a.vwaʁ","有",
+ T(["ai","as","a","avons","avez","ont"],
+   ["aurai","auras","aura","aurons","aurez","auront"],
+   ["aurais","aurais","aurait","aurions","auriez","auraient"],
+   ["aie","aies","ait","ayons","ayez","aient"],
+   ["eus","eus","eut","eûmes","eûtes","eurent"],"eu"));
+addV("v_aller","aller","第三组","高度不规则核心动词","a.le","去",
+ T(["vais","vas","va","allons","allez","vont"],
+   ["irai","iras","ira","irons","irez","iront"],
+   ["irais","irais","irait","irions","iriez","iraient"],
+   ["aille","ailles","aille","allions","alliez","aillent"],
+   ["allai","allas","alla","allâmes","allâtes","allèrent"],"allé"));
+addV("v_faire","faire","第三组","高度不规则核心动词","fɛʁ","做，制作",
+ T(["fais","fais","fait","faisons","faites","font"],
+   ["ferai","feras","fera","ferons","ferez","feront"],
+   ["ferais","ferais","ferait","ferions","feriez","feraient"],
+   ["fasse","fasses","fasse","fassions","fassiez","fassent"],
+   ["fis","fis","fit","fîmes","fîtes","firent"],"fait"));
+addV("v_pouvoir","pouvoir","第三组","高度不规则核心动词","pu.vwaʁ","能够",
+ T(["peux","peux","peut","pouvons","pouvez","peuvent"],
+   ["pourrai","pourras","pourra","pourrons","pourrez","pourront"],
+   ["pourrais","pourrais","pourrait","pourrions","pourriez","pourraient"],
+   ["puisse","puisses","puisse","puissions","puissiez","puissent"],
+   ["pus","pus","put","pûmes","pûtes","purent"],"pu"));
+addV("v_vouloir","vouloir","第三组","高度不规则核心动词","vu.lwaʁ","想要",
+ T(["veux","veux","veut","voulons","voulez","veulent"],
+   ["voudrai","voudras","voudra","voudrons","voudrez","voudront"],
+   ["voudrais","voudrais","voudrait","voudrions","voudriez","voudraient"],
+   ["veuille","veuilles","veuille","voulions","vouliez","veuillent"],
+   ["voulus","voulus","voulut","voulûmes","voulûtes","voulurent"],"voulu"));
+addV("v_savoir","savoir","第三组","高度不规则核心动词","sa.vwaʁ","知道，会",
+ T(["sais","sais","sait","savons","savez","savent"],
+   ["saurai","sauras","saura","saurons","saurez","sauront"],
+   ["saurais","saurais","saurait","saurions","sauriez","sauraient"],
+   ["sache","saches","sache","sachions","sachiez","sachent"],
+   ["sus","sus","sut","sûmes","sûtes","surent"],"su"));
+addV("v_voir","voir","第三组","高度不规则核心动词","vwaʁ","看见",
+ T(["vois","vois","voit","voyons","voyez","voient"],
+   ["verrai","verras","verra","verrons","verrez","verront"],
+   ["verrais","verrais","verrait","verrions","verriez","verraient"],
+   ["voie","voies","voie","voyions","voyiez","voient"],
+   ["vis","vis","vit","vîmes","vîtes","virent"],"vu"));
+addV("v_devoir","devoir","第三组","高度不规则核心动词","də.vwaʁ","应该；欠",
+ T(["dois","dois","doit","devons","devez","doivent"],
+   ["devrai","devras","devra","devrons","devrez","devront"],
+   ["devrais","devrais","devrait","devrions","devriez","devraient"],
+   ["doive","doives","doive","devions","deviez","doivent"],
+   ["dus","dus","dut","dûmes","dûtes","durent"],"dû"));
+addV("v_falloir","falloir","第三组","高度不规则核心动词（无人称）","fa.lwaʁ","必须（无人称）",
+ T(["—","—","faut","—","—","—"],
+   ["—","—","faudra","—","—","—"],
+   ["—","—","faudrait","—","—","—"],
+   ["—","—","faille","—","—","—"],
+   ["—","—","fallut","—","—","—"],"fallu"));
+addV("v_valoir","valoir","第三组","高度不规则核心动词","va.lwaʁ","价值",
+ T(["vaux","vaux","vaut","valons","valez","valent"],
+   ["vaudrai","vaudras","vaudra","vaudrons","vaudrez","vaudront"],
+   ["vaudrais","vaudrais","vaudrait","vaudrions","vaudriez","vaudraient"],
+   ["vaille","vailles","vaille","valions","valiez","vaillent"],
+   ["valus","valus","valut","valûmes","valûtes","valurent"],"valu"));
+
+/* ---------- 语法考点数据（四层标注） ---------- */
+const GRAMMAR=[
+{id:"g_subj_pres",name:"Subjonctif présent",zh:"虚拟式现在时",term:"subjonctif présent",weight:"高",count:19,
+ rule:"虚拟式现在时由直陈式现在时第三人称复数词干（ ils 形式去掉 -ent）加词尾 -e / -es / -e / -ions / -iez / -ent 构成。用于表达愿望、必要、怀疑、情感等主观态度。",
+ form:["完形填空逻辑衔接","翻译中的语气选择","写作句式结构"],
+ traps:[
+  "中国学生常在 « il faut que » 后误用直陈式：写成 « il faut que tu fais »，正确应为 « il faut que tu fasses »。",
+  "把 être / avoir 的虚拟式写错：sois / soient、aie / aient，而非 suis / sont、ai / ont。",
+  "混淆 « je pense que »（直陈式）与 « je ne pense pas que »（虚拟式）。"],
+ qs:[
+  {q:"Il faut que tu ___ à l'heure demain.",opts:["es","sois","seras","étais"],a:1,exp:"« il faut que » 后必须用虚拟式现在时，être 的第二人称单数虚拟式为 sois。"},
+  {q:"Je ne crois pas qu'il ___ la vérité.",opts:["dit","dise","dira","disait"],a:1,exp:"否定形式 « ne pas croire que » 表达怀疑，后接虚拟式 dise。"},
+  {q:"Bien qu'il ___ fatigué, il continue à travailler.",opts:["est","soit","sera","était"],a:1,exp:"« bien que » 引导让步从句，要求虚拟式，être 的第三人称单数为 soit。"}]},
+{id:"g_subj_pass",name:"Subjonctif passé",zh:"虚拟式过去时",term:"subjonctif passé",weight:"中",count:8,
+ rule:"由虚拟式现在时的助动词（être / avoir）+ 过去分词构成，表示先于主句动作完成的虚拟动作。",
+ form:["翻译中的时态选择","完形填空逻辑衔接"],
+ traps:[
+  "忽略 « avant que » 后用虚拟式现在时、« après que » 后用直陈式这一对抗关系。",
+  "把 « il faut que tu aies fini » 误写成 « tu sois fini »：finir 的助动词是 avoir。"],
+ qs:[
+  {q:"Il faut que tu ___ ton travail avant midi.",opts:["aies fini","sois fini","as fini","finis"],a:0,exp:"虚拟式过去时：虚拟式 avoir (aies) + 过去分词 fini。"},
+  {q:"Je doute qu'elle ___ déjà partie.",opts:["est","soit","soit déjà partie","ait déjà parties"],a:2,exp:"partir 用 être 作助动词，虚拟式过去时为 soit partie，与主语 elle 性数配合。"}]},
+{id:"g_cond_pres",name:"Conditionnel présent",zh:"条件式现在时",term:"conditionnel présent",weight:"高",count:14,
+ rule:"条件式现在时词干与简单将来时相同（不定式或将来时词干），加未完成过去时词尾 -ais / -ais / -ait / -ions / -iez / -aient。用于假设、委婉请求、推测与将来中的过去。",
+ form:["翻译中的语气选择","写作句式结构","完形填空逻辑衔接"],
+ traps:[
+  "与简单将来时混淆：条件式表假设或委婉，将来时表确定。",
+  "在 « si + imparfait » 主句中误用将来时，正确应为条件式：« Si j'avais le temps, je viendrais »。"],
+ qs:[
+  {q:"Si j'avais le temps, je ___ avec vous.",opts:["vais","irai","irais","allais"],a:2,exp:"si + 未完成过去时，主句用条件式现在时 irais。"},
+  {q:"Je ___ vouloir vous poser une question.",opts:["voudrai","voudrais","veux","voulais"],a:1,exp:"委婉请求用条件式现在时 voudrais。"}]},
+{id:"g_cond_pass",name:"Conditionnel passé",zh:"条件式过去时",term:"conditionnel passé",weight:"中",count:7,
+ rule:"由条件式现在时的助动词 + 过去分词构成，表示过去未实现的假设、遗憾或对过去的推测。",
+ form:["翻译中的时态选择","写作句式结构"],
+ traps:[
+  "在 « si j'avais su » 的主句中误用条件式现在时，应为条件式过去时 « j'aurais su »。",
+  "忽略助动词与主语的性数配合：« elle serait partie »。"],
+ qs:[
+  {q:"Si j'avais su, je ___ plus tôt.",opts:["viens","viendrais","serais venu","viendrai"],a:2,exp:"过去未实现的假设用条件式过去时 serais venu。"}]},
+{id:"g_concordance",name:"Concordance des temps",zh:"时态配合",term:"concordance des temps",weight:"高",count:17,
+ rule:"主句为过去时态时，从句时态需相应后移：现在时→未完成过去时，简单将来时→条件式现在时，复合过去时→愈过去时。这是专八翻译与写作的核心得分点。",
+ form:["翻译中的时态选择","完形填空逻辑衔接","写作句式结构"],
+ traps:[
+  "将 « Il dit qu'il vient » 直接改为 « Il a dit qu'il vient »，正确应为 « qu'il venait »。",
+  "间接引语中把 « je serai là » 误改为 « je serais là » 之外的形式，如 « j'étais là »。",
+  "忽略 « après que » 后使用直陈式而非虚拟式。"],
+ qs:[
+  {q:"Il a dit qu'il ___ le lendemain.",opts:["vient","viendra","viendrait","est venu"],a:2,exp:"主句为复合过去时，从句将来时后移为条件式现在时 viendrait。"},
+  {q:"Elle m'a raconté qu'elle ___ déjà ce livre.",opts:["lit","lira","avait lu","a lu"],a:2,exp:"先于主句完成的动作用愈过去时 avait lu。"}]},
+{id:"g_imparfait_pc",name:"Imparfait vs passé composé",zh:"未完成过去时与复合过去时",term:"imparfait / passé composé",weight:"高",count:21,
+ rule:"未完成过去时描写背景、状态、习惯与持续性动作；复合过去时叙述已完成、有明确时间点的事件。二者的叙事/背景区分是完形填空与翻译的高频考点。",
+ form:["完形填空逻辑衔接","翻译中的时态选择","写作句式结构"],
+ traps:[
+  "在背景描写处误用复合过去时：« Il pleuvait quand je suis sorti » 不能写成 « Il a plu »。",
+  "把 « quand j'étais petit » 的习惯性动作误用复合过去时。",
+  "忽视 « pendant que » 后常用未完成过去时表持续背景。"],
+ qs:[
+  {q:"Il ___ quand je suis sorti.",opts:["pleut","a plu","pleuvait","pleuvra"],a:2,exp:"« quand + 复合过去时 » 表打断，主句背景动作用未完成过去时 pleuvait。"},
+  {q:"Quand j'étais enfant, je ___ au parc chaque dimanche.",opts:["allai","vais","allais","irais"],a:2,exp:"习惯性动作（chaque dimanche）用未完成过去时 allais。"}]},
+{id:"g_passif",name:"Voix passive",zh:"被动语态",term:"voix passive",weight:"中",count:9,
+ rule:"由 être（各时态）+ 过去分词构成，被动语态的过去分词须与主语性数配合；动作施事由 par / de 引出。",
+ form:["翻译中的句式转换","写作句式结构","完形填空逻辑衔接"],
+ traps:[
+  "遗漏性数配合：« Les lettres a été écrites » 应为 « ont été écrites »。",
+  "混淆 par（动作）与 de（情感/状态）：« Il est respecté de tous »。"],
+ qs:[
+  {q:"Les documents ___ déjà ___ par le comité.",opts:["ont ... examiné","ont été ... examinés","sont ... examinant","avaient ... examiné"],a:1,exp:"被动语态复合过去时：ont été + 过去分词，与主语 les documents 配合为 examinés。"}]},
+{id:"g_relatifs",name:"Pronoms relatifs",zh:"关系代词",term:"pronoms relatifs (dont / où / ce qui / ce que / lequel)",weight:"高",count:18,
+ rule:"qui 作主语，que 作直接宾语，dont 作 de 的补语（含 possessif、parler de、avoir besoin de），où 作地点/时间状语，lequel 用于介词后并性数变化，ce qui / ce que 引导无先行词从句。",
+ form:["完形填空逻辑衔接","翻译中的句式结构","写作句式结构"],
+ traps:[
+  "混淆 dont 与 lequel：« le livre dont je parle » 不能用 « duquel » 替换（除非介词短语复杂）。",
+  "把 « la ville où j'habite » 误写成 « que j'habite »。",
+  "ce qui 与 ce que 的区分：作主语用 ce qui，作宾语用 ce que。"],
+ qs:[
+  {q:"Voici le roman ___ je t'ai parlé.",opts:["que","qui","dont","où"],a:2,exp:"parler de qch，de 的补语用 dont。"},
+  {q:"Je ne sais pas ___ faire.",opts:["ce qui","ce que","qui","que"],a:1,exp:"faire 的直接宾语用 ce que。"},
+  {q:"La maison ___ il habite est grande.",opts:["que","dont","où","lequel"],a:2,exp:"habiter dans la maison，地点状语用 où。"}]},
+{id:"g_pronoms",name:"Pronoms personnels en / y / le / la / les",zh:"人称代词 en / y / le / la / les 的位置",term:"pronoms personnels (en, y, le, la, les)",weight:"高",count:16,
+ rule:"宾语人称代词置于变位动词之前；复合时态中置于助动词之前；肯定命令式中置于动词之后并用连字符；多个代词顺序为 me/te/se/nous/vous + le/la/les + lui/leur + y + en。",
+ form:["完形填空逻辑衔接","翻译中的句式结构"],
+ traps:[
+  "把代词放在动词后：« Je le vois » 误写成 « Je vois le »。",
+  "肯定命令式中位置错误：« Donne-le-moi » 而非 « Me le donne »。",
+  "混淆 en（de + 名词/数量）与 y（à + 地点/事物）。"],
+ qs:[
+  {q:"J'ai acheté des pommes, j'___ ai mangé deux.",opts:["y","en","les","lui"],a:1,exp:"en 代替 de + 名词，指数量中的一部分。"},
+  {q:"Tu vas à Paris ? Oui, j'___ vais demain.",opts:["y","en","l'y","là"],a:0,exp:"y 代替 à + 地点名词。"},
+  {q:"Donne-moi le livre. → Donne-___.",opts:["me le","le-moi","le me","moi-le"],a:1,exp:"肯定命令式中代词后置并用连字符：Donne-le-moi。"}]},
+{id:"g_prep_inf",name:"Prépositions + infinitif",zh:"介词后接不定式结构",term:"prépositions suivies de l'infinitif",weight:"高",count:13,
+ rule:"部分动词/形容词后须接介词 + 不定式：au risque de + inf.、se résoudre à + inf.、s'attendre à + inf.、être disposé à + inf.、éviter de + inf.、se mettre à + inf.。搭配具有固定性，是词汇语法题的直接考点。",
+ form:["词汇语法选择题","完形填空逻辑衔接","翻译中的句式结构"],
+ traps:[
+  "遗漏介词：« se résoudre à partir » 误写成 « se résoudre partir »。",
+  "混淆 « au risque de »（冒着……风险）与 « en risquant de » 的语义差别。",
+  "把 « s'attendre à » 中的 à 误用 de。"],
+ qs:[
+  {q:"Il s'est résolu ___ avouer la vérité.",opts:["de","à","pour","en"],a:1,exp:"se résoudre à + infinitif，固定搭配意为“决心做”。"},
+  {q:"Il a agi au risque ___ perdre son poste.",opts:["de","à","pour","sur"],a:0,exp:"au risque de + infinitif，意为“冒着……的风险”。"}]},
+{id:"g_participe",name:"Accord du participe passé",zh:"过去分词的配合",term:"accord du participe passé",weight:"高",count:15,
+ rule:"以 être 作助动词时，过去分词与主语性数配合；以 avoir 作助动词时，仅当直接宾语提前至动词前才配合；代词 en 一般不引起配合。",
+ form:["词汇语法选择题","写作句式结构","翻译中的句式选择"],
+ traps:[
+  "忽略 « les lettres qu'il a écrites » 中 writtens 与前置宾语 les lettres 的配合。",
+  "把 « elle est allée » 误写成 « elle est allé »。",
+  "误认为 « des pommes, j'en ai mangé » 中 mangé 需要配合。"],
+ qs:[
+  {q:"Les lettres qu'il a ___ sont émouvantes.",opts:["écrit","écrite","écrits","écrites"],a:3,exp:"直接宾语 les lettres 提前，过去分词配合为 écrites。"},
+  {q:"Elle est ___ très tôt ce matin.",opts:["parti","partie","partis","parties"],a:1,exp:"être 作助动词，过去分词与主语 elle 配合为 partie。"}]},
+{id:"g_part_pres",name:"Participe présent",zh:"现在分词",term:"participe présent",weight:"低",count:5,
+ rule:"由动词现在时 nous 形式词干 + -ant 构成，表示与主句动作同时发生的伴随动作，并保留动词的宾语/副词修饰。",
+ form:["写作句式结构","翻译中的句式选择"],
+ traps:[
+  "把现在分词当作形容词忽略其后宾语：« en lisant le journal »。",
+  "混淆 « en + participe présent » 与 gérondif 的用法。"],
+ qs:[
+  {q:"___ le journal, il a appris la nouvelle.",opts:["Lisant","Lire","Lu","En lire"],a:0,exp:"现在分词 Lisant 表示与主句同时发生的动作。"}]},
+{id:"g_inversion",name:"Inversion",zh:"倒装结构",term:"inversion du sujet",weight:"中",count:10,
+ rule:"疑问句中主语与动词倒装；以否定副词（ne... jamais / à peine / sans doute 等）开头的句子也须倒装；分词从句（ participe passé 置于句首）同样倒装。",
+ form:["写作句式结构","翻译中的句式选择"],
+ traps:[
+  "在 « Peut-être » 后用正常语序，规范写法为 « Peut-être a-t-il raison »。",
+  "倒装时忽略插入 t- 以避免元音冲突：« arrive-t-il »。"],
+ qs:[
+  {q:"___ -il raison ?",opts:["A","Peut-être a","Est-ce qu'il a","Il a"],a:0,exp:"倒装疑问句中动词在前：A-t-il raison ?"}]},
+{id:"g_mise_relief",name:"Mise en relief",zh:"强调结构",term:"mise en relief (c'est ... qui / que)",weight:"中",count:11,
+ rule:"« c'est ... qui » 强调主语，« c'est ... que » 强调宾语或状语，被强调成分置于 c'est 与 qui / que 之间。",
+ form:["写作句式结构","翻译中的句式选择"],
+ traps:[
+  "混淆 qui 与 que：强调主语用 qui，强调其他成分用 que。",
+  "强调代词时误用 « c'est moi qui » 之后的动词配合。"],
+ qs:[
+  {q:"C'est Marie ___ a trouvé la solution.",opts:["que","qui","dont","où"],a:1,exp:"强调主语 Marie，用 c'est ... qui。"}]},
+{id:"g_discours_indirect",name:"Discours indirect",zh:"间接引语",term:"discours indirect",weight:"中",count:9,
+ rule:"直接引语转间接引语时须调整人称、时间状语（hier→la veille、demain→le lendemain）与时态（遵循时态配合规则），疑问句转为 que / si 引导的从句。",
+ form:["翻译中的时态选择","写作句式结构"],
+ traps:[
+  "保留直接引语的时间状语：« Il a dit qu'il viendrait demain » 应为 « le lendemain »。",
+  "把一般疑问句误用 que 而非 si 引导。"],
+ qs:[
+  {q:"Il m'a demandé si je ___ disponible.",opts:["suis","étais","serai","sois"],a:1,exp:"主句过去时，从句现在时后移为未完成过去时 étais。"}]}
+];
+
+/* ---------- 近义辨析数据 ---------- */
+const SYNONYMS=[
+{id:"s1",wA:"dénué de",wB:"dépourvu de",title:"dénué de ↔ dépourvu de",
+ diffA:"语域偏书面、抽象，常修饰品质、情感等抽象名词（dénué de sens / de scrupules），语气更强。",
+ diffB:"语域中性，既可修饰抽象也可修饰具体缺乏（dépourvu de ressources / d'argent），使用更广。",
+ exA:"Un propos dénué de sens.",exB:"Une région dépourvue d'usines.",
+ q:"Ce texte est ___ de toute ambiguïté, on ne peut pas s'y tromper.",opts:["dénué","dépourvu"],a:0,
+ exp:"修饰抽象品质「歧义」且强调完全不存在，用 dénué de 更书面、语气更强；dépourvu de 偏具体缺乏。"},
+{id:"s2",wA:"ténacité",wB:"persévérance",title:"ténacité ↔ persévérance",
+ diffA:"强调在困难面前不松手、坚韧不拔的意志力，含「顽固坚持」的力度。",
+ diffB:"强调长期持续努力、锲而不舍的过程，更正面、更侧重时间跨度。",
+ exA:"Sa ténacité a été récompensée.",exB:"La persévérance porte ses fruits.",
+ q:"Après dix ans d'efforts ___ , il a enfin obtenu le prix.",opts:["ténacité","persévérance"],a:1,
+ exp:"强调十年长期持续的努力过程，用 persévérance 更贴切；ténacité 更强调面对阻力时的不松手。"},
+{id:"s3",wA:"irrévocable",wB:"sans appel",title:"irrévocable ↔ sans appel",
+ diffA:"强调决定/法律上不可撤销、不可更改，可用于决定、判决、任命等。",
+ diffB:"强调「无可上诉、无可挽回」，多用于判决、裁决、评价等终局性语境，语气最强。",
+ exA:"Une décision irrévocable.",exB:"Un verdict sans appel.",
+ q:"Le jugement de la cour est ___, aucune autre instance ne peut le modifier.",opts:["irrévocable","sans appel"],a:1,
+ exp:"强调司法裁决终局、不可上诉，用 sans appel；irrévocable 更侧重一般决定不可撤销。"},
+{id:"s4",wA:"rompre avec",wB:"renoncer à",title:"rompre avec ↔ renoncer à",
+ diffA:"强调彻底断绝关系或决裂（rompre avec le passé / avec un ami），含割裂意味。",
+ diffB:"强调主动放弃某种权利、计划、要求（renoncer à un projet / à ses droits）。",
+ exA:"Il a rompu avec son ancien parti.",exB:"Il a renoncé à ses prétentions.",
+ q:"Après des années de procès, elle a finalement ___ à toute réclamation.",opts:["rompu","renoncé"],a:1,
+ exp:"放弃权利主张用 renoncer à；rompre avec 用于断绝关系。"},
+{id:"s5",wA:"prendre qqn de court",wB:"surprendre qqn",title:"prendre qqn de court ↔ surprendre qqn",
+ diffA:"强调使对方措手不及、来不及反应，含「抢先一步」的策略意味。",
+ diffB:"泛指使某人惊讶，侧重心理上的意外感。",
+ exA:"La nouvelle mesure a pris les concurrents de court.",exB:"La nouvelle l'a surpris.",
+ q:"En annonçant sa démission à l'improviste, il a ___ tout le monde ___.",opts:["pris ... de court","surpris"],a:0,
+ exp:"强调突然宣布使人措手不及、来不及应对，用 prendre qqn de court。"},
+{id:"s6",wA:"conditionné par",wB:"déterminé par",title:"conditionné par ↔ déterminé par",
+ diffA:"强调受……制约、以……为条件，含外部约束依赖的意味。",
+ diffB:"强调由……决定、取决于，因果确定性更强。",
+ exA:"Le résultat est conditionné par le temps.",exB:"Le choix a été déterminé par le coût.",
+ q:"L'issue du projet est étroitement ___ par le financement disponible.",opts:["conditionnée","déterminée"],a:0,
+ exp:"强调受制于资金这一约束条件，用 conditionné par；déterminé par 更强调决定性因果。"},
+{id:"s7",wA:"ambigu",wB:"équivoque",title:"ambigu ↔ équivoque",
+ diffA:"指本身含混不清、可作多种理解，多形容文本、表述、态度。",
+ diffB:"指有歧义、可能造成误解，常含故意模糊或双关意味。",
+ exA:"Une réponse ambiguë.",exB:"Une formule équivoque.",
+ q:"Sa formulation ___ a donné lieu à plusieurs interprétations contradictoires.",opts:["ambiguë","équivoque"],a:0,
+ exp:"强调表述本身含混、多种理解，用 ambigu；équivoque 常含刻意双关。"},
+{id:"s8",wA:"obstination",wB:"entêtement",title:"obstination ↔ entêtement",
+ diffA:"可褒可贬，强调目标明确地坚持，有时含赞许意味。",
+ diffB:"偏贬义，强调固执己见、不听劝告。",
+ exA:"Son obstination a payé.",exB:"Son entêtement a nui au projet.",
+ q:"Malgré les avertissements, son ___ a conduit à l'échec du projet.",opts:["obstination","entêtement"],a:1,
+ exp:"语境贬义，强调不听劝告的固执，用 entêtement。"}
+];
+
+/* ============================================================
+   第二部分：状态与持久化
+   ============================================================ */
+const KEY="tfs8_workbench_v1";
+const DEFAULT={
+  wordMarks:{},       // id -> 'fav'|'got'|'bad'
+  customWords:[],
+  verbStats:{},       // id -> {ok,n}
+  grammarStats:{},    // id -> {ok,n}
+  reviewDone:{},      // key -> 'known'|'again'
+  todayDate:"", todayList:[]
+};
+let S=load();
+function load(){
+  try{const x=JSON.parse(localStorage.getItem(KEY));return Object.assign({},DEFAULT,x||{})}catch(e){return JSON.parse(JSON.stringify(DEFAULT))}
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function allWords(){return WORDS.concat(S.customWords||[])}
+
+/* ============================================================
+   第三部分：通用工具与路由
+   ============================================================ */
+const $=s=>document.querySelector(s);
+const content=$("#content");
+const TITLES={dash:"词汇总览驾驶舱",words:"词汇深度卡片",verbs:"动词变位矩阵",grammar:"语法考点标注解析台",syn:"近义辨析专项训练",heat:"语法考点热力看板",master:"我的掌握度仪表盘",book:"单词本与生词管理",data:"数据导入导出与词库扩展",review:"全局复习队列"};
+const SUBS={dash:"锚定专八核心词汇约3000词 · 真题高频驱动",words:"释义—真题例句—近义辨析—固定搭配 四层信息",verbs:"第三组不规则动词按规律分组 · 六时态完整变位",grammar:"规则—考法—陷阱—练习 四层标注",syn:"专八词汇题核心考法：近义与搭配辨析",heat:"按近5年真题出现频次排列",master:"数据全部来自实际操作",book:"标记“不会”自动汇入生词本",data:"JSON 备份恢复 · 批量扩展词库",review:"跨词汇 / 变位 / 语法 三维聚合"};
+let CUR="dash";
+
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1900)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function go(m){
+  CUR=m;
+  document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===m));
+  $("#pageTitle").textContent=TITLES[m];$("#pageSub").textContent=SUBS[m]||"";
+  $("#sidebar").classList.remove("open");$("#mask").classList.remove("show");
+  render();window.scrollTo(0,0);
+}
+function render(){
+  refreshBadges();
+  const f={dash:renderDash,words:renderWords,verbs:renderVerbs,grammar:renderGrammar,syn:renderSyn,heat:renderHeat,master:renderMaster,book:renderBook,data:renderData,review:renderReview}[CUR];
+  content.innerHTML=f();
+  if(CUR==="verbs")initVerbTest();
+  if(CUR==="grammar")bindGrammar();
+  if(CUR==="syn")bindSyn();
+}
+function refreshBadges(){
+  const n=allWords().length;$("#nWords").textContent=n;
+  $("#revNum").textContent="("+reviewItems().length+")";
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("#menuBtn").onclick=()=>{$("#sidebar").classList.add("open");$("#mask").classList.add("show")};
+$("#mask").onclick=()=>{$("#sidebar").classList.remove("open");$("#mask").classList.remove("show")};
+
+function statOf(){
+  const ws=allWords();let got=0,fav=0,bad=0;
+  ws.forEach(w=>{const m=S.wordMarks[w.id];if(m==="got")got++;if(m==="fav")fav++;if(m==="bad")bad++});
+  return {total:ws.length,got,fav,bad};
+}
+
+/* ---------- 模块1：词汇总览驾驶舱 ---------- */
+function todayWords(){
+  const today=new Date().toISOString().slice(0,10);
+  if(S.todayDate===today&&S.todayList&&S.todayList.length)return S.todayList.map(id=>allWords().find(w=>w.id===id)).filter(Boolean);
+  const ws=allWords();
+  const un=ws.filter(w=>S.wordMarks[w.id]!=="got");
+  const pool=un.length>=20?un:ws;
+  const hi=pool.filter(w=>w.freq>=5),lo=pool.filter(w=>w.freq<5);
+  const picked=hi.slice(0,12).concat(lo.slice(0,20));
+  // 混合打乱
+  for(let i=picked.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[picked[i],picked[j]]=[picked[j],picked[i]]}
+  const list=picked.slice(0,20);
+  S.todayDate=today;S.todayList=list.map(w=>w.id);save();
+  return list;
+}
+function renderDash(){
+  const st=statOf(),remain=Math.max(0,TARGET-st.got);
+  const pct=Math.min(100,st.got/TARGET*100);
+  const R=54,C=2*Math.PI*R;
+  const freq=[5,4,3,2].map(f=>({f,n:allWords().filter(w=>w.freq===f).length}));
+  const maxF=Math.max(1,...freq.map(x=>x.n));
+  const tw=todayWords();
+  return `
+  <div class="hero">
+    <div class="ring"><svg width="126" height="126"><circle cx="63" cy="63" r="${R}" fill="none" stroke="#FBE4ED" stroke-width="11"/><circle cx="63" cy="63" r="${R}" fill="none" stroke="#FF9FC0" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}"/></svg><div class="txt"><b>${st.got}</b><span>已掌握 / ${TARGET}</span></div></div>
+    <div class="heroInfo"><h3>距离完成约 ${TARGET} 词，还有 <span style="color:#d0447a">${remain}</span> 词</h3>
+      <div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>
+      <div class="muted">当前词库 ${st.total} 词（教学大纲 + 近十余年真题高频，剔除专四重复部分），支持通过「数据导入导出」批量扩展至完整 ${TARGET} 词。</div>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-top:16px">
+    <div class="stat"><b>${st.total}</b><span>词库总量（种子）</span></div>
+    <div class="stat"><b style="color:#52C41A">${st.got}</b><span>已掌握</span></div>
+    <div class="stat"><b style="color:#FF9843">${st.fav}</b><span>收藏</span></div>
+    <div class="stat"><b style="color:#F86C6B">${st.bad}</b><span>生词（不会）</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3><span class="dot"></span>按词汇主题筛选</h3><div class="chipbar">
+      <button class="chip on" onclick="dashTheme('全部',this)">全部</button>
+      ${THEMES.map(t=>`<button class="chip" onclick="dashTheme('${t}',this)">${t}</button>`).join("")}
+    </div><div id="themeResult" class="muted">点击主题查看该主题词数与入口。</div></div>
+    <div class="card"><h3><span class="dot"></span>真题年份高频度分布</h3>
+      ${freq.map(x=>`<div class="freqRow"><span class="lb">${x.f} 星高频</span><span class="tr"><i style="width:${(x.n/maxF*100).toFixed(0)}%"></i></span><span class="n">${x.n}词</span></div>`).join("")}
+      <div class="chipbar" style="margin-top:12px"><button class="chip" onclick="go('book')">进入词库筛选 →</button></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3><span class="dot"></span>今日 20 词（未掌握 + 高频混合推送）</h3>
+    <div class="muted">推送逻辑：优先未掌握词中的 5 星真题高频词，再混入其他词，每词标注真题出处。</div>
+    ${tw.map(w=>{const m=S.wordMarks[w.id];return `<div class="todayItem"><div class="w">${esc(w.word)}<small>${esc(w.ipa)} · ${esc(w.meaning)}</small></div><div>${w.theme}</div><div class="src"><span class="tag blue">${esc(w.source)}</span> ${m==="got"?'<span class="tag green">已掌握</span>':""}</div></div>`}).join("")}
+  </div>`;
+}
+function dashTheme(t,el){
+  document.querySelectorAll("#content .chip").forEach(c=>c.classList.remove("on"));el.classList.add("on");
+  const n=t==="全部"?allWords().length:allWords().filter(w=>w.theme===t).length;
+  $("#themeResult").innerHTML=`「${t}」共 <b style="color:#d0447a">${n}</b> 词。<button class="btn sm" style="margin-left:8px" onclick="go('book')">去词库查看</button>`;
+}
+
+/* ---------- 模块2：词汇深度卡片 ---------- */
+let CARD_IDX=0;
+function renderWords(){
+  const ws=allWords();if(!ws.length)return '<div class="card empty">词库为空，请先到「数据导入导出」添加词条。</div>';
+  CARD_IDX=Math.max(0,Math.min(CARD_IDX,ws.length-1));
+  const w=ws[CARD_IDX],m=S.wordMarks[w.id]||"";
+  const synList=(w.syn||"").split(",").map(s=>s.trim()).filter(s=>s&&s!=="—");
+  const antList=(w.ant||"").split(",").map(s=>s.trim()).filter(s=>s&&s!=="—");
+  const collList=(w.coll||"").split(",").map(s=>s.trim()).filter(s=>s&&s!=="—");
+  return `
+  <div class="card">
+    <div class="cardHead"><span class="word">${esc(w.word)}</span><span class="ipa">[${esc(w.ipa)}]</span><span class="pos">${esc(w.pos)}</span><span class="tag blue">${esc(w.source)}</span><span class="tag">${esc(w.theme)}</span><span class="tag ${w.freq>=5?"red":"gray"}">真题 ${w.freq} 星</span></div>
+    <div class="layer"><h4>① 核心释义（专八高频义项）</h4><p style="font-size:15px;font-weight:700;color:#5d2f44">${esc(w.meaning)}</p></div>
+    <div class="layer"><h4>② 专八真题例句</h4><div class="exfr">${esc(w.exFr)}</div><div class="exzh">${esc(w.exZh)}</div><div style="margin-top:6px"><span class="tag blue">${esc(w.source)}</span></div></div>
+    <div class="layer"><h4>③ 近义词 / 反义词 / 易混淆词辨析</h4>
+      <div class="diffRow">
+        <div class="diffBox"><b>近义词</b><p>${synList.length?synList.map(esc).join("、"):"—"}</p></div>
+        <div class="diffBox"><b>反义词</b><p>${antList.length?antList.map(esc).join("、"):"—"}</p></div>
+      </div>
+      <div class="muted" style="margin-top:7px">辨析要点：专八词汇题核心考法为近义辨析，建议结合「近义辨析训练」模块区分语域、搭配与句法位置。</div>
+    </div>
+    <div class="layer"><h4>④ 固定搭配 / 介词搭配（真题完形与词汇题反复考点）</h4>
+      <div>${collList.length?collList.map(c=>`<span class="coll">${esc(c)}</span>`).join(""):'<span class="muted">—</span>'}</div>
+    </div>
+    <div class="markRow">
+      <button class="mk fav ${m==="fav"?"on":""}" onclick="markWord('${w.id}','fav')">⭐ 收藏</button>
+      <button class="mk got ${m==="got"?"on":""}" onclick="markWord('${w.id}','got')">✅ 已掌握</button>
+      <button class="mk bad ${m==="bad"?"on":""}" onclick="markWord('${w.id}','bad')">❌ 不会（进生词本）</button>
+    </div>
+    <div class="deckNav"><button class="btn" onclick="cardMove(-1)">← 上一词</button><span class="muted">${CARD_IDX+1} / ${ws.length}</span><button class="btn pri" onclick="cardMove(1)">下一词 →</button></div>
+  </div>`;
+}
+function cardMove(d){const n=allWords().length;CARD_IDX=(CARD_IDX+d+n)%n;render()}
+function markWord(id,tp){
+  S.wordMarks[id]=S.wordMarks[id]===tp?"":tp;save();render();
+  toast(tp==="fav"?"已收藏":tp==="got"?"标记为已掌握":tp==="bad"?"已加入生词本":"已取消标记");
+}
+
+/* ---------- 模块3：动词变位矩阵 ---------- */
+let V_GROUP="全部",V_SUB="全部",V_TAB="pres";
+function renderVerbs(){
+  const groups=["全部","第一组","第二组","第三组"];
+  const subs=["全部",...Array.from(new Set(VERBS.filter(v=>V_GROUP==="全部"||v.group===V_GROUP).map(v=>v.sub)))];
+  if(!subs.includes(V_SUB))V_SUB="全部";
+  let list=VERBS.filter(v=>(V_GROUP==="全部"||v.group===V_GROUP)&&(V_SUB==="全部"||v.sub===V_SUB));
+  return `
+  <div class="card"><h3><span class="dot"></span>按变位规律分组定位（而非按字母顺序逐词翻找）</h3>
+    <div class="chipbar">${groups.map(g=>`<button class="chip ${V_GROUP===g?"on":""}" onclick="V_GROUP='${g}';V_SUB='全部';render()">${g}</button>`).join("")}</div>
+    <div class="chipbar">${subs.map(s=>`<button class="chip ${V_SUB===s?"on":""}" onclick="V_SUB='${s}';render()">${s}</button>`).join("")}</div>
+    <div class="muted">共 ${list.length} 个动词。第三组不规则动词按规律子分组：partir/sortir/dormir 型 · tenir/venir 及派生词型 · -indre/-soudre 型 · prendre 型 · mettre/battre 型 · 高度不规则核心动词。</div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div>
+      ${list.length?list.map(v=>{
+        const open=V_TAB&&V_OPEN===v.id;
+        return `<div class="accordion ${open?"open":""}" id="acc_${v.id}">
+          <div class="accHead" onclick="accToggle('${v.id}')"><span>${esc(v.inf)}</span><span class="muted">[${esc(v.ipa)}] ${esc(v.zh)}</span><span class="tag ${v.group==="第三组"?"red":v.group==="第二组"?"blue":"green"}">${v.group}</span><span class="ar">▸</span></div>
+          <div class="accBody">
+            <div class="muted" style="margin:10px 0 8px">规律组：${esc(v.sub)}</div>
+            <div class="chipbar">${TENSES.map(t=>`<button class="chip ${V_TAB===t.k?"on":""}" onclick="V_TAB='${t.k}';render()">${t.n}</button>`).join("")}</div>
+            ${tenseBlock(v,V_TAB)}
+          </div></div>`}).join(""):'<div class="card empty">当前筛选无动词。</div>'}
+    </div>
+    <div><div class="card" style="position:sticky;top:76px"><h3><span class="dot"></span>变位自测模式（覆盖 6 个核心时态）</h3><div id="verbTest"></div></div></div>
+  </div>`;
+}
+let V_OPEN=null;
+function accToggle(id){V_OPEN=V_OPEN===id?null:id;render()}
+function tenseBlock(v,k){
+  if(k==="pp")return `<div class="layer" style="margin-top:10px"><h4>过去分词</h4><div style="font-size:20px;font-weight:800;color:#d0447a">${esc(v.forms.pp)}</div></div>`;
+  return `<table class="tbl" style="margin-top:8px"><thead><tr><th>人称</th><th>${TENSES.find(t=>t.k===k).n}</th></tr></thead><tbody>
+    ${PERS.map((p,i)=>`<tr><td>${p}</td><td>${esc(v.forms[k][i]||"—")}</td></tr>`).join("")}
+  </tbody></table>`;
+}
+let VT={v:null,t:null,p:null,ans:""};
+function initVerbTest(){newVerbQ();bindVerbTest()}
+function verbAnswer(v,t,p){return (t==="pp"?v.forms.pp:(v.forms[t][p]||"")).toLowerCase()}
+function newVerbQ(){
+  const t=TENSES[Math.floor(Math.random()*TENSES.length)];VT.t=t.k;
+  if(VT.t==="pp"){VT.p=0}
+  else{VT.p=Math.floor(Math.random()*6)}
+  const pool=VERBS.filter(v=>{const a=verbAnswer(v,VT.t,VT.p);return a&&a!=="—"});
+  VT.v=pool[Math.floor(Math.random()*pool.length)]||VERBS[0];
+  const box=$("#verbTest");if(!box)return;
+  box.innerHTML=`
+    <div class="testBox"><div class="muted">请写出下列变位形式</div>
+      <div class="q">${esc(VT.v.inf)}</div>
+      <div class="hint">${TENSES.find(x=>x.k===VT.t).n}${VT.t==="pp"?"":" · "+PERS[VT.p]}</div>
+      <input type="text" id="vtInput" placeholder="输入变位形式" autocomplete="off">
+      <div style="margin-top:12px"><button class="btn pri" onclick="checkVerb()">提交答案</button> <button class="btn" onclick="newVerbQ()">换一题</button></div>
+      <div class="feedback" id="vtFb"></div>
+    </div>
+    <div class="muted" style="margin-top:10px">共覆盖 6 类核心形式（现在时 / 简单将来时 / 条件式现在时 / 虚拟式现在时 / 简单过去时 / 过去分词）。<br>当前正确率：${(()=>{const s=S.verbStats[VT.v.id];return s?Math.round(s.ok/s.n*100)+"% ("+s.ok+"/"+s.n+")":"未测试"})()}</div>`;
+}
+function checkVerb(){
+  const val=($("#vtInput").value||"").trim().toLowerCase().replace(/\s+/g," ");
+  const right=verbAnswer(VT.v,VT.t,VT.p);
+  const ok=val===right;
+  const s=S.verbStats[VT.v.id]||{ok:0,n:0};s.n++;if(ok)s.ok++;S.verbStats[VT.v.id]=s;save();
+  $("#vtFb").innerHTML=ok?'<span style="color:#52C41A">✅ 正确！</span>':`<span style="color:#F86C6B">❌ 正确答案：${esc(right)}（已加入复习队列）</span>`;
+  refreshBadges();
+}
+function bindVerbTest(){const el=$("#vtInput");if(el)el.onkeydown=e=>{if(e.key==="Enter")checkVerb()}}
+
+/* ---------- 模块4：语法考点标注解析台 ---------- */
+let G_OPEN="g_subj_pres";
+function renderGrammar(){
+  return `
+  <div class="card"><h3><span class="dot"></span>四层标注：规则 → 专八考法 → 易错陷阱 → 微练习</h3>
+    <div class="muted">词汇语法部分共 20 分：同义替换 10 分 + 完形填空 10 分。以下每个语法点均标注其在这两类题型及翻译、写作中的考查形式，并标记高频 / 中频 / 低频。</div>
+  </div>
+  <div style="margin-top:16px">
+  ${GRAMMAR.map(g=>`<div class="accordion ${G_OPEN===g.id?"open":""}" id="gacc_${g.id}">
+    <div class="accHead" onclick="G_OPEN=G_OPEN==='${g.id}'?'':'${g.id}';render()">
+      <span>${esc(g.name)}</span><span class="muted">${esc(g.zh)}</span>
+      <span class="tag ${g.weight==="高"?"red":g.weight==="中"?"orange":"gray"}">${g.weight}频</span>
+      <span class="tag blue">近5年 ${g.count} 次</span><span class="ar">▸</span>
+    </div>
+    <div class="accBody">${grammarLayers(g)}</div>
+  </div>`).join("")}
+  </div>`;
+}
+function grammarLayers(g){
+  const st=S.grammarStats[g.id]||{ok:0,n:0};
+  return `
+  <div class="glayer l1"><span class="lab">第一层 · 规则</span><h5>${esc(g.name)} — ${esc(g.zh)}</h5><p>${esc(g.rule)}</p></div>
+  <div class="glayer l2"><span class="lab">第二层 · 专八考查形式</span>
+    <h5>本题考查形式标签</h5><div>${g.form.map(f=>`<span class="tag blue">${esc(f)}</span>`).join("")}<span class="tag ${g.weight==="高"?"red":"orange"}">${g.weight}频 · 近5年 ${g.count} 次</span></div></div>
+  <div class="glayer l3"><span class="lab">第三层 · 真题级易错陷阱</span>
+    <h5>中国学生典型错误</h5>${g.traps.map(t=>`<div class="trap">⚠ ${esc(t)}</div>`).join("")}</div>
+  <div class="glayer l4"><span class="lab">第四层 · 微练习</span>
+    <h5>专八风格小题（做完即时显示答案与解析）</h5>
+    ${g.qs.map((q,qi)=>`<div class="quiz" data-gid="${g.id}" data-qi="${qi}">
+      <div style="font-weight:600;margin-bottom:6px">${qi+1}. ${esc(q.q)}</div>
+      ${q.opts.map((o,oi)=>`<div class="opt" onclick="answerQ('${g.id}',${qi},${oi},this)">${String.fromCharCode(65+oi)}. ${esc(o)}</div>`).join("")}
+      <div class="exp" id="exp_${g.id}_${qi}">✅ 正确答案：${String.fromCharCode(65+q.a)}. ${esc(q.opts[q.a])}<br>解析：${esc(q.exp)}</div>
+    </div>`).join("")}
+    <div class="muted" style="margin-top:10px">练习记录：${st.n?`已练 ${st.n} 次，正确 ${st.ok} 次（${Math.round(st.ok/st.n*100)}%）`:"尚未练习"}</div>
+  </div>`;
+}
+function bindGrammar(){}
+function answerQ(gid,qi,oi,el){
+  const g=GRAMMAR.find(x=>x.id===gid),q=g.qs[qi],ok=oi===q.a;
+  const box=el.closest(".quiz");
+  box.querySelectorAll(".opt").forEach((o,i)=>{o.classList.remove("sel");if(i===q.a)o.classList.add("right");else if(i===oi&&!ok)o.classList.add("wrong")});
+  $("#exp_"+gid+"_"+qi).classList.add("show");
+  const st=S.grammarStats[gid]||{ok:0,n:0};st.n++;if(ok)st.ok++;S.grammarStats[gid]=st;
+  if(!ok)toast("答错了，该题已加入复习队列");else toast("回答正确");
+  save();refreshBadges();
+}
+
+/* ---------- 模块5：近义辨析专项训练 ---------- */
+function renderSyn(){
+  return `<div class="card"><h3><span class="dot"></span>真题高频辨析组</h3><div class="muted">专八词汇题的本质是近义 / 固定搭配辨析。做完一组后应能说出「这两个词在什么语境下不能互换」。</div></div>
+  <div class="grid g2" style="margin-top:16px">
+  ${SYNONYMS.map(s=>`<div class="card"><h3>⚖️ ${esc(s.title)}</h3>
+    <div class="diffBox"><b>${esc(s.a)}</b><p>${esc(s.diffA)}</p><div class="exfr" style="margin-top:5px">${esc(s.exA)}</div></div>
+    <div class="diffBox" style="margin-top:8px"><b>${esc(s.b)}</b><p>${esc(s.diffB)}</p><div class="exfr" style="margin-top:5px">${esc(s.exB)}</div></div>
+    <div class="quiz" data-sid="${s.id}">
+      <div style="font-weight:600;margin:12px 0 6px">二选一辨析题</div>
+      <div style="font-size:13px;margin-bottom:8px">${esc(s.q)}</div>
+      ${s.opts.map((o,oi)=>`<div class="opt" onclick="answerSyn('${s.id}',${oi},this)">${String.fromCharCode(65+oi)}. ${esc(o)}</div>`).join("")}
+      <div class="exp" id="sexp_${s.id}"></div>
+    </div>
+  </div>`).join("")}
+  </div>`;
+}
+function bindSyn(){}
+function answerSyn(sid,oi,el){
+  const s=SYNONYMS.find(x=>x.id===sid),ok=oi===s.a,box=el.closest(".quiz");
+  box.querySelectorAll(".opt").forEach((o,i)=>{o.classList.remove("sel");if(i===s.a)o.classList.add("right");else if(i===oi&&!ok)o.classList.add("wrong")});
+  $("#sexp_"+sid).innerHTML=`✅ 正确答案：${esc(s.opts[s.a])}<br>解析：${esc(s.exp)}`;
+  $("#sexp_"+sid).classList.add("show");
+  toast(ok?"辨析正确":"辨析错误，请体会语境差异");
+}
+
+/* ---------- 模块6：语法考点热力图 / 权重看板 ---------- */
+function renderHeat(){
+  const sorted=[...GRAMMAR].sort((a,b)=>b.count-a.count);
+  const color=g=>g.weight==="高"?"linear-gradient(135deg,#F86C6B,#FF9B9A)":g.weight==="中"?"linear-gradient(135deg,#FF9843,#FFC08A)":"linear-gradient(135deg,#4096FF,#8FC0FF)";
+  return `<div class="card"><h3><span class="dot"></span>专八考查频率热力图</h3>
+    <div class="legend"><span><i style="background:#F86C6B"></i>高频（必须拿下）</span><span><i style="background:#FF9843"></i>中频</span><span><i style="background:#4096FF"></i>低频</span></div>
+    <div class="heat">${sorted.map((g,i)=>`<div class="heatCell" style="background:${color(g)}" onclick="goGrammar('${g.id}')">
+      <div><b>${i+1}. ${esc(g.zh)}</b></div><div><small>${esc(g.name)}<br>近5年 ${g.count} 次 · ${g.weight}频</small></div></div>`).join("")}</div>
+  </div>`;
+}
+function goGrammar(id){G_OPEN=id;go("grammar")}
+
+/* ---------- 模块7：我的掌握度仪表盘 ---------- */
+function renderMaster(){
+  const st=statOf();
+  const vg={};VERBS.forEach(v=>{const s=S.verbStats[v.id];if(s){const g=v.sub;(vg[g]=vg[g]||{ok:0,n:0});vg[g].ok+=s.ok;vg[g].n+=s.n}});
+  const gs=GRAMMAR.filter(g=>S.grammarStats[g.id]);
+  return `
+  <div class="grid g3">
+    <div class="card"><h3>📕 词汇</h3>
+      ${progLine("已掌握 / 目标",st.got,TARGET,"#52C41A")}
+      ${progLine("生词本",st.bad,Math.max(1,st.total),"#F86C6B")}
+      ${progLine("收藏",st.fav,Math.max(1,st.total),"#FF9843")}
+      <div class="muted">已掌握 ${st.got} / ${st.total} 词（种子库），目标 ${TARGET} 词。</div></div>
+    <div class="card"><h3>🔀 动词变位（按组正确率）</h3>
+      ${Object.keys(vg).length?Object.entries(vg).map(([g,s])=>{const p=Math.round(s.ok/s.n*100);return progLine(g,p,100,p<60?"#F86C6B":"#52C41A",p+"%")}).join(""):'<div class="muted">尚无自测记录，去「动词变位矩阵」开始自测。</div>'}
+      ${Object.entries(vg).some(([g,s])=>s.ok/s.n<0.6)?'<div class="tag red">存在正确率低于 60% 的变位组，建议重练</div>':""}
+    </div>
+    <div class="card"><h3>📐 语法点</h3>
+      ${gs.length?gs.map(g=>{const s=S.grammarStats[g.id],p=Math.round(s.ok/s.n*100);return progLine(g.zh,p,100,p<60?"#F86C6B":"#52C41A",`${p}% (${s.n}次)`)}).join(""):'<div class="muted">尚无练习记录，去「语法考点解析台」做题。</div>'}
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3><span class="dot"></span>需要重练的语法点（正确率低于 60%）</h3>
+    ${(()=>{const bad=GRAMMAR.filter(g=>{const s=S.grammarStats[g.id];return s&&s.ok/s.n<0.6});return bad.length?bad.map(g=>`<span class="tag red" style="cursor:pointer" onclick="goGrammar('${g.id}')">${esc(g.zh)} →</span>`).join(""):'<div class="muted">暂无低正确率语法点，继续保持。</div>'})()}
+  </div>`;
+}
+function progLine(nm,v,max,color,label){
+  const p=Math.min(100,v/max*100);
+  return `<div class="progLine"><span class="nm">${esc(nm)}</span><span class="tr"><i style="width:${p.toFixed(0)}%;background:${color}"></i></span><span class="vl">${label||v}</span></div>`;
+}
+
+/* ---------- 模块8：单词本与生词管理 ---------- */
+let BOOK_FILTER="全部",BOOK_Q="";
+function renderBook(){
+  let list=allWords();
+  if(BOOK_Q)list=list.filter(w=>(w.word+w.meaning+(w.ipa||"")).toLowerCase().includes(BOOK_Q.toLowerCase()));
+  if(BOOK_FILTER==="收藏")list=list.filter(w=>S.wordMarks[w.id]==="fav");
+  if(BOOK_FILTER==="不会")list=list.filter(w=>S.wordMarks[w.id]==="bad");
+  if(BOOK_FILTER==="已掌握")list=list.filter(w=>S.wordMarks[w.id]==="got");
+  return `
+  <div class="card"><h3><span class="dot"></span>生词来源自动聚合</h3><div class="muted">在词汇卡片或辨析练习中标记「不会」的词会自动汇入此处「不会」筛选。当前生词本 ${allWords().filter(w=>S.wordMarks[w.id]==="bad").length} 词。</div>
+    <div class="searchRow" style="margin-top:12px"><input type="text" id="bookQ" placeholder="搜索单词 / 释义 / 音标" value="${esc(BOOK_Q)}"><button class="btn pri" onclick="doBookSearch()">搜索</button><button class="btn" onclick="openAddWord()">+ 手动添加词条</button></div>
+    <div class="chipbar">${["全部","收藏","不会","已掌握"].map(f=>`<button class="chip ${BOOK_FILTER===f?"on":""}" onclick="BOOK_FILTER='${f}';render()">${f}</button>`).join("")}</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    ${list.length?list.map(w=>{const m=S.wordMarks[w.id]||"";return `<div class="listItem">
+      <div class="nm">${esc(w.word)}</div>
+      <div class="meta">[${esc(w.ipa)}] ${esc(w.pos)} · ${esc(w.meaning)} <span class="tag blue">${esc(w.source)}</span> ${m==="bad"?'<span class="tag red">不会</span>':m==="fav"?'<span class="tag orange">收藏</span>':m==="got"?'<span class="tag green">已掌握</span>':""}</div>
+      <button class="btn sm" onclick="jumpWord('${w.id}')">查看卡片</button>
+    </div>`}).join(""):'<div class="empty">当前筛选下没有词条。</div>'}
+  </div>`;
+}
+function doBookSearch(){BOOK_Q=$("#bookQ").value.trim();render()}
+function jumpWord(id){CARD_IDX=allWords().findIndex(w=>w.id===id);go("words")}
+function openAddWord(){
+  content.insertAdjacentHTML("afterbegin",`<div class="card" id="addWordBox" style="margin-bottom:16px"><h3>手动添加词条</h3>
+    <div class="grid g2">
+      <input type="text" id="aw_word" placeholder="单词">
+      <input type="text" id="aw_ipa" placeholder="法语国际音标（API）">
+      <input type="text" id="aw_pos" placeholder="词性（n.m. / n.f. / v. / adj.）">
+      <input type="text" id="aw_mean" placeholder="核心中文释义">
+      <input type="text" id="aw_ex" placeholder="真题例句（法语原句）">
+      <input type="text" id="aw_exzh" placeholder="例句中文翻译">
+      <input type="text" id="aw_coll" placeholder="固定搭配（逗号分隔）">
+      <input type="text" id="aw_src" placeholder="出处标签（如 2021年词汇题）">
+    </div>
+    <div style="margin-top:12px"><button class="btn pri" onclick="saveAddWord()">保存词条</button> <button class="btn" onclick="$('#addWordBox').remove()">取消</button></div>
+  </div>`);
+}
+function saveAddWord(){
+  const g=id=>$("#aw_"+id).value.trim();
+  if(!g("word")){toast("请填写单词");return}
+  const w={id:"c"+Date.now(),word:g("word"),ipa:g("ipa")||"—",pos:g("pos")||"—",meaning:g("mean")||"—",
+    exFr:g("ex")||"—",exZh:g("exzh")||"—",source:g("src")||"手动添加",theme:"抽象概念",freq:3,
+    syn:"—",ant:"—",coll:g("coll")||"—",custom:true};
+  S.customWords.push(w);save();render();toast("词条已添加");
+}
+
+/* ---------- 模块9：数据导入 / 导出与词库扩展 ---------- */
+function renderData(){
+  return `
+  <div class="grid g2">
+    <div class="card"><h3>💾 完整 JSON 备份</h3>
+      <div class="muted">导出内容含词汇状态、变位自测记录、语法练习记录、收藏与生词标记。导出再导入后所有标记与进度不丢失。</div>
+      <div style="margin-top:14px"><button class="btn pri" onclick="exportData()">导出 JSON 备份</button></div>
+      <div style="margin-top:10px"><label class="btn">导入 JSON 恢复<input type="file" id="fileRestore" accept=".json,application/json" style="display:none" onchange="restoreData(event)"></label></div>
+    </div>
+    <div class="card"><h3>📥 批量导入词库（扩展至约 ${TARGET} 词）</h3>
+      <div class="muted">每行一个词，字段用竖线分隔：<br><code>单词|音标|词性|释义|例句|搭配</code><br>支持法语特殊字符与中文释义，系统自动去重合并。也可上传结构化文本文件。</div>
+      <textarea id="bulkText" rows="7" style="margin-top:10px" placeholder="exemple|ɛɡ.zɑ̃pl|n.m.|例子|Voici un exemple.|prendre exemple sur"></textarea>
+      <div style="margin-top:10px"><button class="btn pri" onclick="bulkImport()">批量导入并合并</button>
+        <label class="btn">上传文本文件<input type="file" id="fileBulk" accept=".txt,.csv" style="display:none" onchange="loadBulkFile(event)"></label>
+      </div>
+      <div class="muted" style="margin-top:8px">当前词库：${allWords().length} 词，距离目标约 ${TARGET} 词还差 ${Math.max(0,TARGET-allWords().length)} 词。</div>
+    </div>
+  </div>`;
+}
+function exportData(){
+  const payload={app:"法语专八深度工作台",version:1,exportedAt:new Date().toISOString(),target:TARGET,state:S};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="法语专八工作台备份.json";a.click();
+  URL.revokeObjectURL(a.href);toast("备份已导出");
+}
+function restoreData(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=()=>{
+    try{const d=JSON.parse(r.result);if(!d.state)throw new Error();
+      S=Object.assign({},DEFAULT,d.state);save();render();toast("恢复成功，所有标记与进度已还原");
+    }catch(err){toast("文件格式不正确，恢复失败")}
+  };r.readAsText(f,"utf-8");
+}
+function loadBulkFile(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{$("#bulkText").value=r.result;toast("文件已载入，请点击批量导入")};r.readAsText(f,"utf-8");
+}
+function bulkImport(){
+  const txt=$("#bulkText").value.trim();if(!txt){toast("请先粘贴或上传词表");return}
+  const exist=new Set(allWords().map(w=>w.word.toLowerCase()));
+  let n=0;
+  txt.split(/\r?\n/).forEach(line=>{
+    const p=line.split("|").map(x=>x.trim());if(!p[0]||exist.has(p[0].toLowerCase()))return;
+    exist.add(p[0].toLowerCase());
+    S.customWords.push({id:"c"+Date.now()+"_"+n,word:p[0],ipa:p[1]||"—",pos:p[2]||"—",meaning:p[3]||"—",
+      exFr:p[4]||"—",exZh:"—",source:"批量导入",theme:"抽象概念",freq:3,syn:"—",ant:"—",coll:p[5]||"—",custom:true});n++;
+  });
+  save();render();toast(`成功导入 ${n} 词，重复词已自动去重`);
+}
+
+/* ---------- 模块10：全局复习队列 ---------- */
+function reviewItems(){
+  const items=[];
+  allWords().forEach(w=>{if(S.wordMarks[w.id]==="bad"&&S.reviewDone["word_"+w.id]!=="known")items.push({type:"word",id:w.id,key:"word_"+w.id,label:w.word})});
+  VERBS.forEach(v=>{const s=S.verbStats[v.id];if(s&&s.ok<s.n&&S.reviewDone["verb_"+v.id]!=="known")items.push({type:"verb",id:v.id,key:"verb_"+v.id,label:v.inf})});
+  GRAMMAR.forEach(g=>{const s=S.grammarStats[g.id];if(s&&s.ok<s.n&&S.reviewDone["gram_"+g.id]!=="known")items.push({type:"grammar",id:g.id,key:"gram_"+g.id,label:g.zh})});
+  return items;
+}
+let R_IDX=0;
+function renderReview(){
+  const items=reviewItems();
+  if(!items.length)return `<div class="card queueCard"><h3>🔁 全局复习队列</h3><div class="empty">当前没有待复习条目。<br>词汇标记「不会」、变位自测错误、语法练习错误的条目会自动汇入此处。</div><button class="btn" onclick="go('dash')">返回驾驶舱</button></div>`;
+  R_IDX=Math.max(0,Math.min(R_IDX,items.length-1));
+  const it=items[R_IDX];
+  let body="";
+  if(it.type==="word"){
+    const w=allWords().find(x=>x.id===it.id);
+    body=`<div class="word" style="font-size:26px">${esc(w.word)}</div><div class="ipa">[${esc(w.ipa)}] ${esc(w.pos)}</div>
+      <p style="margin:12px 0;font-weight:700;color:#5d2f44">${esc(w.meaning)}</p>
+      <div class="exfr">${esc(w.exFr)}</div><div class="exzh">${esc(w.exZh)}</div>
+      <div style="margin-top:8px">${(w.coll||"").split(",").filter(x=>x&&x!=="—").map(c=>`<span class="coll">${esc(c.trim())}</span>`).join("")}</div>`;
+  }else if(it.type==="verb"){
+    const v=VERBS.find(x=>x.id===it.id);
+    body=`<div class="word" style="font-size:26px">${esc(v.inf)}</div><div class="muted">${esc(v.sub)}</div>
+      <table class="tbl" style="margin-top:12px"><tr><th>现在时</th><th>将来时</th><th>过去分词</th></tr><tr><td>${esc(v.forms.pres[0])}</td><td>${esc(v.forms.fut[0])}</td><td>${esc(v.forms.pp)}</td></tr></table>`;
+  }else{
+    const g=GRAMMAR.find(x=>x.id===it.id);
+    body=`<div class="word" style="font-size:22px">${esc(g.zh)}</div><div class="muted">${esc(g.name)} · ${g.weight}频</div>
+      <p style="margin:12px 0;text-align:left;font-size:13px">${esc(g.rule)}</p>
+      ${g.traps.map(t=>`<div class="trap" style="text-align:left">⚠ ${esc(t)}</div>`).join("")}`;
+  }
+  const typeName={word:"词汇",verb:"动词变位",grammar:"语法点"}[it.type];
+  return `<div class="card queueCard"><div class="typeTag"><span class="tag blue">${typeName}</span> <span class="tag gray">${R_IDX+1} / ${items.length}</span></div>
+    ${body}
+    <div style="margin-top:22px"><button class="btn" style="background:#EEF9E4;border-color:#BEE6A0;color:#4a9e14" onclick="reviewAct('known')">✅ 记住了（移出队列）</button>
+    <button class="btn" style="background:#FFF1E6;border-color:#FFD0A0;color:#d97726" onclick="reviewAct('again')">🔁 还不熟（保留）</button></div>
+    <div class="muted" style="margin-top:10px">队列跨词汇、动词变位、语法三个维度聚合。</div>
+  </div>`;
+}
+function reviewAct(act){
+  const items=reviewItems();if(!items.length)return;const it=items[R_IDX];
+  S.reviewDone[it.key]=act;save();
+  if(act==="known"){R_IDX=Math.min(R_IDX,Math.max(0,reviewItems().length-1));toast("已移出复习队列")}
+  else{toast("已保留在复习队列，稍后再次推送")}
+  render();
+}
+
+/* ---------- 启动 ---------- */
+render();
+</script>
+<script>
+/* ===== 发音增强：独立增量脚本（不修改上方任何模块与数据） =====
+   唯一朗读入口 speakFrench / speakFrenchSeq / getFrenchVoices，
+   严格锁定 voice.lang 匹配 /^fr(-|$)/i，禁止静默回退。 ===== */
+(function(){
+"use strict";
+var SUPPORTED=typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined";
+var PVOICE="tfs8_pron_voice",READY=false,VOICES=[],PREF=null;
+var TEST_SENTENCE="Il faut que nous finissions avant qu'il ne pleuve. Les enfants ont acheté des oranges en 2027.";
+var NOVOICE_MSG="当前设备未检测到法语语音包，已停止朗读。请安装法语语音后点击'重新检测'。";
+var IOS_PATH="iOS：设置 → 辅助功能 → 朗读内容 → 声音 → 法语";
+var AND_PATH="安卓：设置 → 语言和输入 → 文字转语音 → 安装语音数据 → 法语";
+var WIN_PATH="Windows：设置 → 时间和语言 → 语音 → 添加语音 → 法语";
+var MAC_PATH="macOS：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音 → 法语";
+var ALL_PATHS=IOS_PATH+"<br>"+AND_PATH+"<br>"+WIN_PATH+"<br>"+MAC_PATH;
+function each(l,f){for(var i=0;i<l.length;i++)f(l[i],i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function note(m){if(typeof window.toast==="function"){window.toast(m);return}msg(m)}
+function isFr(t){t=(t||"").trim();return /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(t)&&!/[\u4e00-\u9fa5]/.test(t)}
+
+/* ===== 加固一：法语语音严格筛选（兼容 fr_FR 下划线写法） ===== */
+function normLang(v){return String((v&&v.lang)||"").replace("_","-").toLowerCase()}
+function getFrenchVoices(){
+  if(!SUPPORTED)return[];
+  try{return(window.speechSynthesis.getVoices()||[]).filter(function(v){return/^fr(?:[-_]|$)/i.test(String(v.lang||""))})}catch(e){return[]}
+}
+/* 加固三：整表连读期间锁定同一个 voice，避免同一页音色跳变 */
+var SEQ_VOICE=null;
+/* 加固一·3：按 fr-FR → fr-CA → fr-BE → fr-CH → 任意 fr 返回第一个可用 voice；一个都没有返回 null */
+function resolveFrenchVoice(){
+  var vs=getFrenchVoices();if(!vs.length)return null;
+  if(SEQ_VOICE){var lock=vs.filter(function(v){return v.name===SEQ_VOICE.name&&normLang(v)===normLang(SEQ_VOICE)})[0];if(lock)return lock}
+  if(PREF){var h=vs.filter(function(v){return v.name===PREF})[0];if(h)return h}
+  var order=["fr-fr","fr-ca","fr-be","fr-ch"];
+  for(var i=0;i<order.length;i++){var x=vs.filter(function(v){return normLang(v)===order[i]})[0];if(x)return x}
+  return vs[0];
+}
+/* ===== 统一唯一朗读入口：cancel() → resolveFrenchVoice() → 无 voice 走加固四 → 显式赋 voice → speak() =====
+   onend 仅供 speakFrenchSeq 内部回调使用，不构成第二个朗读入口。 ===== */
+function speakFrench(text,rate,onend){
+  /* 朗读前先打断上一条，防止叠加导致语调错乱（加固三·4） */
+  try{window.speechSynthesis.cancel()}catch(e){}
+  /* 每次朗读都显式校验 voice 对象；一个都没有则禁止 speak（加固一·4 / 加固四·1） */
+  var v=resolveFrenchVoice();
+  if(!v){showNoVoiceAlert();throw new Error(NOVOICE_MSG)}
+  var u=new window.SpeechSynthesisUtterance(String(text||"").trim());
+  u.voice=v;u.lang=v.lang;u.rate=rate||0.9;u.pitch=1.0;
+  if(typeof onend==="function")u.onend=onend;
+  window.speechSynthesis.speak(u);   /* 全文件唯一 speak 调用点 */
+  return u;
+}
+/* ===== 加固三：顺序朗读先锁定一个 voice，逐条复用，固定间隔 500–800ms =====
+   仅用于整表连读 / 单句重复；整句朗读一律走 speakFrench 一次性完成，不拆词。 */
+function speakFrenchSeq(list,gap){
+  var arr=(list||[]).filter(function(x){return x&&String(x).trim()});
+  if(!arr.length)return;
+  SEQ_VOICE=resolveFrenchVoice();
+  if(!SEQ_VOICE){showNoVoiceAlert();return}
+  var i=0;
+  function step(){
+    if(i>=arr.length){SEQ_VOICE=null;return}
+    var t=arr[i++];
+    try{speakFrench(t,0.9,function(){setTimeout(step,gap||500)})}catch(e){SEQ_VOICE=null;return}
+  }
+  step();  /* 由 click 事件同步触发，第一步留在用户手势栈内（加固二·3） */
+}
+window.speakFrench=speakFrench;window.speakFrenchSeq=speakFrenchSeq;
+window.getFrenchVoices=getFrenchVoices;window.resolveFrenchVoice=resolveFrenchVoice;
+function safeSpeak(t,r){try{speakFrench(t,r)}catch(e){}}
+function safeSeq(l,g){try{speakFrenchSeq(l,g)}catch(e){}}
+
+/* --- 为已渲染模块增补朗读按钮（只加 UI，不动数据） --- */
+function textNoSay(el){var c=el.cloneNode(true),bs=c.querySelectorAll(".sayBtn");each(bs,function(b){b.remove()});return(c.textContent||"").replace(/\s+/g," ").trim()}
+function firstText(el){
+  if(!el)return"";
+  for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];if(n.nodeType===3&&n.textContent.trim())return n.textContent.trim()}
+  return textNoSay(el);
+}
+function addSay(el,rate,label){
+  if(!el||el.querySelector(":scope > .sayBtn"))return;
+  var t=firstText(el);if(!isFr(t))return;
+  var b=document.createElement("button");b.type="button";
+  b.className="sayBtn"+(rate<0.9?" slow":"");
+  b.textContent=label||(rate<0.9?"🐢":"🔊");
+  b.dataset.title=rate<0.9?"慢速朗读（法语）":"朗读（法语）";
+  b.title=READY?b.dataset.title:"无法语语音包";
+  b.onclick=function(e){e.stopPropagation();e.preventDefault();safeSpeak(t,rate)};
+  el.appendChild(b);
+}
+function wrapFragments(el,rate){
+  if(el.dataset.pronDone)return;
+  var parts=textNoSay(el).split(/[、,，]/).map(function(s){return s.trim()}).filter(isFr);
+  if(!parts.length)return;
+  if(parts.length===1){addSay(el,rate);return}
+  el.dataset.pronDone="1";
+  el.innerHTML=parts.map(function(p){return'<span class="pronFr">'+esc(p)+'</span>'}).join("");
+  each(el.querySelectorAll(".pronFr"),function(s){addSay(s,rate)});
+}
+function decorateTable(tbl){
+  if(tbl.dataset.pronDone)return;tbl.dataset.pronDone="1";
+  var ths=tbl.querySelectorAll("thead th");
+  if(ths.length<2||!/人称/.test(ths[0].textContent))return;
+  var forms=[];
+  each(tbl.querySelectorAll("tbody tr"),function(tr){
+    var td=tr.querySelectorAll("td")[1];if(!td)return;
+    var f=firstText(td).trim();if(!f||f==="—")return;
+    forms.push(f);addSay(td,0.85);
+  });
+  if(!forms.length)return;
+  var b=document.createElement("button");b.type="button";b.className="sayBtn tblSay";
+  b.textContent="▶ 整表连读";b.dataset.title="按 je → tu → il → nous → vous → ils 顺序朗读变位形式";
+  b.title=READY?b.dataset.title:"无法语语音包";
+  b.onclick=function(e){e.stopPropagation();e.preventDefault();safeSeq(forms,500)};
+  tbl.parentNode.insertBefore(b,tbl);
+}
+function decorateFeedback(root){
+  each(root.querySelectorAll(".feedback"),function(el){
+    var txt=textNoSay(el);
+    if(el.dataset.pronText===txt)return;
+    el.dataset.pronText=txt;
+    each(el.querySelectorAll(".sayBtn"),function(b){b.remove()});
+    var m=txt.match(/正确答案[：:]\s*([A-Za-zÀ-ÖØ-öø-ÿ][^（(\n]*)/);
+    if(!m)return;
+    var t=m[1].trim();
+    var b=document.createElement("button");b.type="button";b.className="sayBtn";b.textContent="🔊 答案";
+    b.dataset.title="朗读该变位形式（法语）";b.title=READY?b.dataset.title:"无法语语音包";
+    b.onclick=function(e){e.preventDefault();safeSpeak(t,0.85)};
+    el.appendChild(b);
+  });
+}
+function decorate(){
+  var root=document.getElementById("content");if(!root)return;
+  each(root.querySelectorAll(".word"),function(el){addSay(el,0.85)});
+  /* 加固三·1：真题例句整句一次性交给 resolveFrenchVoice() 返回的 voice，禁止拆词后逐词 speak 拼接 */
+  each(root.querySelectorAll(".exfr"),function(el){addSay(el,0.9)});
+  each(root.querySelectorAll(".coll"),function(el){addSay(el,0.9)});
+  each(root.querySelectorAll(".layer .diffBox p"),function(el){wrapFragments(el,0.85)});
+  each(root.querySelectorAll(".accHead > span:first-child"),function(el){if(el.parentNode.querySelector(".accBody .tbl"))addSay(el,0.85)});
+  each(root.querySelectorAll(".accBody .tbl"),decorateTable);
+  each(root.querySelectorAll(".queueCard .tbl"),function(tbl){each(tbl.querySelectorAll("tbody td"),function(td){addSay(td,0.85)})});
+  each(root.querySelectorAll(".quiz > div:first-child"),function(el){if(/^\d+\./.test(textNoSay(el)))addSay(el,0.9)});
+  each(root.querySelectorAll(".diffBox > b"),function(el){addSay(el,0.85)});
+  each(root.querySelectorAll(".quiz > div[style*='font-size:13px']"),function(el){addSay(el,0.9)});
+  decorateFeedback(root);
+  syncButtons();
+}
+
+/* --- 发音自检面板与安装提示 --- */
+var panel=null,mask=null,alertWrap=null;
+function syncButtons(){
+  document.body.classList.toggle("pron-no-voice",!READY);
+  each(document.querySelectorAll(".sayBtn"),function(b){b.title=READY?(b.dataset.title||"朗读（法语）"):"无法语语音包"});
+  var st=document.getElementById("pStatus");
+  if(st){st.className="pronStatus";st.textContent=READY?"✅ 已检测到 "+getFrenchVoices().length+" 个法语语音（下方列出 name 与 lang）":"❌ 未检测到法语语音（未安装语音包，无法语朗读）"}
+  var pa=document.getElementById("pPaths");if(pa)pa.style.display=READY?"none":"block";
+  renderVoiceList();
+}
+function renderVoiceList(){
+  var box=document.getElementById("pVoices");if(!box)return;
+  var vs=getFrenchVoices(),pv=resolveFrenchVoice();
+  box.innerHTML=vs.length?vs.map(function(v,i){return'<button class="pronVoiceItem'+((pv&&v.name===pv.name)?" on":"")+'" data-i="'+i+'">'+esc(v.name)+' <small>'+esc(v.lang)+'</small></button>'}).join(""):'<div class="muted">未检测到法语语音。</div>';
+  each(box.querySelectorAll(".pronVoiceItem"),function(b){
+    b.onclick=function(){PREF=vs[+b.dataset.i].name;try{localStorage.setItem(PVOICE,PREF)}catch(e){};renderVoiceList();note("已切换默认法语语音")};
+  });
+}
+function ensurePanel(){
+  if(panel)return;
+  mask=document.createElement("div");mask.className="pronMask";document.body.appendChild(mask);
+  panel=document.createElement("div");panel.className="pronPanel";panel.setAttribute("role","dialog");
+  panel.innerHTML='<div class="pronClose" id="pClose">✕</div><h3>🔊 发音自检</h3>'+
+   '<div class="pronVoice" id="pVoice">所有朗读严格锁定法语语音，不会使用其他语言发音。</div>'+
+   '<div class="pronStatus" id="pStatus"></div>'+
+   '<div class="pronPaths" id="pPaths">'+NOVOICE_MSG+'<br>'+ALL_PATHS+'</div>'+
+   '<div class="pronTarget"><div class="muted">固定测试句 · 虚拟式 / 鼻化元音 / 连诵 / 数字</div>'+
+   '<div style="font-size:14px;font-weight:600;color:#4a4045;margin:8px 0">« '+esc(TEST_SENTENCE)+' »</div>'+
+   '<button class="pronPlay" id="pPlayTest">🔊 朗读测试句</button></div>'+
+   '<div style="margin-top:16px;font-weight:800;color:#5d2f44;font-size:13px">法语语音列表（点选切换默认语音）</div><div id="pVoices"></div>'+
+   '<div style="margin-top:14px;font-weight:800;color:#5d2f44;font-size:13px">自检步骤</div>'+
+   '<div class="pronStep"><b>① 听</b>：点击朗读，确认是法语语音（鼻化元音、连诵）。</div>'+
+   '<div class="pronStep"><b>② 读</b>：自己跟读测试句与卡片例句。</div>'+
+   '<div class="pronStep"><b>③ 查</b>：在词汇卡片、变位表中逐项点读自查。</div>'+
+   '<div class="pronTip" id="pFirstTip" style="margin-top:14px">⚡ 首次使用请先点下方「预热语音引擎」完成 iOS / 移动端解锁，避免第一次朗读静音。</div>'+
+   '<div class="pronBtns"><button class="pronPlay loop" id="pWarmup">⚡ 预热语音引擎</button><button class="pronPlay loop" id="pRecheck">🔄 重新检测法语语音</button></div><div class="pronMsg" id="pMsg"></div>';
+  document.body.appendChild(panel);
+  function close(){mask.classList.remove("show");panel.classList.remove("show")}
+  document.getElementById("pClose").onclick=close;mask.onclick=close;
+  document.getElementById("pPlayTest").onclick=function(){safeSpeak(TEST_SENTENCE,0.9)};
+  document.getElementById("pWarmup").onclick=warmup;
+  document.getElementById("pRecheck").onclick=recheck;
+  syncButtons();
+}
+window.openPronPanel=function(){ensurePanel();mask.classList.add("show");panel.classList.add("show");rescan(false)};
+function ensureAlert(){
+  if(alertWrap)return;
+  alertWrap=document.createElement("div");alertWrap.className="pronAlertWrap";
+  alertWrap.innerHTML='<div class="pronAlert"><h3>❌ 未检测到法语语音</h3><p>'+NOVOICE_MSG+'</p>'+
+   '<p class="path">'+esc(IOS_PATH)+'</p><p class="path">'+esc(AND_PATH)+'</p>'+
+   '<p class="path">'+esc(WIN_PATH)+'</p><p class="path">'+esc(MAC_PATH)+'</p>'+
+   '<div class="acts"><button class="re" id="alRecheck">重新检测法语语音</button><button class="ok" id="alClose">知道了</button></div></div>';
+  document.body.appendChild(alertWrap);
+  document.getElementById("alClose").onclick=function(){alertWrap.classList.remove("show")};
+  document.getElementById("alRecheck").onclick=recheck;
+  alertWrap.onclick=function(e){if(e.target===alertWrap)alertWrap.classList.remove("show")};
+}
+function showNoVoiceAlert(){READY=false;syncButtons();ensureAlert();alertWrap.classList.add("show")}
+function msg(t){var m=document.getElementById("pMsg");if(m)m.textContent=t}
+function rescan(alertIfEmpty){
+  VOICES=getFrenchVoices();READY=VOICES.length>0;syncButtons();
+  if(READY){if(alertWrap)alertWrap.classList.remove("show");msg("检测到 "+VOICES.length+" 个法语语音，可以开始点读。");return true}
+  if(alertIfEmpty)showNoVoiceAlert();
+  return false;
+}
+/* ===== 加固四·3：重新检测按钮专用，成功即关提示并 toast ===== */
+function recheck(){
+  VOICES=getFrenchVoices();READY=VOICES.length>0;syncButtons();
+  if(READY){
+    if(alertWrap)alertWrap.classList.remove("show");
+    msg("已检测到 "+VOICES.length+" 个法语语音，可以正常朗读了");
+    note("已检测到 "+VOICES.length+" 个法语语音，可以正常朗读了");
+    return true;
+  }
+  showNoVoiceAlert();
+  return false;
+}
+/* ===== 加固二·4：用户手势内预热，iOS 首次点击即可出声 ===== */
+function warmup(){
+  try{window.speechSynthesis.getVoices()}catch(e){}
+  VOICES=getFrenchVoices();READY=VOICES.length>0;syncButtons();
+  if(!READY){showNoVoiceAlert();return}
+  try{
+    speakFrench("Test.",0.85,function(){
+      var t=document.getElementById("pFirstTip");
+      if(t)t.textContent="✅ 语音引擎已预热，可以开始点读。";
+      note("语音引擎已预热，可以开始点读");
+    });
+  }catch(e){}
+}
+function init(){
+  try{PREF=localStorage.getItem(PVOICE)||null}catch(e){}
+  decorate();
+  try{var ob=new MutationObserver(function(){decorate()});ob.observe(document.getElementById("content"),{childList:true,subtree:true,characterData:true})}catch(e){}
+  if(!SUPPORTED){READY=false;syncButtons();return}
+  /* 加固二·1：监听 voices 异步加载，每次触发都刷新缓存的法语 voice 列表 */
+  try{window.speechSynthesis.onvoiceschanged=function(){VOICES=getFrenchVoices();rescan(false)}}catch(e){}
+  /* 加固二·1：页面初始化主动预热一次 getVoices() */
+  try{window.speechSynthesis.getVoices()}catch(e){}
+  /* 加固二·2：首次为空不立即判死，1.5 秒后二次检查，仍为空才走加固四提示 */
+  if(rescan(false))return;
+  setTimeout(function(){rescan(true)},1500);
+  /* 加固二·3：此处只做检测，绝不在 load / setTimeout 内触发 speak；首次朗读必须由按钮 click 驱动 */
+}
+init();
+})();
+</script>
+</body>
+</html>

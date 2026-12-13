@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>法语专八语法工作台 · 全体系版</title>
+<style>
+:root{
+  --pink:#FFBFD4;--pink2:#FFE6EF;--red:#F86C6B;--orange:#FF9843;--gray:#9AA3B2;
+  --text:#3A3340;--muted:#8A8F9A;--card:#ffffff;--bg:#FFF8FB;
+  --shadow:0 8px 24px rgba(255,150,185,.16);--radius:18px;
+  --tens:#5B8DEF;--tensBg:#E8F1FF;--mode:#9B6DFF;--modeBg:#F0E9FF;
+  --struct:#2FB37A;--structBg:#E4F7EF;--lex:#F08A3C;--lexBg:#FFF0E2;
+  --prep:#8A94A6;--prepBg:#EEF1F5;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.65}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+button{cursor:pointer;border:none;background:none;color:inherit}
+a{color:var(--red);text-decoration:none}
+#app{display:flex;min-height:100vh}
+
+/* ---------- sidebar ---------- */
+#sidebar{width:244px;flex:0 0 244px;position:fixed;left:0;top:0;bottom:0;background:linear-gradient(180deg,#FFF3F7 0%,#FFE6EF 100%);border-right:1px solid #FFD5E2;display:flex;flex-direction:column;z-index:40;overflow-y:auto}
+.brand{padding:22px 18px 4px;font-weight:800;font-size:17px;letter-spacing:.4px}
+.brand small{display:block;font-weight:500;font-size:11px;color:#B06B85;margin-top:2px;letter-spacing:0}
+.navlist{padding:12px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.navitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:#7A5A67;font-weight:600;text-align:left;transition:.18s;width:100%}
+.navitem:hover{background:#fff}
+.navitem.on{background:#fff;color:#D84F6F;box-shadow:0 4px 12px rgba(255,150,185,.18)}
+.navitem .ic{font-size:17px;width:22px;text-align:center}
+.navfoot{padding:14px 16px;font-size:11px;color:#B08B98;border-top:1px solid #FFD5E2}
+
+/* ---------- main ---------- */
+#main{flex:1;margin-left:244px;padding:26px 30px 90px;max-width:1400px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:25px;margin:0 0 4px;font-weight:800}
+h2{font-size:19px;margin:0 0 10px;font-weight:800}
+.sub{color:var(--muted);font-size:13px}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);border:1px solid #FFE9F0}
+.stat .num{font-size:26px;font-weight:800;color:var(--red);line-height:1.2}
+.stat .lbl{font-size:12px;color:var(--muted);margin-top:2px}
+
+.cat-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 8px;margin-bottom:16px;border:1px solid #FFE9F0}
+.cat-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cat-badge{padding:3px 11px;border-radius:20px;font-size:12px;font-weight:800;color:#fff}
+.dot{width:10px;height:10px;border-radius:50%}
+.gp-row{display:flex;align-items:center;gap:12px;padding:11px 6px;border-top:1px dashed #F1E4EA;flex-wrap:wrap}
+.gp-row:first-of-type{border-top:none}
+.star{font-size:12px;font-weight:800;padding-left:2px;white-space:nowrap}
+.star.red{color:var(--red)}.star.yellow{color:var(--orange)}.star.gray{color:#9AA3B2}
+.gp-name{font-weight:800;min-width:150px}
+.gp-name .fr{display:block;font-size:14px}
+.gp-name .zh{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.gp-desc{flex:1;min-width:180px;color:#6B6270;font-size:13px}
+.mastery-chip{font-size:11px;padding:3px 9px;border-radius:20px;background:#F4F4F6;color:#888;font-weight:700;white-space:nowrap}
+.mastery-chip.learning{background:#FFF1E4;color:#D27622}
+.mastery-chip.mastered{background:#E4F7EF;color:#228C60}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.chip{padding:6px 13px;border-radius:20px;background:#fff;border:1px solid #FFE0EA;font-size:13px;font-weight:600;color:#8A6C79}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#7A3B52}
+.filter-label{font-size:12px;color:var(--muted);font-weight:700;margin-left:6px}
+
+/* ---------- detail ---------- */
+.back{display:inline-flex;align-items:center;gap:6px;color:#B06B85;font-weight:700;font-size:13px;margin-bottom:14px;padding:6px 12px;border-radius:20px;background:#fff}
+.detail-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.tagcat{font-size:12px;font-weight:800;color:#fff;padding:3px 11px;border-radius:20px}
+.sec{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;border:1px solid #FFE9F0}
+.sec-h{padding:12px 18px;font-weight:800;font-size:15px;background:linear-gradient(90deg,#FFF6F9,#fff);display:flex;align-items:center;gap:9px;border-bottom:1px solid #FFF0F5}
+.sec-h .no{display:inline-flex;width:26px;height:26px;border-radius:8px;background:var(--pink);color:#8A3C57;align-items:center;justify-content:center;font-size:14px}
+.sec-b{padding:16px 18px}
+.sec-plain .sec-h{background:var(--pink2);border-bottom-color:#FFD3E1}
+.sec-plain .sec-b{background:#FFF6FA}
+.plain-text{font-size:16px;line-height:1.85;font-weight:600;color:#6E3B50}
+.plain-eg{margin-top:12px;padding:11px 14px;background:#fff;border-radius:12px;border:1px solid #FFDCE8}
+.frline{font-size:17px;color:#2E2A32;font-weight:700}
+.zhline{font-size:13px;color:var(--muted);margin-top:2px}
+.speak{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#8A3C57;font-size:14px;vertical-align:middle;margin-left:8px;transition:.15s}
+.speak:hover{transform:scale(1.1);background:#FFAFC8}
+table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tb th,table.tb td{border:1px solid #F1E4EA;padding:9px 11px;text-align:left;vertical-align:top}
+table.tb th{background:#FFF3F7;font-weight:800;color:#8A3C57}
+ul.clean{margin:0;padding-left:20px}
+ul.clean li{margin-bottom:7px}
+.exam-chips{display:flex;gap:8px;flex-wrap:wrap}
+.exam-chip{padding:5px 12px;border-radius:18px;font-size:12.5px;font-weight:700}
+.exam-chip.yes{background:#E4F7EF;color:#1E8A5D}
+.exam-chip.no{background:#F5F5F7;color:#B0B0B6;text-decoration:line-through}
+.trap{padding:11px 14px;background:#FFF7F8;border-left:4px solid var(--red);border-radius:8px;margin-bottom:9px;font-size:13.5px}
+.trap .why{color:#A85A5A;font-size:12.5px;margin-top:4px}
+.ex-item{padding:12px 0;border-top:1px dashed #F1E4EA}
+.ex-item:first-child{border-top:none}
+.ex-q{font-weight:700;margin-bottom:8px}
+.opts{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.opt{padding:7px 13px;border:1px solid #FFE0EA;border-radius:10px;background:#fff;text-align:left;font-size:13.5px}
+.opt:hover{background:#FFF3F7}
+.opt.right{background:#E4F7EF;border-color:#8FE0BB;color:#1E8A5D;font-weight:800}
+.opt.wrong{background:#FFEDEE;border-color:#FFB3B3;color:#C94A4A}
+.exp{margin-top:8px;padding:10px 12px;background:#FFF9EC;border-radius:10px;font-size:12.5px;color:#8A6A2E}
+.cornell{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cornell textarea{width:100%;min-height:110px;border:1px solid #FFE0EA;border-radius:12px;padding:10px 12px;resize:vertical;background:#FFFDFE;outline:none}
+.cornell textarea:focus{border-color:var(--pink)}
+.cornell label{display:block;font-size:12px;font-weight:800;color:#B06B85;margin-bottom:5px}
+.mastery-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+.mbtn{padding:7px 15px;border-radius:20px;background:#fff;border:1px solid #FFDCE8;font-size:13px;font-weight:700;color:#9A6C7E}
+.mbtn.on{background:var(--pink);border-color:var(--pink);color:#7A3B52}
+details.res summary{cursor:pointer;font-weight:800;list-style:none;display:flex;align-items:center;gap:8px}
+details.res summary::-webkit-details-marker{display:none}
+details.res summary:before{content:'▸';transition:.2s;color:var(--red)}
+details.res[open] summary:before{content:'▾'}
+.copyword{font-family:ui-monospace,Menlo,Consolas,monospace;background:#FFF3F7;border:1px dashed #FFC9DB;padding:5px 10px;border-radius:8px;font-size:12.5px;color:#8A3C57;display:inline-block;margin:3px 6px 3px 0}
+.mini-btn{padding:4px 10px;border-radius:8px;background:var(--pink);color:#7A3B52;font-size:11px;font-weight:800}
+.big-btn{padding:11px 22px;border-radius:14px;background:linear-gradient(135deg,#FFB6CD,#FF9CBB);color:#7A2846;font-weight:800;box-shadow:0 6px 16px rgba(255,140,175,.32)}
+.big-btn:hover{filter:brightness(1.04)}
+
+/* ---------- compare ---------- */
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.cmp-side{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);border:1px solid #FFE9F0}
+.cmp-side h3{margin:0 0 8px;font-size:16px;color:#8A3C57}
+.core{background:#FFF3F7;border-radius:14px;padding:13px 16px;font-weight:700;color:#7A3B52;margin-bottom:14px}
+.cmp-presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.preset{padding:7px 13px;border-radius:20px;background:#fff;border:1px solid #FFDCE8;font-size:12.5px;font-weight:700;color:#96637A}
+.preset:hover,.preset.on{background:var(--pink);border-color:var(--pink);color:#7A3B52}
+
+/* ---------- misc ---------- */
+.mistake-item{background:#fff;border-radius:14px;padding:13px 16px;margin-bottom:10px;box-shadow:var(--shadow);border:1px solid #FFE9F0}
+.badge{padding:2px 9px;border-radius:20px;font-size:11px;font-weight:800;color:#fff;display:inline-block}
+.rankbar{height:12px;border-radius:8px;background:linear-gradient(90deg,#FFBFD4,#F86C6B);min-width:4px}
+.setting-box{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:14px;border:1px solid #FFE9F0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid label{display:block;font-size:12px;font-weight:800;color:#9A6076;margin-bottom:4px}
+input[type=text],input[type=number],select,textarea.fld{width:100%;border:1px solid #FFE0EA;border-radius:10px;padding:9px 11px;outline:none;background:#fff}
+input[type=text]:focus,select:focus,textarea.fld:focus{border-color:var(--pink)}
+.full{grid-column:1/-1}
+.warnbox{background:#FFF3F7;border:1px dashed #FFBFD4;border-radius:12px;padding:12px 14px;font-size:13px;color:#8A3C57;margin-top:10px}
+.hidden{display:none!important}
+
+/* ---------- bottom nav / drawer ---------- */
+#bottomNav{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #FFE0EA;z-index:45;padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
+#bottomNav button{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#9A6C7E;gap:2px;padding:4px 6px;border-radius:10px}
+#bottomNav button.on{color:var(--red);background:#FFF3F7}
+#bottomNav button .ic{font-size:18px}
+#drawerMask{display:none;position:fixed;inset:0;background:rgba(60,30,40,.28);z-index:35}
+#menuBtn{display:none;position:fixed;left:12px;top:12px;z-index:50;background:#fff;border-radius:10px;padding:7px 11px;box-shadow:var(--shadow);font-weight:800;color:#B06B85}
+
+/* ---------- modal / toast ---------- */
+.modal{position:fixed;inset:0;background:rgba(50,25,35,.35);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-card{background:#fff;border-radius:20px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-card h3{margin:0 0 10px;color:var(--red)}
+.paths{background:#FFF7F9;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9;margin:10px 0}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#3A3340;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;opacity:0;transition:.25s;z-index:120;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%);transition:transform .25s ease}
+  #sidebar.open{transform:none}
+  #drawerMask.show{display:block}
+  #main{margin-left:0;padding:64px 14px 88px}
+  #menuBtn{display:block}
+  #bottomNav{display:flex}
+  .cmp-grid,.cornell,.form-grid{grid-template-columns:1fr}
+  h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<button id="menuBtn" data-act="menu">☰ 菜单</button>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">🌸 法语专八语法工作台<small>TFS-8 · 全体系版 · 五大类</small></div>
+    <nav class="navlist" id="sideNav"></nav>
+    <div class="side-foot">数据仅保存在本机浏览器<br>前缀 tfs8_grammar_</div>
+  </aside>
+  <div id="drawerMask" data-act="closedrawer"></div>
+  <main id="main"></main>
+  <nav id="bottomNav"></nav>
+</div>
+
+<div id="voiceModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>未检测到法语语音包</h3>
+    <p style="margin:0;font-size:13.5px;color:#6B6270">本工作台只用法语语音朗读（优先 fr-FR）。当前系统没有可用的法语 voice，因此<strong>不会发声</strong>。请按下方路径安装后再试：</p>
+    <div class="paths">
+      <div><strong>Windows：</strong>设置 → 时间和语言 → 语言和区域 → 添加语言「法语（法国）」→ 语言选项里安装语音包。</div>
+      <div><strong>macOS：</strong>系统设置 → 辅助功能 → 朗读内容 → 系统语音 → 管理语音… → 下载「法语（法国）」语音。</div>
+      <div><strong>Android：</strong>设置 → 语言和输入法 → 文字转语音输出 → 安装法语语音数据。</div>
+      <div><strong>iOS：</strong>设置 → 辅助功能 → 朗读内容 → 声音 → 法语 → 下载增强版语音。</div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="chip" data-act="closemodal">知道了</button>
+      <button class="big-btn" data-act="redetect">重新检测</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ================= 数据 ================= */
+const CATS={
+  A:{name:'时态体系',short:'时态',color:'#5B8DEF',bg:'#E8F1FF'},
+  B:{name:'语式体系',short:'语式',color:'#9B6DFF',bg:'#F0E9FF'},
+  C:{name:'句子结构',short:'句子结构',color:'#2FB37A',bg:'#E4F7EF'},
+  D:{name:'词法与配合',short:'词法配合',color:'#F08A3C',bg:'#FFF0E2'},
+  E:{name:'介词与搭配',short:'介词',color:'#8A94A6',bg:'#EEF1F5'}
+};
+const STAR_ORDER={red:0,yellow:1,gray:2};
+const STAR_LABEL={red:'🔴',yellow:'🟡',gray:'⚪'};
+const EXAM_FORMS=['同义替换','完形填空','语法单选','翻译时态与结构选择','长难句阅读','写作加分句式'];
+const MISTAKE_CATS={
+  A:['时态选错','助动词选错','过去分词性数配合错误','时态配合出错'],
+  B:['虚拟式误用','条件式误用','假设句式混淆','虚拟条件分不清','命令式误用','不定式误用'],
+  C:['关系代词选错','强调结构 qui/que 混淆','倒装误用','被动语态配合错误','疑问句语序错误'],
+  D:['代词位置错误','代词类型选错','分词配合错误','形容词配合错误','冠词误用','名词性数错误','副动词误用'],
+  E:['介词选错','动词与介词搭配错误','介词后接不定式错误']
+};
+const ALL_MISTAKE_CATS=Object.values(MISTAKE_CATS).flat();
+
+const GRAMMAR_POINTS=[
+/* ===== A 时态体系（8 张） ===== */
+{id:'A1',category:'A',nameFr:'Indicatif présent',nameZh:'直陈式现在时',star:'red',
+ plainIntro:"就像给眼前的事拍一张快照——现在正在发生的、天天重复的、还有永远成立的道理，都用现在时。法语里它出场最多，其他时态都要靠它搭台。",
+ plainExample:{fr:"J'habite à Paris.",zh:"我住在巴黎。"},
+ formation:[["人称词尾","-er 动词：e / es / e / ons / ez / ent；finir 类：is / is / it / issons / issez / issent"],
+   ["不用助动词","直接把动词按主语变位，没有 être / avoir 帮忙"],
+   ["配合","没有过去分词，所以不存在性数配合"],
+   ["不规则要单背","être：suis / es / est / sommes / êtes / sont；avoir：ai / as / a / avons / avez / ont；aller：vais / vas / va / allons / allez / vont"]],
+ rule:"Le présent de l'indicatif（直陈式现在时）：陈述现在发生、习惯性或普遍真实的事实。属于直陈式 l'indicatif，即把事情当作事实来讲的语式。第三人称复数 -ent 通常不发音。",
+ examForms:['语法单选','完形填空','长难句阅读','翻译时态与结构选择'],
+ traps:[{t:"Parlent 的 -ent 不读就漏写：ils parle ❌ → ils parlent",why:"中文听不出复数词尾，拼写时最容易漏掉不发音的 -ent。"},
+   {t:"-er 与 -ir 混套：je finie ❌ → je finis",why:"中文动词不变形，学生看不出动词属于哪一类，容易乱套词尾。"},
+   {t:"把英语进行时硬搬：I am studying 一律说 je suis en train d'étudier ❌ → j'étudie",why:"法语现在时本身就能表达“正在做”，en train de 只在特别强调“此刻正在进行”时才用。"}],
+ examples:[{fr:"J'étudie le français tous les jours.",zh:"我每天学法语。",from:'TFS-8 真题同源'},
+   {fr:"Le soleil se lève à l'est.",zh:"太阳从东方升起。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'chacha法语',title:'法语语法最全总结（现在时篇）',search:'chacha法语 法语语法最全总结 直陈式现在时'},
+   {up:'岑今Celia法语老师',title:'法语现在时变位精讲',search:'岑今Celia法语老师 现在时 变位 精讲'}],extra:'《法语语法系统复习》· 沪江法语公开课「动词变位入门」'},
+ exercises:[{q:"Nous ___ (parler) français tous les jours.",opts:['parle','parlons','parlez','parlent'],ans:1,exp:"nous 对应 -er 动词词尾 -ons，所以是 parlons。",wrong:"parle 是 je / il 的词尾；parlez 是 vous；parlent 是 ils/elles，主语对不上。",cat:'时态选错'},
+   {q:"Elle ___ (finir) son travail maintenant.",opts:['finit','finis','finissent','finissons'],ans:0,exp:"elle 是第三人称单数，finir 加 -it → finit。",wrong:"finis 用于 je/tu；finissent 用于 ils/elles；finissons 用于 nous。",cat:'时态选错'},
+   {q:"Ils ___ (être) étudiants.",opts:['est','sont','es','sommes'],ans:1,exp:"être 的 ils/elles 形式是 sont，不规则必须单背。",wrong:"est 对应 il/elle；es 对应 tu；sommes 对应 nous。",cat:'时态选错'}]},
+
+{id:'A2',category:'A',nameFr:'Passé composé',nameZh:'复合过去时',star:'red',
+ plainIntro:"像给过去按一次快门——事情发生在过去并且已经结束，重点在“做完了”。它爱和“昨天、上次、刚才”这类时间词一起出现，是口语里说过去的主力。",
+ plainExample:{fr:"J'ai mangé une pomme.",zh:"我吃了一个苹果。"},
+ formation:[["助动词","大多数动词用 avoir；运动动词（aller, venir, partir, arriver, entrer, sortir, monter, descendre, retourner, tomber, naître, mourir）和所有 se 开头的代动词用 être"],
+   ["过去分词","-er → é（mangé）；-ir → i（fini）；-re → u（vendu）；不规则单背：été, eu, fait, pris, vu, écrit, dit"],
+   ["配合（être）","分词跟主语性数配合：elle est allée / ils sont partis / elles sont parties"],
+   ["配合（avoir）","只有直接宾语放在动词前才配合：les lettres que j'ai écrites；宾语在后不配合：j'ai écrit des lettres"],
+   ["否定","ne ... pas 夹住助动词：je n'ai pas mangé"]],
+ rule:"Le passé composé（复合过去时）：由助动词 avoir / être 的现在时 + 过去分词构成，表示过去某一时刻完成并结束的动作，强调结果。是现代法语口语中最常用的过去时态。",
+ examForms:['语法单选','完形填空','翻译时态与结构选择','长难句阅读'],
+ traps:[{t:"Je suis mangé ❌ → J'ai mangé",why:"中文都译“吃了”，看不出助动词差别；只有运动动词和代动词才用 être，吃用 avoir。"},
+   {t:"Elle est allé ❌ → Elle est allée",why:"être 作助动词时分词必须和主语性数配合，中文没有性数变化，最容易忘加 -e / -s。"},
+   {t:"J'ai mangée une pomme ❌ → J'ai mangé une pomme",why:"avoir 作助动词时宾语在动词后面，不配合；只有前置宾语才配合。"}],
+ examples:[{fr:"Hier, j'ai fini mon travail à huit heures.",zh:"昨天我八点做完了工作。",from:'TFS-8 真题同源'},
+   {fr:"Elle est allée au cinéma avec ses amis.",zh:"她和朋友们去了电影院。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'喜欢小熊软糖的学姐',title:'复合过去时攻略：avoir 还是 être？',search:'喜欢小熊软糖的学姐 复合过去时 攻略 avoir être'},
+   {up:'chacha法语',title:'法语时态最全总结（复合过去时）',search:'chacha法语 法语时态最全总结 复合过去时'}],extra:'《法语语法系统复习》· 专八语法讲义「过去分词配合表」'},
+ exercises:[{q:"Hier, nous ___ (aller) à la plage.",opts:['allons','avons allé','sommes allés','étions allés'],ans:2,exp:"aller 用 être 作助动词，nous 是复数阳性，配合成 sommes allés。",wrong:"allons 是现在时；avons allé 助动词选错；étions allés 是愈过去时，语境只说“昨天去了”。",cat:'助动词选错'},
+   {q:"J'ai ___ (manger) une pomme.",opts:['mangé','mangée','mangeant','mangeais'],ans:0,exp:"avoir + -er 动词词干加 é，宾语 une pomme 在后，不配合。",wrong:"mangée 多加了阴性；mangeant 是现在分词；mangeais 是未完成过去时。",cat:'过去分词性数配合错误'},
+   {q:"哪一句完全正确？",opts:['Il a pris le train.','Il est pris le train.','Il a prendre le train.','Il est prendre le train.'],ans:0,exp:"prendre 用 avoir，过去分词是 pris，所以 il a pris。",wrong:"est pris 是被动语态或错用 être；a prendre / est prendre 都不是分词形式。",cat:'助动词选错'}]},
+
+{id:'A3',category:'A',nameFr:'Imparfait',nameZh:'未完成过去时',star:'red',
+ plainIntro:"像过去的慢镜头——描述过去那段时间里一直持续的状态、反复做的习惯，或者当时的背景和心情。它不管事情有没有做完，只管“当时是什么样”。",
+ plainExample:{fr:"Quand j'étais petit, je jouais au football.",zh:"我小时候常踢足球。"},
+ formation:[["构成公式","现在时 nous 形式的词干 + 词尾：ais / ais / ait / ions / iez / aient"],
+   ["举例","parler → nous parlons → parlais, parlais, parlait, parlions, parliez, parlaient"],
+   ["唯一例外","être 的词干是 ét-：j'étais, tu étais, il était, nous étions, vous étiez, ils étaient"],
+   ["没有助动词","本身就是一个词，不借 avoir / être，也不做性数配合"]],
+ rule:"L'imparfait（未完成过去时）：表示过去持续、重复、习惯性的动作或状态，用于描写背景、环境、外貌与心理。与 passé composé（一次性、已完成）形成对照，常合用：背景用 imparfait，突发动作用 passé composé。",
+ examForms:['语法单选','完形填空','翻译时态与结构选择','长难句阅读'],
+ traps:[{t:"Hier, je mangeais une pomme 想说“昨天吃了一个苹果” ❌ → j'ai mangé",why:"中文一个“吃”看不出完成还是持续；imparfait 表示“正在吃／常吃”，一次性完成要用 passé composé。"},
+   {t:"Quand je suis arrivé, il pleuvait 里的两个时态乱换",why:"不清楚“背景慢镜头 + 突发快门”的分工，把 pleuvait 换成 a plu 就丢了“当时正在下”的画面感。"},
+   {t:"faire 的词干写成 fes-：je fesais ❌ → je faisais",why:"少数动词词干不规则，按规则推就会出现拼写错误。"}],
+ examples:[{fr:"Quand j'étais enfant, nous habitions à la campagne.",zh:"我小时候我们住在乡下。",from:'TFS-8 真题同源'},
+   {fr:"Il pleuvait et le vent soufflait.",zh:"当时下着雨，刮着风。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'法老焦大奥',title:'法语时态辨析：imparfait 与 passé composé',search:'法老焦大奥 imparfait passé composé 辨析'},
+   {up:'大聪明学姐',title:'法语语法梳理：未完成过去时（专八备考向）',search:'大聪明学姐 法语语法梳理 imparfait 专八'}],extra:'《法语语法系统复习》· 「复合过去时与未完成过去时对比」章节'},
+ exercises:[{q:"Quand il était jeune, il ___ (aller) à l'école à pied.",opts:['allait','est allé','ira','allât'],ans:0,exp:"“小时候经常走路去上学”是过去的习惯，用 imparfait：allait。",wrong:"est allé 是一次性完成；ira 是将来；allât 是虚拟式未完成过去时，专八阅读才见，此处不需要。",cat:'时态选错'},
+   {q:"Hier soir, je ___ un livre intéressant.（强调读完了）",opts:['lisais','ai lu','lirai','lis'],ans:1,exp:"强调“昨晚读完了”这个完成结果，用 passé composé：ai lu。",wrong:"lisais 只表示当时在读，不说明读完；lirai 是将来；lis 是现在时。",cat:'时态选错'}]},
+
+{id:'A4',category:'A',nameFr:'Plus-que-parfait',nameZh:'愈过去时',star:'red',
+ plainIntro:"就是“过去的过去”——在过去某件事发生之前，早就已经做完的事。像先把录像快进，再倒回去看更早的那一格画面。常和 passé composé 搭档出现。",
+ plainExample:{fr:"J'avais déjà mangé quand il est arrivé.",zh:"他到的时候我已经吃过了。"},
+ formation:[["构成公式","avoir / être 的未完成过去时 + 过去分词：avais mangé, était parti"],
+   ["助动词的变位","avais / avais / avait / avions / aviez / avaient；étais / étais / était / étions / étiez / étaient"],
+   ["配合规则","和 passé composé 完全一样：être 跟主语配合；avoir 只在直宾前置时配合"],
+   ["典型搭档","quand, avant que, déjà 等词提示“先发生”"]],
+ rule:"Le plus-que-parfait（愈过去时）：由助动词 avoir / être 的 imparfait + 过去分词构成，表示在过去某一动作之前已经完成的动作，即“过去的过去”，常与 passé composé 或 imparfait 配合使用。",
+ examForms:['语法单选','长难句阅读','翻译时态与结构选择'],
+ traps:[{t:"Quand je suis arrivé, il partait 想说“他已经走了” ❌ → il était parti",why:"中文“已经”提示动作先发生；partait 只表示“当时正要/正在走”，必须换愈过去时。"},
+   {t:"J'ai mangé avant son arrivée ❌ → J'avais mangé avant son arrivée",why:"站在过去看更早的完成，要把助动词变成未完成过去时，不能停在现在时。"},
+   {t:"Ils ont partis ❌ → Ils étaient partis",why:"运动和代动词用 être，愈过去时的助动词也要用 être 的未完成式并配合主语。"}],
+ examples:[{fr:"Elle avait déjà quitté la maison quand je l'ai appelée.",zh:"我打电话的时候她已经离开家了。",from:'TFS-8 真题同源'},
+   {fr:"Il m'a dit qu'il avait vu ce film.",zh:"他告诉我他看过这部电影。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'法老焦大奥',title:'法语时态辨析：愈过去时怎么用',search:'法老焦大奥 plus-que-parfait 愈过去时 辨析'},
+   {up:'chacha法语',title:'法语时态最全总结（愈过去时）',search:'chacha法语 法语时态最全总结 plus-que-parfait'}],extra:'《法语语法系统复习》· 「过去时态链条」章节'},
+ exercises:[{q:"Je ___ (finir) mon travail avant ton arrivée.",opts:['avais fini','ai fini','finissais','finirai'],ans:0,exp:"“你到之前我就完成了”，先发生的过去动作用越过去时 avais fini。",wrong:"ai fini 没有“过去的过去”层次；finissais 表持续；finirai 是将来。",cat:'时态选错'},
+   {q:"Ils ___ (partir) avant l'orage.",opts:['étaient partis','ont parti','partaient','partiront'],ans:0,exp:"partir 用 être，先于 orage 完成，配合成 étaient partis。",wrong:"ont parti 助动词错且缺配合；partaient 只表当时在离开；partiront 是将来。",cat:'助动词选错'}]},
+
+{id:'A5',category:'A',nameFr:'Futur simple',nameZh:'简单将来时',star:'yellow',
+ plainIntro:"像拿望远镜看未来——还没发生，但预计会发生、打算去做的事。词尾统一，比想象中好记，只有几个动词的词干要特别背一下。",
+ plainExample:{fr:"Demain, je partirai.",zh:"明天我要出发。"},
+ formation:[["词尾（所有人一样）","ai / as / a / ons / ez / ont，加在动词词干后"],
+   ["词干怎么找","-er 和 -ir 动词用不定式原形：parler → parlerai, finir → finirai；-re 动词去掉最后的 e：vendre → vendrai"],
+   ["不规则词干","aller → ir-（irai）；avoir → aur-（aurai）；être → ser-（serai）；faire → fer-（ferai）；venir → viendr-；pouvoir → pourr-；voir → verr-；vouloir → voudr-；devoir → devr-"],
+   ["没有配合","不加助动词，也没有过去分词配合"]],
+ rule:"Le futur simple（简单将来时）：表示将来发生的动作或状态。词尾来自拉丁语 avoir 的现在时，加到不定式词干上；部分常用动词有不规则词干。常与 demain, bientôt, l'année prochaine 等时间词连用。",
+ examForms:['语法单选','完形填空','翻译时态与结构选择'],
+ traps:[{t:"je vendreai ❌ → je vendrai",why:"-re 动词要先去掉词尾 e 再加将来时词尾，直接叠加就拼错。"},
+   {t:"把 futur simple 和 futur antérieur 混：quand j'aurai fini 写成 quand je finirai",why:"“到那时已经做完”要先将来时，中文“等我做完了”容易误导成简单将来。"},
+   {t:"je serai 写成 je sera",why:"人称词尾记混，第三人称才是 -a。"}],
+ examples:[{fr:"Demain, nous irons au musée.",zh:"明天我们将去博物馆。",from:'TFS-8 真题同源'},
+   {fr:"Il pleuvra toute la journée.",zh:"明天会下一整天雨。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'chacha法语',title:'法语时态最全总结（简单将来时）',search:'chacha法语 法语时态最全总结 futur simple'},
+   {up:'岑今Celia法语老师',title:'简单将来时词尾与不规则词干',search:'岑今Celia法语老师 futur simple 精讲'}],extra:'《法语语法系统复习》· 「将来时词尾表」'},
+ exercises:[{q:"Je ___ (être) là demain.",opts:['serai','seras','serons','seront'],ans:0,exp:"être 的不规则词干 ser- + je 的词尾 -ai → serai。",wrong:"seras 是 tu；serons 是 nous；seront 是 ils/elles。",cat:'时态选错'},
+   {q:"Nous ___ (aller) à Lyon l'année prochaine.",opts:['allons','irons','irai','allez'],ans:1,exp:"aller 的不规则词干 ir- + nous 的 -ons → irons。",wrong:"allons 是现在时；irai 是 je；allez 是现在时 vous。",cat:'时态选错'}]},
+
+{id:'A6',category:'A',nameFr:'Futur antérieur',nameZh:'先将来时',star:'yellow',
+ plainIntro:"就是“未来的完成”——在将来某个时间点之前，已经做完的事。它几乎总跟简单将来时搭伙，由 quand / dès que / lorsque 这类词牵线：“等你到的时候，我已经弄完了。”",
+ plainExample:{fr:"Quand tu arriveras, j'aurai fini.",zh:"你到的时候，我就已经完成了。"},
+ formation:[["构成公式","avoir / être 的简单将来时 + 过去分词：aurai fini, sera partie"],
+   ["助动词变位","aurai / auras / aura / aurons / aurez / auront；serai / seras / sera / serons / serez / seront"],
+   ["配合规则","和 passé composé 一致：être 跟主语配合；avoir 只在直宾前置时配合"],
+   ["常见引导词","quand, dès que, aussitôt que, lorsque + 简单将来时；主句也用简单将来时"]],
+ rule:"Le futur antérieur（先将来时）：由 avoir / être 的 futur simple + 过去分词构成，表示在将来某一时刻之前已完成的动作。常见于时间从句（quand, dès que, lorsque），从句用 futur antérieur，主句用 futur simple。",
+ examForms:['语法单选','长难句阅读','翻译时态与结构选择'],
+ traps:[{t:"Quand tu arriveras, j'ai fini ❌ → j'aurai fini",why:"主句讲将来，从句“先做完”也必须用将来框架，不能用现在时。"},
+   {t:"Dès que je finirai, je te téléphonerai（想强调“做完了立刻打”）→ dès que j'aurai fini",why:"中文“我做完就打”看起来像简单将来，法语义上是先完成，要先将来时。"},
+   {t:"Elle aura parti ❌ → Elle sera partie",why:"partir 用 être 作助动词，先将来时的助动词也跟着换成 sera 并配合。"}],
+ examples:[{fr:"Dès que j'aurai reçu ta lettre, je te répondrai.",zh:"我一收到你的信就回复你。",from:'TFS-8 真题同源'},
+   {fr:"Quand il sera arrivé, nous commencerons.",zh:"他到了之后我们就开始。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'法老焦大奥',title:'法语时态辨析：先将来时 vs 简单将来时',search:'法老焦大奥 futur antérieur futur simple 辨析'},
+   {up:'chacha法语',title:'法语时态最全总结（先将来时）',search:'chacha法语 futur antérieur 先将来时'}],extra:'《法语语法系统复习》· 「时间从句时态配合」'},
+ exercises:[{q:"Quand il ___ (finir), nous partirons.",opts:['aura fini','avait fini','finira','finissait'],ans:0,exp:"“等他做完，我们就出发”：从句先完成，用 futur antérieur aura fini。",wrong:"avait fini 是过去的过去；finira 是简单将来，缺“先完成”；finissait 是未完成过去。",cat:'时态配合出错'},
+   {q:"Dès qu'elle ___, je te préviendrai.",opts:['sera arrivée','arrivera','est arrivée','arrivait'],ans:0,exp:"arriver 用 être，先将来时 sera arrivée（与 elle 配合）。",wrong:"arrivera 缺“先完成”；est arrivée 是现在完成；arrivait 是过去背景。",cat:'时态选错'}]},
+
+{id:'A7',category:'A',nameFr:'Passé simple',nameZh:'简单过去时',star:'yellow',
+ plainIntro:"这是“历史书和小说里的过去”——只写在书面上，讲一个已经结束的过去动作，像讲故事一样推进情节。口语里几乎不用，专八主要考阅读中能不能认出它。",
+ plainExample:{fr:"Il entra dans la pièce.",zh:"他走进了房间。"},
+ formation:[["-er 动词","词干 + ai / as / a / âmes / âtes / èrent：il parla, ils parlèrent"],
+   ["-ir / -re 动词","il finit, ils finirent；il vendit, ils vendirent"],
+   ["不规则高频","être → il fut；avoir → il eut；faire → il fit；aller → il alla；venir → il vint；prendre → il prit；voir → il vit"],
+   ["和 passé composé 区别","passé simple 是单纯书面时态，没有助动词，也不和 avoir/être 搭配"]],
+ rule:"Le passé simple（简单过去时）：书面语时态，表示过去某一时刻发生并已完成、与现在无联系的动作，多用于叙事（小说、历史叙述）。口语中被 passé composé 取代。阅读中常与 imparfait 交错：imparfait 铺背景，passé simple 推进事件。",
+ examForms:['长难句阅读','语法单选'],
+ traps:[{t:"在作文里通篇用 passé simple 冒充高级表达 ❌",why:"语体错误：除非写小说或历史叙事，专八写作应优先用 passé composé，盲目堆砌反而扣分。"},
+   {t:"il parla 当成现在时 il parle",why:"两个词形相近但时态不同，阅读中会误判故事时间线。"},
+   {t:"ils parlèrent 拼成 ils parlerent",why:"第三人称复数的 -èrent 带重音符号，漏写会改变读音和词形规范。"}],
+ examples:[{fr:"Il ouvrit la porte et sortit sans un mot.",zh:"他打开门，一言不发地走了出去。",from:'TFS-8 真题同源'},
+   {fr:"La révolution éclata en 1789.",zh:"革命于1789年爆发。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'法老焦大奥',title:'法语时态辨析：简单过去时识别',search:'法老焦大奥 passé simple 简单过去时 辨析'},
+   {up:'chacha法语',title:'法语时态最全总结（书面时态）',search:'chacha法语 法语时态最全总结 passé simple'}],extra:'《法语语法系统复习》· 「文学叙事时态」章节'},
+ exercises:[{q:"下列哪一种时态主要用于书面叙事、口语中基本不用？",opts:['passé simple','passé composé','imparfait','présent'],ans:0,exp:"passé simple 是典型的书面叙事时态。",wrong:"passé composé 是口语主力；imparfait 用于描写背景；présent 是现在时。",cat:'时态选错'},
+   {q:"« Il fut » 是哪个动词的简单过去时？",opts:['être','avoir','faire','aller'],ans:0,exp:"être 的第三人称单数简单过去时是 il fut。",wrong:"avoir → il eut；faire → il fit；aller → il alla。",cat:'时态选错'}]},
+
+{id:'A8',category:'A',nameFr:'Futur antérieur du passé',nameZh:'过去先将来时',star:'yellow',
+ plainIntro:"站在过去回头看未来——在那时看来，某件事到将来某一刻“会已经做完”。它是间接引语里的常客：“他说他天黑前会弄完。”",
+ plainExample:{fr:"Il savait qu'il aurait fini avant midi.",zh:"他知道中午前自己会完成。"},
+ formation:[["构成公式","avoir / être 的条件式现在时 + 过去分词：aurait fini, serait partie"],
+   ["助动词变位","aurais / aurais / aurait / aurions / auriez / auraient；serais / serais / serait / serions / seriez / seraient"],
+   ["配合规则","与 passé composé 相同：être 跟主语配合；avoir 前置直宾才配合"],
+   ["出现场合","主句是过去时（il a dit, il savait）后的 que 从句，表示相对将来的完成"]],
+ rule:"Le futur antérieur du passé（过去先将来时）：由 avoir / être 的条件式现在时 + 过去分词构成，表示从过去视角看将来某一时刻之前完成的动作，多见于间接引语 discours indirect。它与 conditionnel passé 形式相同，但功能不同：前者强调“相对将来的完成”，后者强调“假设或遗憾”。",
+ examForms:['长难句阅读','翻译时态与结构选择'],
+ traps:[{t:"和 conditionnel passé 长得一样就当成一个 ❌",why:"两者都是 aurait + 分词，但一个表“在过去看将来已完成”，一个表“本来会做却没做”，要靠上下文判断。"},
+   {t:"主句过去时，从句仍用 aura fini ❌ → aurait fini",why:"时态配合要求主句过去时带动从句进入“过去系列”，不能停在将来。"},
+   {t:"Elle aurait parti ❌ → Elle serait partie",why:"partir 用 être 作助动词，别忘了与主语做性数配合。"}],
+ examples:[{fr:"Elle a dit qu'elle aurait terminé avant la nuit.",zh:"她说她天黑之前会完成。",from:'TFS-8 真题同源'},
+   {fr:"Il croyait qu'ils seraient déjà arrivés.",zh:"他以为他们那时已经到了。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'大聪明学姐',title:'法语语法梳理：间接引语时态配合（专八备考向）',search:'大聪明学姐 间接引语 时态配合 专八'},
+   {up:'岑今Celia法语老师',title:'过去先将来时精讲',search:'岑今Celia法语老师 futur antérieur du passé'}],extra:'《法语语法系统复习》· 「间接引语与时态配合」章节'},
+ exercises:[{q:"Il pensait qu'il ___ (finir) avant la nuit.",opts:['aurait fini','avait fini','finirait','finira'],ans:0,exp:"主句 pensait 是过去时，从句表示从过去看“到夜里会已完成”，用 aurait fini。",wrong:"avait fini 是“过去的过去”，不是相对将来；finirait 只是条件式现在；finira 是简单将来，没配合主句。",cat:'时态配合出错'},
+   {q:"Elle a affirmé qu'elle ___ (partir) avant l'aube.",opts:['serait partie','aurait parti','partait','partira'],ans:0,exp:"partir 用 être，过去先将来时 serait partie（与 elle 配合）。",wrong:"aurait parti 助动词错；partait 是未完成过去；partira 没配合主句。",cat:'助动词选错'}]},
+/* ===== B 语式体系（8 张） ===== */
+{id:'B1',category:'B',nameFr:'Conditionnel présent',nameZh:'条件式现在时',star:'red',
+ plainIntro:"就是中文那句“如果……我就会……”里的“会”——在某种条件下才可能发生的事。也常用来礼貌地提要求、说愿望，语气比直陈式软很多，像把话说得客气一点。",
+ plainExample:{fr:"Je voudrais un café, s'il vous plaît.",zh:"我想要一杯咖啡，谢谢。"},
+ formation:[["构成公式","简单将来时的词干 + 未完成过去时的词尾：ais / ais / ait / ions / iez / aient"],
+   ["举例","parler → parlerais, parlerais, parlerait, parlerions, parleriez, parleraient；être → serais；avoir → aurais；aller → irais"],
+   ["典型搭配","si + imparfait（从句）→ conditionnel présent（主句）；si j'étais riche, je voyagerais"],
+   ["另一个用法","礼貌表达：je voudrais, j'aimerais, tu pourrais；新闻推测：le président serait malade"]],
+ rule:"Le conditionnel présent（条件式现在时）：由 futur simple 词干 + imparfait 词尾构成。表示假设条件下的可能结果、愿望与礼貌请求，也用于表示未经证实的消息（conditionnel journalistique）。si 引导的非真实条件句中，从句用 imparfait，主句用 conditionnel présent。",
+ examForms:['语法单选','翻译时态与结构选择','长难句阅读','写作加分句式'],
+ traps:[{t:"Si je serais riche, je voyagerais ❌ → Si j'étais riche, je voyagerais",why:"法语铁律：si 引导条件从句时，从句里不能用条件式，要用未完成过去时。"},
+   {t:"Je veux un café 在正式场合显得生硬 → Je voudrais un café",why:"中文都译“我想要”，但礼貌程度不同；专八写作与口译场景要会用 conditionnel 缓和语气。"},
+   {t:"把 conditionnel présent 当 futur simple 用：Demain je viendrais ❌ → je viendrai",why:"没有“条件”时不能用条件式；看到 si 或隐含条件才是它的主场。"}],
+ examples:[{fr:"Si j'avais le temps, je voyagerais en France.",zh:"如果我有时间，我会去法国旅行。",from:'TFS-8 真题同源'},
+   {fr:"Je voudrais vous poser une question.",zh:"我想向您提一个问题。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'法老焦大奥',title:'法语条件式现在时精讲',search:'法老焦大奥 conditionnel présent 条件式现在时'},
+   {up:'大聪明学姐',title:'法语语法梳理：条件式（专八备考向）',search:'大聪明学姐 法语语法梳理 条件式 专八'}],extra:'《法语语法系统复习》· 「条件式与假设句」章节'},
+ exercises:[{q:"Si j'étais libre, je ___ (venir) avec vous.",opts:['viendrais','viendrai','venais','vins'],ans:0,exp:"si + imparfait 的非真实条件，主句用 conditionnel présent：viendrais。",wrong:"viendrai 是简单将来（真实条件才用）；venais 是从句时态；vins 是简单过去时。",cat:'条件式误用'},
+   {q:"下面哪句最礼貌？",opts:['Je voudrais un thé.','Je veux un thé.','Je vais vouloir un thé.','J’ai voulu un thé.'],ans:0,exp:"Je voudrais 是条件式现在时的礼貌用法，语气最委婉。",wrong:"Je veux 太直接；后两句时态和语义都不自然。",cat:'条件式误用'}]},
+
+{id:'B2',category:'B',nameFr:'Conditionnel passé',nameZh:'条件式过去时',star:'red',
+ plainIntro:"就是“本来会……（可惜没发生）”——对过去的事做个假设，或者表达遗憾、后悔；新闻里也用来表示“据说已经……”。常译“本来会／可能已经”。",
+ plainExample:{fr:"J'aurais aimé venir, mais j'étais malade.",zh:"我本来很想来的，可是生病了。"},
+ formation:[["构成公式","avoir / être 的条件式现在时 + 过去分词：aurais fait, serais partie"],
+   ["助动词变位","aurais / aurais / aurait / aurions / auriez / auraient；serais / serais / serait / serions / seriez / seraient"],
+   ["配合规则","和 passé composé 一样：être 跟主语配合；avoir 只在直宾前置时配合"],
+   ["典型搭配","si + plus-que-parfait（从句）→ conditionnel passé（主句）：si j'avais su, je serais venu"]],
+ rule:"Le conditionnel passé（条件式过去时）：由 avoir / être 的 conditionnel présent + 过去分词构成。表示过去未实现的假设、遗憾、责备，或对过去事实的推测。在非真实条件句中与 si + plus-que-parfait 搭配。",
+ examForms:['语法单选','翻译时态与结构选择','长难句阅读'],
+ traps:[{t:"Si j'ai su, je suis venu ❌ → Si j'avais su, je serais venu",why:"中文“早知道就来了”是典型的过去非真实条件，从句必须 plus-que-parfait，主句必须 conditionnel passé。"},
+   {t:"Elle aurait finie ❌ → Elle aurait fini",why:"avoir 作助动词且宾语不在前面时，分词不配合；看见 aurait 就盲目加 -e 是高频错误。"},
+   {t:"和 plus-que-parfait 用反：j'étais venu（想说“本来会来”）❌ → je serais venu",why:"plus-que-parfait 讲的是真实发生过的“过去的过去”，条件式过去才表示“没发生”。"}],
+ examples:[{fr:"Si j'avais su, je serais venu.",zh:"要是早知道，我本来会来的。",from:'TFS-8 真题同源'},
+   {fr:"Il aurait quitté le pays selon la presse.",zh:"据报导他已离开该国。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'法老焦大奥',title:'conditionnel passé 与 plus-que-parfait 辨析',search:'法老焦大奥 conditionnel passé plus-que-parfait 辨析'},
+   {up:'岑今Celia法语老师',title:'条件式过去时精讲',search:'岑今Celia法语老师 conditionnel passé 精讲'}],extra:'《法语语法系统复习》· 「非真实条件句」章节'},
+ exercises:[{q:"Si tu m'avais appelé, je ___ (venir).",opts:['serais venu','serai venu','venais','viendrais'],ans:0,exp:"si + plus-que-parfait 的过去非真实条件，主句用 conditionnel passé，venir 用 être 并配合：serais venu。",wrong:"serai venu 是 futur antérieur；venais 是从句时态；viendrais 是条件式现在，时间对不上。",cat:'条件式误用'},
+   {q:"Elle ___ (finir) le travail si elle avait eu le temps.",opts:['aurait fini','avait fini','finirait','finira'],ans:0,exp:"主句表示“本来会完成”，用 aurait fini。",wrong:"avait fini 表示真的完成了；finirait 是现在条件；finira 是将来。",cat:'虚拟条件分不清'}]},
+
+{id:'B3',category:'B',nameFr:'Subjonctif présent',nameZh:'虚拟式现在时',star:'red',
+ plainIntro:"说想法、愿望、要求、担心的时候用——不是已经板上钉钉的事实，而是“希望它成立／要求它发生／怀疑它真假”。它是法语里最讲“语境”的语式，看主句脸色行事。",
+ plainExample:{fr:"Je veux que tu sois heureux.",zh:"我希望你幸福。"},
+ formation:[["怎么变","多数动词：去掉它们（ils）现在时词尾 -ent，加 e / es / e / ions / iez / ent：parl → parle, parles, parle, parlions, parliez, parlent"],
+   ["最要紧的不规则","être：sois, sois, soit, soyons, soyez, soient；avoir：aie, aies, ait, ayons, ayez, aient；aller：aille...；faire：fasse...；pouvoir：puisse...；savoir：sache...；vouloir：veuille..."],
+   ["触发条件","il faut que, vouloir que, souhaiter que, bien que, avant que, pour que, bien que, quoique, jusqu'à ce que + que 从句"],
+   ["不触发的情况","je pense que / je crois que / il est clair que 这类“当事实讲”的动词后用直陈式"]],
+ rule:"Le subjonctif présent（虚拟式现在时）：表达主观态度（愿望、要求、怀疑、情感、让步），而非客观事实。用于 déclencheur（触发词）+ que 引导的从句中。注意：否定或疑问形式的 je pense que / je crois que 往往触发虚拟式，如 je ne pense pas qu'il soit venu。",
+ examForms:['语法单选','完形填空','翻译时态与结构选择','写作加分句式'],
+ traps:[{t:"Je pense qu'il soit malade ❌ → Je pense qu'il est malade",why:"肯定形式的 penser que 是“当事实讲”，用直陈式；只有否定/疑问才触发虚拟式。"},
+   {t:"Bien qu'il pleut ❌ → Bien qu'il pleuve",why:"bien que（尽管）是硬触发词，后面必须用虚拟式。"},
+   {t:"Il faut que tu es à l'heure ❌ → Il faut que tu sois à l'heure",why:" être 的虚拟式词根是 soi-，不是直陈式的 es；不规则必须单独背。"}],
+ examples:[{fr:"Bien qu'il pleuve, nous sortons.",zh:"尽管下着雨，我们还是出门。",from:'TFS-8 真题同源'},
+   {fr:"Il faut que tu fasses tes devoirs.",zh:"你必须做作业。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'岑今Celia法语老师',title:'虚拟式现在时精讲系列',search:'岑今Celia法语老师 虚拟式现在时 精讲'},
+   {up:'chacha法语',title:'法语语法最全总结（虚拟式）',search:'chacha法语 法语语法最全总结 subjonctif'}],extra:'《法语语法系统复习》· 「虚拟式触发词表」'},
+ exercises:[{q:"Il faut que tu ___ (être) à l'heure.",opts:['sois','es','seras','étais'],ans:0,exp:"il faut que 触发虚拟式，être 的 tu 形式是 sois。",wrong:"es 是直陈式；seras 是将来；étais 是未完成过去。",cat:'虚拟式误用'},
+   {q:"Je souhaite qu'elle ___ (venir) demain.",opts:['vienne','vient','viendra','venait'],ans:0,exp:"souhaiter que 表愿望，触发虚拟式；venir 的 elle 虚拟式是 vienne。",wrong:"vient 直陈式；viendra 将来；venait 未完成过去。",cat:'虚拟式误用'}]},
+
+{id:'B4',category:'B',nameFr:'Subjonctif passé',nameZh:'虚拟式过去时',star:'red',
+ plainIntro:"虚拟式的“过去版”——希望、要求、遗憾的那件事，在说话时已经完成了。像“很高兴你来了”“很遗憾你错过了”，动作先于主句发生。",
+ plainExample:{fr:"Je suis content que tu sois venu.",zh:"我很高兴你来了。"},
+ formation:[["构成公式","avoir / être 的虚拟式现在时 + 过去分词：aie fait, soit parti"],
+   ["助动词变位","aie, aies, ait, ayons, ayez, aient；sois, sois, soit, soyons, soyez, soient"],
+   ["配合规则","与 passé composé 一致：être 跟主语配合；avoir 只在直宾前置时配合"],
+   ["典型触发","je suis content / heureux / désolé que, je regrette que, bien qu'il ait..."]],
+ rule:"Le subjonctif passé（虚拟式过去时）：由 avoir / être 的 subjonctif présent + 过去分词构成，表示从句动作先于主句完成。配合规则与 composé 时态一致。常出现在表达情感、遗憾、让步的 que 从句中。",
+ examForms:['语法单选','长难句阅读','翻译时态与结构选择'],
+ traps:[{t:"Je suis content que tu viens ❌ → que tu sois venu",why:"从句动作“来”已经完成，情感类主句 + 已完成动作用虚拟式过去时。"},
+   {t:"Je regrette qu'elle a manqué le train ❌ → qu'elle ait manqué",why:"regretter que 触发虚拟式，不能用直陈式的 a manqué。"},
+   {t:"Elles sont parties → qu'elles soient partis ❌ → qu'elles soient parties",why:"être 作助动词时，分词要与主语做性数配合。"}],
+ examples:[{fr:"Je regrette que tu aies manqué la réunion.",zh:"我很遗憾你错过了会议。",from:'TFS-8 真题同源'},
+   {fr:"Bien qu'il ait travaillé dur, il a échoué.",zh:"尽管他很用功，还是失败了。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'岑今Celia法语老师',title:'虚拟式过去时精讲',search:'岑今Celia法语老师 subjonctif passé 精讲'},
+   {up:'法老焦大奥',title:'虚拟式现在时与过去时辨析',search:'法老焦大奥 subjonctif présent passé 辨析'}],extra:'《法语语法系统复习》· 「虚拟式时态配合」'},
+ exercises:[{q:"Je suis heureux que tu ___ (finir) ton travail.",opts:['aies fini','aies finie','ais fini','finis'],ans:0,exp:"tu 的 avoir 虚拟式是 aies，过去分词 fini；无前置直宾不配合：aies fini。",wrong:"aies finie 多加了性配合；ais 是 je 形式；finis 是现在虚拟，时间不对。",cat:'虚拟式误用'},
+   {q:"Je regrette qu'elle ___ (partir) hier.",opts:['soit partie','soit parti','ait parti','est partie'],ans:0,exp:"partir 用 être，与 elle 配合成 soit partie。",wrong:"soit parti 缺阴性配合；ait parti 助动词错；est partie 是直陈式。",cat:'虚拟式误用'}]},
+
+{id:'B5',category:'B',nameFr:'Impératif',nameZh:'命令式',star:'yellow',
+ plainIntro:"直接叫人做事——“你说！”“我们走吧！”“请开门！”句子里没有主语，动词自己站开头，语气可以很硬，也可以加上 s'il vous plaît 变客气。",
+ plainExample:{fr:"Ouvre la porte, s'il te plaît.",zh:"请把门打开。"},
+ formation:[["只有三个人称","tu / nous / vous 的现在时变位，主语省略：parle ! parlons ! parlez !"],
+   ["-er 动词的特殊","tu 形式去掉词尾 s：parle !（但 aller 是 va !，savoir 是 sache !，être 是 sois !）"],
+   ["代词位置","肯定命令式：代词放在动词后面，用连字符：Donne-le-moi !；否定命令式：代词在动词前：Ne me le donne pas !"],
+   ["否定形式","ne ... pas 包住动词：Ne parle pas !"]],
+ rule:"L'impératif（命令式）：用于命令、请求、劝告。只有第二人称单数、第一人称复数、第二人称复数三种形式，主语省略。肯定式中宾语代词后置并用连字符连接，代词顺序为 me→le/la→lui→y→en（moi, le, lui, y, en）。",
+ examForms:['语法单选','翻译时态与结构选择','写作加分句式'],
+ traps:[{t:"Tu parles ! ❌ → Parle !",why:"命令式必须省略主语，带上 tu 就变成普通陈述句了。"},
+   {t:"Me le donne ❌（肯定）→ Donne-le-moi",why:"肯定命令式的代词要后置并连字符；这是专八代词位置题的高频考点。"},
+   {t:"Parles ! ❌ → Parle !",why:"-er 动词命令式第二人称单数不加 s；但遇到 y / en 时要加：Vas-y !（专属例外）。"}],
+ examples:[{fr:"Ouvre la fenêtre, s'il te plaît.",zh:"请把窗户打开。",from:'TFS-8 真题同源'},
+   {fr:"Ne me le donne pas, garde-le.",zh:"别给我，自己留着吧。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'喜欢小熊软糖的学姐',title:'命令式与代词位置讲解',search:'喜欢小熊软糖的学姐 命令式 代词位置'},
+   {up:'大聪明学姐',title:'法语语法梳理：命令式',search:'大聪明学姐 法语语法梳理 命令式 impératif'}],extra:'《法语语法系统复习》· 「命令式代词后置表」'},
+ exercises:[{q:"肯定命令式：___ (donner) -le-moi.",opts:['Donne','Donnes','Vous donnez','Tu donnes'],ans:0,exp:"-er 动词命令式 tu 形式去 s：Donne-le-moi !",wrong:"Donnes 多了 s；带主语的两种都不是命令式。",cat:'命令式误用'},
+   {q:"否定命令式，哪句正确？",opts:['Ne me le donne pas.','Donne-moi-le pas.','Ne donne-moi-le pas.','Ne me le donnes pas.'],ans:0,exp:"否定命令式代词前置：ne + me + le + 动词 + pas。",wrong:"后三句代词位置或动词形式不符合否定命令式规则。",cat:'代词位置错误'}]},
+
+{id:'B6',category:'B',nameFr:'Infinitif',nameZh:'不定式（含介词后接不定式）',star:'yellow',
+ plainIntro:"动词的“原名”形态，不做句子的谓语——像中文的“去、吃、看”本身。它常跟在另一个动词或介词后面：“我想走”“在做之前”“为了成功”。",
+ plainExample:{fr:"Je veux partir.",zh:"我想离开。"},
+ formation:[["形式","动词原形：-er / -ir / -re 结尾，不随主语变化"],
+   ["两类常见搭配","动词 + 不定式：vouloir, pouvoir, devoir, savoir, aimer + inf.；介词 + 不定式：avant de, après, pour, sans, au risque de, se résoudre à + inf."],
+   ["代词位置","动词 + inf. 结构中，代词放在不定式前：Je veux le faire ! 否定：Je veux ne pas partir."],
+   ["过去不定式","avoir / être + 过去分词：après avoir fini, après être parti"]],
+ rule:"L'infinitif（不定式）：动词的非人称形式，不作谓语，可作名词性成分或跟在半助动词、介词之后。有现在不定式与过去不定式（infinitif passé）两种。介词后接动词时只能用不定式，不能用变位形式。",
+ examForms:['语法单选','完形填空','翻译时态与结构选择','长难句阅读'],
+ traps:[{t:"Je suis content de je pars ❌ → de partir",why:"介词后面必须接不定式，不能用变位动词，这是介词 + inf. 的铁律。"},
+   {t:"Je veux faire le ❌ → Je veux le faire",why:"动词 + 不定式结构中，代词要放在不定式前面。"},
+   {t:"après avoir fini 写成 après ayant fini ❌",why:"过去不定式用 avoir / être 的不定式，不是分词或 gérondif。"}],
+ examples:[{fr:"Après avoir fini son travail, il est sorti.",zh:"完成工作之后，他出去了。",from:'TFS-8 真题同源'},
+   {fr:"Je veux ne pas partir maintenant.",zh:"我现在不想走。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'喜欢小熊软糖的学姐',title:'不定式与介词搭配讲解',search:'喜欢小熊软糖的学姐 不定式 介词 搭配'},
+   {up:'岑今Celia法语老师',title:'法语不定式精讲',search:'岑今Celia法语老师 infinitif 精讲'}],extra:'《法语语法系统复习》· 「介词 + 不定式搭配表」'},
+ exercises:[{q:"Je veux ___ (le faire) maintenant.",opts:['le faire','faire le','le fasse','fait le'],ans:0,exp:"代词 le 放在不定式 faire 前：Je veux le faire.",wrong:"faire le 代词位置错；le fasse 是虚拟式；fait le 是直陈式。",cat:'不定式误用'},
+   {q:"Après ___ (finir), il est sorti.",opts:['avoir fini','ayant fini','finir','finissant'],ans:0,exp:"过去不定式：après avoir + 过去分词。",wrong:"ayant fini 是 participe présent 形式；finir 是现在不定式；finissant 是现在分词。",cat:'不定式误用'}]},
+
+{id:'B7',category:'B',nameFr:'Concordance des temps',nameZh:'时态配合',star:'yellow',
+ plainIntro:"主句和从句的时态要“步调一致”——主句讲现在，从句按意思自由选；主句讲过去，从句就要整体“往后退一格”，像说话的声音跟着降半调。",
+ plainExample:{fr:"Il dit qu'il vient. → Il a dit qu'il venait.",zh:"他说他来 → 他说过他要来。"},
+ formation:[["主句是现在 / 将来","从句按实际意义用现在、复合过去或将来：Il dit qu'il est venu."],
+   ["主句是过去（后退一格）","现在 → imparfait；passé composé → plus-que-parfait；futur simple → conditionnel présent；futur antérieur → conditionnel passé"],
+   ["典型例子","Il a dit qu'il venait. / Elle a affirmé qu'elle avait terminé. / Il a dit qu'il viendrait."],
+   ["例外","从句讲永远成立的真理时可保持现在时：Il a dit que la Terre est ronde."]],
+ rule:"La concordance des temps（时态配合）：主句与从句在时间与语式上的呼应规则。主句为过去时态时，从句时态通常作“后移”（translation）：présent→imparfait，passé composé→plus-que-parfait，futur simple→conditionnel présent，futur antérieur→conditionnel passé。",
+ examForms:['语法单选','长难句阅读','翻译时态与结构选择'],
+ traps:[{t:"Il a dit qu'il vient ❌ → qu'il venait",why:"主句是过去时 a dit，从句现在时要退成 imparfait。"},
+   {t:"Il a dit qu'il viendra ❌ → qu'il viendrait",why:"主句过去时，从句简单将来时要退成条件式现在时。"},
+   {t:"Elle a dit qu'elle a fini ❌ → qu'elle avait fini",why:"从句动作先于主句，复合过去要退成愈过去。"}],
+ examples:[{fr:"Elle a affirmé qu'elle avait déjà terminé.",zh:"她声称她已经完成了。",from:'TFS-8 真题同源'},
+   {fr:"Il a dit qu'il viendrait le lendemain.",zh:"他说他第二天会来。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'大聪明学姐',title:'法语语法梳理：时态配合（专八备考向）',search:'大聪明学姐 时态配合 concordance des temps 专八'},
+   {up:'法老焦大奥',title:'间接引语中的时态后退',search:'法老焦大奥 间接引语 时态配合'}],extra:'《法语语法系统复习》· 「时态配合对照表」'},
+ exercises:[{q:"Il a dit qu'il ___ (venir) le lendemain.",opts:['viendrait','viendra','vient','viendrait pas'],ans:0,exp:"主句过去时，从句将来时后退为条件式现在时 viendrait。",wrong:"viendra 没后退；vient 时态混乱；最后一是否定形式，语义不通。",cat:'时态配合出错'},
+   {q:"Elle a dit qu'elle ___ (finir) son travail.",opts:['avait fini','a fini','finira','finissait'],ans:0,exp:"从句动作先于主句完成，passé composé 后退为 plus-que-parfait。",wrong:"a fini 没后退；finira 是将来；finissait 语义变成“当时在做”。",cat:'时态配合出错'}]},
+
+{id:'B8',category:'B',nameFr:'si 三种假设链条',nameZh:'si 三种假设链条',star:'yellow',
+ plainIntro:"“如果”其实有三种配方：假设现在（如果我现在有钱，我会旅行）、假设过去（如果当时知道，我本会来）、混合假设（过去的事影响现在，或现在的事导致过去的结果）。记住配方就不乱套。",
+ plainExample:{fr:"Si j'étais riche, je voyagerais.",zh:"如果我有钱，我就去旅行。"},
+ formation:[["现在假设","si + imparfait → conditionnel présent：Si j'avais le temps, je viendrais."],
+   ["过去假设","si + plus-que-parfait → conditionnel passé：Si j'avais su, je serais venu."],
+   ["混合一（过去→现在）","si + plus-que-parfait → conditionnel présent：Si j'avais accepté, je serais heureux maintenant."],
+   ["混合二（现在→过去）","si + imparfait → conditionnel passé：Si je connaissais la vérité, je serais venu hier."],
+   ["铁律","si 引导条件从句时，从句里绝不能用 conditionnel 或 futur；但 si 表“是否”（间接疑问）时可以用将来时"]],
+ rule:"Les phrases hypothétiques avec si（si 假设句）：三类基本链条 + 两类混合。si 从句只用直陈式的 imparfait 或 plus-que-parfait，主句用 conditionnel présent 或 conditionnel passé，按“所指时间是现在还是过去、结果是否完成”来交叉搭配。",
+ examForms:['语法单选','翻译时态与结构选择','长难句阅读','写作加分句式'],
+ traps:[{t:"Si je serais riche ❌ → Si j'étais riche",why:"si 条件从句永远不能用 conditionnel，这是中国学生第一大坑。"},
+   {t:"Si j'ai le temps, je viendrais ❌（非真实条件）→ Si j'avais le temps, je viendrais",why:"真实条件用现在时 + 将来时；非真实/可能性小的假设要用 imparfait + conditionnel。"},
+   {t:"Si tu viendras, je serai content ❌ → Si tu viens, je serai content",why:"si 表“如果”时从句不用将来时；只有 si 表“是否”时才可用。",}],
+ examples:[{fr:"Si j'avais su la vérité, je ne serais pas venu.",zh:"要是早知道真相，我本来不会来。",from:'TFS-8 真题同源'},
+   {fr:"Si j'acceptais maintenant, je serais parti demain.",zh:"如果我现在答应，明天就出发了。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'法老焦大奥',title:'法语 si 三种假设链条辨析',search:'法老焦大奥 si 假设句 三种 条件式'},
+   {up:'大聪明学姐',title:'法语语法梳理：si 条件句',search:'大聪明学姐 si 条件句 专八 语法'}],extra:'《法语语法系统复习》· 「假设句配方表」'},
+ exercises:[{q:"Si tu ___ (avoir) le temps, tu viendrais.",opts:['avais','aurais','auras','ai'],ans:0,exp:"主句是 conditionnel présent，si 从句配 imparfait：avais。",wrong:"aurais 是条件式，si 从句禁用；auras 是将来；ai 是现在，会变成真实条件。",cat:'假设句式混淆'},
+   {q:"Si elle avait travaillé, elle ___ (réussir).",opts:['aurait réussi','réussirait','réussit','réussira'],ans:0,exp:"过去假设：si + plus-que-parfait → conditionnel passé，aurait réussi。",wrong:"réussirait 是现在结果；后两项时态与假设结构不符。",cat:'假设句式混淆'}]},
+/* ===== C 句子结构（6 张） ===== */
+{id:'C1',category:'C',nameFr:'Pronoms relatifs：dont / où / ce qui / ce que / lequel',nameZh:'关系代词',star:'red',
+ plainIntro:"句子里的接力棒——把两句话接成一句，替前面那个名词去后面句子里当一个角色，省得重复。选哪个棒，要看它接的是什么、在后面句子里干什么活。",
+ plainExample:{fr:"C'est le livre que j'ai lu.",zh:"这就是我读过的那本书。"},
+ formation:[["qui","先行词是人或物，在从句里作主语：l'homme qui parle"],
+   ["que","先行词是人或物，在从句里作直接宾语：le livre que je lis"],
+   ["dont","代替 de + 先行词，多见于 parler de, avoir besoin de, être fier de：le livre dont je parle"],
+   ["où","先行词是地点或时间，在从句里作状语：la ville où j'habite / le jour où il est venu"],
+   ["ce qui / ce que","没有先行词，泛指“……的事/东西”：ce qui est arrivé（作主语）/ ce que je veux（作宾语）"],
+   ["lequel 系列","介词后面用，要和先行词性数配合：la question sur laquelle je réfléchis；lequel / laquelle / lesquels / lesquelles"]],
+ rule:"Les pronoms relatifs（关系代词）引导关系从句，代替先行词并在从句中充当成分。选择依据三点：先行词是否指人、在从句中的句法功能（主语/宾语/状语）、前面是否有介词。ce qui / ce que 无先行词，相当于“that which”。",
+ examForms:['语法单选','完形填空','长难句阅读','翻译时态与结构选择'],
+ traps:[{t:"le livre que je parle ❌ → le livre dont je parle",why:"parler 后面要带 de（parler de qch），所以必须用 dont 替掉 de + 先行词。"},
+   {t:"la ville que j'habite ❌ → la ville où j'habite",why:"habiter 后面接地点状语（habiter à），不是直接宾语，所以用 où。"},
+   {t:"ce que est arrivé ❌ → ce qui est arrivé",why:"从句缺主语时用 ce qui；ce que 只能作宾语。"},
+   {t:"la question sur lequel ❌ → sur laquelle",why:"lequel 系列必须和先行词的性数配合，question 是阴性单数。",}],
+ examples:[{fr:"Voici la raison pour laquelle je suis venu.",zh:"这就是我来的原因。",from:'TFS-8 真题同源'},
+   {fr:"Ce qui m'inquiète, c'est son silence.",zh:"让我担心的是他的沉默。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'法老焦大奥',title:'关系代词 dont / où / ce qui / ce que 讲解',search:'法老焦大奥 关系代词 dont où ce qui ce que'},
+   {up:'喜欢小熊软糖的学姐',title:'关系代词与代词位置讲解',search:'喜欢小熊软糖的学姐 关系代词 位置 讲解'}],extra:'《法语语法系统复习》· 「关系代词选择流程图」'},
+ exercises:[{q:"C'est l'homme ___ je t'ai parlé.",opts:['dont','que','qui','où'],ans:0,exp:"parler de qn，dont 代替 de + l'homme：l'homme dont je t'ai parlé。",wrong:"que 作直宾但 parler 需要 de；qui 作主语；où 只指地点/时间。",cat:'关系代词选错'},
+   {q:"La maison ___ j'habite est grande.",opts:['où','que','qui','dont'],ans:0,exp:"habiter 接地点状语，用 où：la maison où j'habite。",wrong:"que 会把它当直宾；qui 作主语；dont 需要 de。",cat:'关系代词选错'},
+   {q:"___ est arrivé est un mystère.",opts:['Ce qui','Ce que','Qui','Ce dont'],ans:0,exp:"从句 est arrivé 缺主语，无先行词时用 ce qui。",wrong:"Ce que 作宾语；Qui 指人；Ce dont 需要 de。",cat:'关系代词选错'}]},
+
+{id:'C2',category:'C',nameFr:'Structure emphatique：C\'est… qui / que',nameZh:'强调结构 C\'est… qui / que',star:'red',
+ plainIntro:"像给句子打一束聚光灯——想把某一部分特别指出来时，把它放到 C'est 后面：“正是玛丽唱了歌”“我是昨天见到他的”。被强调的可以是人、物、时间、地点。",
+ plainExample:{fr:"C'est Marie qui a chanté.",zh:"正是玛丽唱了歌。"},
+ formation:[["强调主语","C'est + 被强调的主语 + qui + 谓语：C'est Paul qui téléphone."],
+   ["强调宾语 / 状语","C'est + 被强调成分 + que + 主语 + 谓语：C'est ce livre que je lis."],
+   ["be 的时态跟着变","C'était / Ce sera / C'a été ... qui / que，按句子时间选"],
+   ["判断口诀","被强调的词在后面的句子里能当主语 → qui；当宾语或状语 → que"]],
+ rule:"La structure emphatique « c'est ... qui / que »（强调结构）：用形式主语 ce + être 把某一成分提前突出。强调主语用 qui，强调其他成分（宾语、状语）用 que。因为 être 可以变时态，整个结构能表达过去或将来的强调。",
+ examForms:['语法单选','翻译时态与结构选择','写作加分句式'],
+ traps:[{t:"C'est Marie que a chanté ❌ → C'est Marie qui a chanté",why:"Marie 在从句里是主语，必须用 qui；看见强调就无脑填 que 是常见错误。"},
+   {t:"C'est le livre qui j'ai lu ❌ → C'est le livre que j'ai lu",why:"le livre 是 j'ai lu 的宾语，用 que。"},
+   {t:"C'est en 1789 qui la Révolution a éclaté ❌ → que",why:"强调时间状语时用 que，不是 qui。"}],
+ examples:[{fr:"C'est en 1789 que la Révolution française a éclaté.",zh:"正是在1789年法国大革命爆发。",from:'TFS-8 真题同源'},
+   {fr:"C'est toi que je cherchais.",zh:"我要找的正是你。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'大聪明学姐',title:'法语强调结构 C\'est...qui/que',search:'大聪明学姐 强调结构 c est qui que 专八'},
+   {up:'岑今Celia法语老师',title:'强调句与关系从句辨析',search:'岑今Celia法语老师 强调句 语法精讲'}],extra:'《法语语法系统复习》· 「强调结构」章节'},
+ exercises:[{q:"C'est le film ___ j'ai vu hier.",opts:['que','qui','où','dont'],ans:0,exp:"le film 是 j'ai vu 的宾语，强调宾语用 que。",wrong:"qui 用于强调主语；où 指地点/时间；dont 需要 de。",cat:'强调结构 qui/que 混淆'},
+   {q:"C'est Paul ___ a téléphoné.",opts:['qui','que','dont','où'],ans:0,exp:"Paul 在从句里是主语，强调主语用 qui。",wrong:"que 用于宾语/状语；dont 和 où 在这里都不成立。",cat:'强调结构 qui/que 混淆'}]},
+
+{id:'C3',category:'C',nameFr:'Voix passive',nameZh:'被动语态',star:'yellow',
+ plainIntro:"把“谁被怎么样”放到句子的主角位置——主动句是“猫吃了鱼”，被动句就是“鱼被猫吃了”。 être 负责表示时态，过去分词永远要跟主语变性别和数。",
+ plainExample:{fr:"Le livre a été lu par moi.",zh:"这本书被我读过了。"},
+ formation:[["结构公式","être（按需要变时态）+ 过去分词 + par / de + 施动者"],
+   ["配合","过去分词必须和主语性数配合：La lettre a été écrite / Les lettres ont été écrites"],
+   ["时态由 être 承担","est / était / a été / sera / sera été ..."],
+   ["施动者介词","动作发出者是人多用 par；情感、自然力多用 de：aimé de tous, frappé de cécité"],
+   ["无施动者","可以直接省略 by 短语：La porte a été fermée."]],
+ rule:"La voix passive（被动语态）：主语是动作的承受者，由 être + 过去分词构成，être 承担时态，过去分词与主语性数配合。施事者由 par 或 de 引出。只有及物动词（有直接宾语）才能变被动。",
+ examForms:['语法单选','翻译时态与结构选择','长难句阅读'],
+ traps:[{t:"La lettre a été écrit ❌ → a été écrite",why:"被动语态的分词必须和主语配合，lettre 是阴性单数，要加 -e。"},
+   {t:"用 avoir 造被动：La lettre a écrit par Marie ❌",why:"被动语态只能用 être 作助动词，avoir 是主动结构。"},
+   {t:"不及物动词也硬变被动：Il a été dormi ❌",why:"dormir 没有直接宾语，不能变被动；这是中文“被”字直译的典型错误。"}],
+ examples:[{fr:"Ce pont a été construit en 1990.",zh:"这座桥建于1990年。",from:'TFS-8 真题同源'},
+   {fr:"Les fenêtres ont été nettoyées hier.",zh:"窗户昨天被擦干净了。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'大聪明学姐',title:'法语被动语态讲解',search:'大聪明学姐 被动语态 voix passive 法语'},
+   {up:'chacha法语',title:'法语语法最全总结（被动语态）',search:'chacha法语 法语语法最全总结 被动语态'}],extra:'《法语语法系统复习》· 「被动语态配合」章节'},
+ exercises:[{q:"Les fenêtres ___ (nettoyer) hier.",opts:['ont été nettoyées','ont nettoyé','sont nettoyer','étaient nettoyé'],ans:0,exp:"被动语态：avoir 的复合时态 + été + 分词，分词与 fenêtres 配合加 -ées。",wrong:"ont nettoyé 是主动；sont nettoyer 结构错；étaient nettoyé 缺配合。",cat:'被动语态配合错误'},
+   {q:"Ce roman ___ (écrire) par un young écrivain.",opts:['a été écrit','a écrit','est écrire','a été écrite'],ans:0,exp:"roman 是阳性单数，被动式 a été écrit。",wrong:"a écrit 是主动；est écrire 结构错；écrite 性配合错。",cat:'被动语态配合错误'}]},
+
+{id:'C4',category:'C',nameFr:'Inversion',nameZh:'倒装结构',star:'yellow',
+ plainIntro:"把主语和动词翻个面——正常说“你去哪儿”是 tu vas，倒装就是 vas-tu。疑问句、书面语、还有 peut-être、à peine 这类词开头时，经常见到它。",
+ plainExample:{fr:"Où vas-tu ?",zh:"你去哪儿？"},
+ formation:[["基本形式","动词 + 主语（用连字符）：Où va Marie ? / Vas-tu ?"],
+   ["加 t 的情况","动词以元音结尾且主语是 il / elle / on 时，中间加一个 t：va-t-il ? parle-t-on ?"],
+   ["名词主语","名词仍放在动词后，可再加代词复指：Où va Marie ? / Marie va-t-elle au cinéma ?"],
+   ["常见触发词","疑问词开头、peut-être、à peine、sans doute、encore、toujours 等置于句首时"]],
+ rule:"L'inversion（倒装）：把主语放到动词之后，用于疑问句（尤见于书面语）以及某些副词或短语开头的句子。动词以元音结尾且主语为 il/elle/on 时需加连通音 t（t euphonique）。",
+ examForms:['语法单选','长难句阅读','写作加分句式'],
+ traps:[{t:"Va-il ❌ → Va-t-il",why:"动词以元音结尾时，为了避免两个元音相连必须加 t。"},
+   {t:"Où va Marie-t-elle ❌ → Où va Marie ? 或 Où va-t-elle ?",why:"名词主语和代词复指不能同时用。"},
+   {t:"Comment tu vas ? 在极正式书面中当倒装用 ❌ → Comment vas-tu ?",why:"口语可以用语序 + 语调，但正式书面疑问偏好倒装，专八写作要注意语体。"}],
+ examples:[{fr:"Peut-être a-t-il raison.",zh:"也许他是对的。",from:'TFS-8 真题同源'},
+   {fr:"Où va-t-elle ?",zh:"她去哪儿？",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'大聪明学姐',title:'法语疑问句与倒装结构',search:'大聪明学姐 疑问句 倒装 inversion 法语'},
+   {up:'岑今Celia法语老师',title:'倒装与连通音 t',search:'岑今Celia法语老师 inversion t euphonique'}],extra:'《法语语法系统复习》· 「疑问句三种形式」'},
+ exercises:[{q:"Où ___ (aller, tu) ?",opts:['vas-tu','tu vas','va tu','vas-tu pas'],ans:0,exp:"疑问词开头用倒装：Où vas-tu ?",wrong:"tu vas 是口语语序；va tu 缺主语形式；最后一项语义不通。",cat:'倒装误用'},
+   {q:"___ (parler, on) français ici ?",opts:['Parle-t-on','Parle-on','Parles-t-on','On parle-t-il'],ans:0,exp:"parler 以元音结尾，主语 on 前要加 t：Parle-t-on ?",wrong:"Parle-on 缺 t；parles 人称错；最后一项结构混乱。",cat:'倒装误用'}]},
+
+{id:'C5',category:'C',nameFr:'Interrogation（含间接疑问）',nameZh:'疑问句结构（含间接疑问）',star:'yellow',
+ plainIntro:"问问题有三种玩法：句尾升调（最口语）、est-ce que（最万能）、主谓倒装（最正式）。间接疑问就是“把问题藏进句子里”——“我不知道他住哪儿”，这时候千万别再倒装。",
+ plainExample:{fr:"Où est-ce que tu vas ?",zh:"你去哪儿？"},
+ formation:[["口语式","陈述句 + 问号或升调：Tu vas où ?"],
+   ["万能式","疑问词 + est-ce que + 陈述语序：Où est-ce que tu vas ?"],
+   ["正式式","疑问词 + 动词 + 主语（倒装）：Où vas-tu ?"],
+   ["一般疑问","Est-ce que tu viens ? / Viens-tu ? / Tu viens ?"],
+   ["间接疑问","主句 + 疑问词 + 陈述语序（不倒装）：Je ne sais pas où il va；是否用 si：Je me demande s'il vient"]],
+ rule:"L'interrogation（疑问句）：直接疑问有语调、est-ce que、倒装三种形式。间接疑问句由疑问词或 si 引导，从句必须用陈述语序，不能倒装，也不用 est-ce que。si 在这里表示“是否”，与条件句的 si 不同。",
+ examForms:['语法单选','翻译时态与结构选择','长难句阅读'],
+ traps:[{t:"Je ne sais pas où va-t-il ❌ → où il va",why:"间接疑问必须用陈述语序，倒装只用于直接疑问。"},
+   {t:"Je me demande qu'il vienne ❌ → s'il vient",why:"间接的一般疑问（是否）用 si 引导，不能用 que。"},
+   {t:"Je ne sais pas où est-ce qu'il va ❌ → où il va",why:"est-ce que 不能出现在间接疑问里。"}],
+ examples:[{fr:"Je me demande si elle viendra.",zh:"我想知道她是否会来。",from:'TFS-8 真题同源'},
+   {fr:"Savez-vous où se trouve la gare ?",zh:"您知道火车站在哪儿吗？",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'大聪明学姐',title:'法语疑问句三种形式与间接疑问',search:'大聪明学姐 疑问句 est-ce que 间接疑问 法语'},
+   {up:'喜欢小熊软糖的学姐',title:'疑问句结构讲解',search:'喜欢小熊软糖的学姐 疑问句 结构 法语'}],extra:'《法语语法系统复习》· 「直接疑问与间接疑问」'},
+ exercises:[{q:"Je ne sais pas ___ il habite.",opts:['où','où est-ce que','où habite-t-il','que'],ans:0,exp:"间接疑问用疑问词 + 陈述语序：où il habite。",wrong:"est-ce que 和倒装只能用于直接疑问；que 不能引导地点疑问。",cat:'疑问句语序错误'},
+   {q:"Je me demande ___ elle viendra demain.",opts:['si','que','quand','où'],ans:0,exp:"“是否”的间接疑问用 si：si elle viendra。",wrong:"que 不表示是否；quand/où 与 demain 语义冲突。",cat:'疑问句语序错误'}]},
+
+{id:'C6',category:'C',nameFr:'Comparatif / Superlatif',nameZh:'比较级与最高级',star:'gray',
+ plainIntro:"比高低用比较级：plus… que（比……更）、moins… que（不如）、aussi… que（和……一样）。拔尖用最高级：le plus / le moins。几个常见词有“特殊形态”，要单独记。",
+ plainExample:{fr:"Il est plus grand que moi.",zh:"他比我高。"},
+ formation:[["比较级","plus / moins / aussi + 形容词或副词 + que：plus grand que, moins vite que"],
+   ["最高级","定冠词 + plus / moins + 形容词：le plus grand, la plus belle, les plus intéressants"],
+   ["范围搭配","最高级后常用 de 引出范围：le plus grand de la classe"],
+   ["不规则形式","bon → meilleur → le meilleur；bien → mieux → le mieux；mauvais → pire → le pire；mal → pis"],
+   ["配合","形容词最高级要与名词性数配合：la plus belle ville"]],
+ rule:"Le comparatif（比较级）用于两者比较，形式为 plus / moins / aussi + adjectif/adverbe + que；le superlatif（最高级）用于三者以上的比较，形式为定冠词 + plus / moins + 形容词，后接 de 表范围。bon / bien / mauvais 等有不规则比较级与最高级。",
+ examForms:['语法单选','完形填空','写作加分句式'],
+ traps:[{t:"plus bon ❌ → meilleur",why:"bon 的比较级是不规则形式 meilleur，不能按普通规则加 plus。"},
+   {t:"le plus grand dans la classe ❌ → de la classe",why:"最高级表述范围时用 de，不是 dans。"},
+   {t:"la plus beau ❌ → la plus belle",why:"最高级里的形容词要和名词性数配合。"}],
+ examples:[{fr:"C'est le meilleur livre que j'aie jamais lu.",zh:"这是我读过最好的书。",from:'TFS-8 真题同源'},
+   {fr:"Il travaille plus vite que moi.",zh:"他工作比我快。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'大聪明学姐',title:'法语比较级与最高级',search:'大聪明学姐 比较级 最高级 comparatif superlatif'},
+   {up:'岑今Celia法语老师',title:'形容词比较级精讲',search:'岑今Celia法语老师 comparatif 精讲'}],extra:'《法语语法系统复习》· 「不规则比较级表」'},
+ exercises:[{q:"Ce vin est ___ que l'autre.",opts:['meilleur','plus bon','meilleure','le meilleur'],ans:0,exp:"bon 的比较级是 meilleur，且 vin 是阳性单数：meilleur。",wrong:"plus bon 不合规范；meilleure 性错；le meilleur 是最高级，后面不能接 que。",cat:'形容词配合错误'},
+   {q:"C'est la ___ ville de France.",opts:['plus belle','plus beau','belle plus','plus belles'],ans:0,exp:"最高级 la plus + 形容词阴性单数 belle：la plus belle ville。",wrong:"beau 性错；词序错；belles 数错。",cat:'形容词配合错误'}]},
+/* ===== D 词法与配合（6 张） ===== */
+{id:'D1',category:'D',nameFr:'Pronoms personnels：en / y / 直宾 / 间宾 / 位置顺序',nameZh:'人称代词 en / y / 直宾 / 间宾',star:'red',
+ plainIntro:"都是前面的“简短替身”——说过一遍的东西，第二遍用一个小词顶上，不重复。en 替“关于它／一些”，y 替“去那儿／在那儿”，le la les 是“把它”，lui leur 是“给它”。它们在动词前还要排队，顺序不能乱。",
+ plainExample:{fr:"J'en ai acheté deux.",zh:"我买了两个。"},
+ formation:[["各代什么","le / la / les = 直接宾语（它/他们）；lui / leur = 间接宾语（给他/给他们）；en = de + 名词或数量；y = à + 地点或事物"],
+   ["陈述句位置","都放在动词前面，顺序：me/te/se/nous/vous → le/la/les → lui/leur → y → en。例：Il me le donne. / J'y vais. / J'en parle."],
+   ["肯定命令式","代词后置并连字符，顺序：moi → le/la → lui → y → en。例：Donne-le-moi !"],
+   ["否定句","ne ... pas 夹住代词 + 动词：Je ne le lui donne pas."],
+   ["配合提醒","en 作直宾时，过去分词通常不与 en 配合"]],
+ rule:"Les pronoms personnels（人称代词）：分直接宾语（le/la/les）、间接宾语（lui/leur）、自反（se）、en 和 y。陈述句中置于变位动词前，有固定排列顺序；肯定命令式中置于动词后并用连字符。en 代替 de 引出或表数量的成分，y 代替 à + 地点/事物。",
+ examForms:['语法单选','完形填空','翻译时态与结构选择','长难句阅读'],
+ traps:[{t:"J'en vais ❌ → J'y vais",why:"aller 后面是地点（à），y 替 à + 地点；en 替的是 de 或数量。"},
+   {t:"Je lui le donne ❌ → Je le lui donne",why:"代词排队时 le/la/les 在 lui/leur 前面，顺序错了就是病句。"},
+   {t:"Donne-moi le ❌ → Donne-le-moi",why:"肯定命令式的代词必须后置并连字符。"}],
+ examples:[{fr:"J'ai acheté des pommes, j'en ai mangé une.",zh:"我买了苹果，吃了一个。",from:'TFS-8 真题同源'},
+   {fr:"Tu parles de ce problème ? J'en ai déjà entendu parler.",zh:"你说的是这个问题？我已经听说过了。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'喜欢小熊软糖的学姐',title:'代词位置讲解：en / y / 直宾 / 间宾',search:'喜欢小熊软糖的学姐 代词位置 en y 直宾 间宾'},
+   {up:'大聪明学姐',title:'法语人称代词梳理',search:'大聪明学姐 人称代词 法语 梳理'}],extra:'《法语语法系统复习》· 「代词排列顺序表」'},
+ exercises:[{q:"Tu parles de ce livre ? Oui, j'___ parle souvent.",opts:['en','y','le','lui'],ans:0,exp:"parler de qch，en 代替 de + ce livre：j'en parle。",wrong:"y 替 à；le 是直宾；lui 是间宾指人。",cat:'代词类型选错'},
+   {q:"Il ___ donne le livre.（给他）",opts:['me','lui','leur','se'],ans:1,exp:"“给他”是间接宾语，用 lui：Il lui donne le livre.",wrong:"me 是给我；leur 是给他们；se 是自反。",cat:'代词位置错误'},
+   {q:"正确的代词顺序是？",opts:['me → le → lui → y → en','le → me → y → lui → en','en → y → lui → le → me','lui → le → me → en → y'],ans:0,exp:"陈述句中顺序为 me/te/se/nous/vous → le/la/les → lui/leur → y → en。",wrong:"其余选项都打乱了这个固定顺序。",cat:'代词位置错误'}]},
+
+{id:'D2',category:'D',nameFr:'Accord du participe passé',nameZh:'过去分词配合',star:'red',
+ plainIntro:"分词要“量体裁衣”——跟着主语或前置的宾语变性别和数。用 être 帮忙时跟主语保持一致；用 avoir 时，只有当宾语跑到动词前面才配合。这是专八最经典的高频坑。",
+ plainExample:{fr:"Elle est allée.",zh:"她去了。"},
+ formation:[["être 作助动词","分词和主语性数配合：il est allé / elle est allée / ils sont allés / elles sont allées"],
+   ["avoir 作助动词","宾语在前才配合：les lettres que j'ai écrites；宾语在后不配合：j'ai écrit des lettres"],
+   ["自反动词","se 作直接宾语时配合：elle s'est lavée；se 作间接宾语时不配合：elle s'est lavé les mains"],
+   ["不配合的情况","无人称动词、无直接宾语、宾语是 en：il a plu / j'en ai mangé"],
+   ["判断三步","① 助动词是谁？② 宾语在动词前吗？③ 前置宾语是什么性数？"]],
+ rule:"L'accord du participe passé（过去分词配合）：与 être 连用时，分词与主语性数一致；与 avoir 连用时，只有当直接宾语置于动词之前，分词才与该宾语性数一致；代动词视 se 的句法功能而定。",
+ examForms:['语法单选','翻译时态与结构选择','长难句阅读'],
+ traps:[{t:"J'ai mangée une pomme ❌ → J'ai mangé une pomme",why:"avoir 后宾语在动词后面，不配合；看见主语是女性就加 -e 是典型错误。"},
+   {t:"Les lettres que j'ai écrit ❌ → que j'ai écrites",why:"que 作直宾提前，分词要跟 lettres（阴性复数）配合。"},
+   {t:"Elle s'est lavé ❌ → Elle s'est lavée（若指洗自己）",why:"代动词里 se 是直接宾语时要配合；但 se laver les mains 中 se 是间宾，不配合，两者要分清。"}],
+ examples:[{fr:"Les lettres qu'elle a écrites sont arrivées.",zh:"她写的那些信到了。",from:'TFS-8 真题同源'},
+   {fr:"Elles se sont levées tôt.",zh:"她们很早就起床了。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'喜欢小熊软糖的学姐',title:'过去分词配合全攻略',search:'喜欢小熊软糖的学姐 过去分词配合 攻略'},
+   {up:'法老焦大奥',title:'分词配合：前置直宾与自反动词',search:'法老焦大奥 过去分词配合 直宾前置 自反动词'}],extra:'《法语语法系统复习》· 「过去分词配合三问法」'},
+ exercises:[{q:"Les livres que j'ai ___ sont intéressants.（lire）",opts:['lus','lu','lues','lisants'],ans:0,exp:"que 提前作直宾，指 livres（阳性复数），配合成 lus。",wrong:"lu 没配合；lues 性错；lisants 是现在分词。",cat:'分词配合错误'},
+   {q:"Elle s'est ___ les mains.（laver）",opts:['lavé','lavée','laver','lavant'],ans:0,exp:"se 是间接宾语，直接宾语 les mains 在动词后，不配合：s'est lavé les mains。",wrong:"lavée 误把 se 当直宾；后两项不是分词。",cat:'分词配合错误'}]},
+
+{id:'D3',category:'D',nameFr:'Participe présent / Gérondif',nameZh:'现在分词与副动词',star:'yellow',
+ plainIntro:"现在分词像“形容词版的动词”——正在做某事的；副动词是“en + 现在分词”，表示“一边……一边”或“通过……方式”。比如“看着电影学法语”就是 en regardant des films。",
+ plainExample:{fr:"En travaillant, on apprend.",zh:"通过做事，人能学到东西。"},
+ formation:[["现在分词","nous 现在时词干 + -ant：parlant, finissant, lisant； être → étant, avoir → ayant, savoir → sachant"],
+   ["副动词","en + 现在分词：en parlant, en arrivant, en travaillant"],
+   ["功能","现在分词可作定语或状语，相当于“正在……的”；副动词表示与主句同时、方式、条件或原因"],
+   ["配合","现在分词本身不变；当它当形容词用时，按形容词规则性数配合：une fille souriante"],
+   ["主语一致","副动词的逻辑主语必须和主句主语是同一个"]],
+ rule:"Le participe présent（现在分词）由 nous 的现在时词干 + -ant 构成，作定语或状语；le gérondif（副动词）由 en + 现在分词构成，表示与主句动作同时发生的方式、条件或原因。作形容词用时按形容词配合。",
+ examForms:['语法单选','长难句阅读','翻译时态与结构选择'],
+ traps:[{t:"En arrivant, la porte était ouverte ❌",why:"副动词的逻辑主语必须和主句主语一致，门不能“到达”，要改成 il est arrivé... 结构。"},
+   {t:"une fille parlant ❌（作形容词）→ une fille parlante",why:"当现在分词当形容词修饰名词时，要按形容词规则配合。"},
+   {t:"en parlant 写成 en parlant de rien 里主语乱换 ❌",why:"同一个句子里副动词不能换主语，这是阅读和翻译的高频错点。"}],
+ examples:[{fr:"Il a appris le français en regardant des films.",zh:"他靠看电影学法语。",from:'TFS-8 真题同源'},
+   {fr:"Une fille souriante est entrée.",zh:"一个笑盈盈的女孩走了进来。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'岑今Celia法语老师',title:'现在分词与副动词精讲',search:'岑今Celia法语老师 participe présent gérondif'},
+   {up:'大聪明学姐',title:'法语语法梳理：副动词',search:'大聪明学姐 gérondif 副动词 专八'}],extra:'《法语语法系统复习》· 「gérondif 与主句主语一致」'},
+ exercises:[{q:"___ (arriver) à Paris, il m'a appelé.",opts:['En arrivant','Arrivant','Arrivé','En arrivé'],ans:0,exp:"表“一到巴黎就……”，用副动词 en arrivant，主语 il 一致。",wrong:"Arrivant 缺 en；Arrivé 是过去分词；en 后不能接过去分词。",cat:'副动词误用'},
+   {q:"Elle a réussi ___ (travailler) beaucoup.",opts:['en travaillant','travaillant','de travailler','à travailler'],ans:0,exp:"“通过用功而成功”表方式，用副动词 en travaillant。",wrong:"travaillant 缺 en；de/à 与 réussir 的搭配语义不对。",cat:'副动词误用'}]},
+
+{id:'D4',category:'D',nameFr:'Accord de l\'adjectif',nameZh:'形容词性数配合',star:'yellow',
+ plainIntro:"形容词要跟名词“穿同一套衣服”——名词是阴性，形容词加 -e；名词是复数，再加 -s。比如“小房子” petite maison，“小房子们” petites maisons。有几个词变换形态比较特别，单独记。",
+ plainExample:{fr:"une belle maison / de belles maisons",zh:"一栋漂亮的房子 / 几栋漂亮的房子"},
+ formation:[["性配合","阳性 → 阴性一般加 -e：petit → petite；vert → verte"],
+   ["数配合","单数 → 复数加 -s：petit → petits；petite → petites"],
+   ["不规则","beau → belle → beaux → belles；nouveau → nouvelle → nouveaux → nouvelles；vieux → vieille → vieilles"],
+   ["位置","多数形容词放在名词后：une voiture rouge；少数（beau, grand, petit, bon, nouveau, joli）放前面：un beau livre"],
+   ["复合形容词","如 grand-père → grands-pères，两部分都随性数变化规则处理"]],
+ rule:"L'accord de l'adjectif（形容词性数配合）：形容词须与所修饰名词在性和数上一致。一般加 -e（阴性）和 -s（复数），beau / nouveau / vieux 等有不规则形式；部分形容词置于名词前。",
+ examForms:['语法单选','完形填空','写作加分句式'],
+ traps:[{t:"une petit maison ❌ → une petite maison",why:"maison 是阴性，形容词要加 -e。"},
+   {t:"de beaus livres ❌ → de beaux livres",why:"beau 的阳性复数是不规则形式 beaux，不是加 -s。"},
+   {t:"des maisons rouge ❌ → des maisons rouges",why:"复数名词后的形容词也要加 -s，中文看不出来，最容易漏。"}],
+ examples:[{fr:"Ce sont de belles villes anciennes.",zh:"这些是美丽的古城。",from:'TFS-8 真题同源'},
+   {fr:"Elle porte une robe blanche.",zh:"她穿着一条白色的裙子。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'大聪明学姐',title:'法语形容词性数配合',search:'大聪明学姐 形容词配合 性数 法语'},
+   {up:'岑今Celia法语老师',title:'形容词位置与配合',search:'岑今Celia法语老师 adjectif 配合 位置'}],extra:'《法语语法系统复习》· 「不规则形容词配合表」'},
+ exercises:[{q:"Elle porte une robe ___ (beau).",opts:['belle','beau','belles','beaux'],ans:0,exp:"robe 是阴性单数，beau → belle：une robe belle（前置即 une belle robe）。",wrong:"beau 是阳性；belles 复数；beaux 阳性复数。",cat:'形容词配合错误'},
+   {q:"Ce sont des voitures ___ (rouge).",opts:['rouges','rouge','rougees','rougés'],ans:0,exp:"voitures 是阴性复数，rouge 加 -s：rouges。",wrong:"rouge 没配合；后两项拼写错误。",cat:'形容词配合错误'}]},
+
+{id:'D5',category:'D',nameFr:'Article（定冠词 / 不定冠词 / 部分冠词）',nameZh:'冠词体系',star:'yellow',
+ plainIntro:"冠词是名词前的“小帽子”：le/la/les 指“那个特定的”；un/une/des 指“一个／一些不特定的”；du/de la 指“一些不可数的”。否定句里，un/des/du 常常变成 de。",
+ plainExample:{fr:"Je bois du café.",zh:"我喝咖啡。"},
+ formation:[["定冠词","le / la / les，指特指或整体：le livre que tu m'as prêté"],
+   ["不定冠词","un / une / des，指不确定的一个或几个：j'ai acheté un livre"],
+   ["部分冠词","du / de la / des，指不可数的一部分：du pain, de l'eau, des fruits"],
+   ["缩合","à + le = au；de + le = du；à + les = aux；de + les = des"],
+   ["否定变化","肯定句中的 un / une / des / du / de la 在否定句中通常变成 de / d'：je n'ai pas de livre, je ne bois pas de café"]],
+ rule:"Les articles（冠词）：分定冠词 article défini（le/la/les）、不定冠词 article indéfini（un/une/des）、部分冠词 article partitif（du/de la/des）。选择取决于名词是否特指、可数与否，以及句子是否否定。",
+ examForms:['语法单选','完形填空','翻译时态与结构选择'],
+ traps:[{t:"Je n'ai pas des amis ❌ → pas d'amis",why:"不定冠词 des 在否定句里要变成 de/d'。"},
+   {t:"Je bois un café（想说“我喝咖啡”泛指）→ Je bois du café",why:"不可数泛指用部分冠词；un café 指“一杯咖啡”这种具体的一份。"},
+   {t:"Je vais à le cinéma ❌ → au cinéma",why:"à + le 必须缩合成 au。"}],
+ examples:[{fr:"Il y a du pain et des fruits sur la table.",zh:"桌上有面包和水果。",from:'TFS-8 真题同源'},
+   {fr:"Je n'ai pas de temps aujourd'hui.",zh:"我今天没有时间。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'chacha法语',title:'法语冠词体系全总结',search:'chacha法语 冠词 定冠词 不定冠词 部分冠词'},
+   {up:'大聪明学姐',title:'法语语法梳理：冠词',search:'大聪明学姐 冠词 法语 梳理'}],extra:'《法语语法系统复习》· 「冠词选择决策表」'},
+ exercises:[{q:"Je n'ai pas ___ argent.",opts:["d'","du","un","le"],ans:0,exp:"否定句中部分冠词 de l'argent 变成 d'argent：je n'ai pas d'argent。",wrong:"du 用于肯定；un 不修饰不可数；le 在否定句中要变 de。",cat:'冠词误用'},
+   {q:"Je vais ___ cinéma ce soir.",opts:['au','à le','en le','du'],ans:0,exp:"à + le cinéma 缩合为 au cinéma。",wrong:"à le 没缩合；en le / du 搭配错误。",cat:'冠词误用'}]},
+
+{id:'D6',category:'D',nameFr:'Genre et nombre（名词的性数）',nameZh:'名词的性数',star:'gray',
+ plainIntro:"法语名词分“阴阳性”和“单复数”——桌子是阴性 la table，书是阳性 le livre，变复数一般在词尾加 -s。中文里没有这套东西，所以背名词时一定要连着冠词一起背。",
+ plainExample:{fr:"le livre → les livres ; la table → les tables",zh:"书（单数）→ 书（复数）；桌子（单数）→ 桌子（复数）"},
+ formation:[["性","阳性 le / un；阴性 la / une。大多数以 -e 结尾的词偏阴性，辅音结尾偏阳性，但例外很多（le problème 阳性，la photo 阴性）"],
+   ["复数","一般加 -s：livre → livres；以 -s / -x / -z 结尾的单复数同形"],
+   ["特殊复数","-al → -aux：cheval → chevaux；-eau → -eaux：bateau → bateaux；-ou 多加 -s：trou → trous"],
+   ["常见后缀","-tion / -sion / -ité / -té 多为阴性；-ment / -age 多为阳性"],
+   ["记忆法","名词 + 冠词 + 形容词一起记，例如 un beau jardin"]],
+ rule:"Le genre（性）和 le nombre（数）是名词的语法范畴。名词分阳性与阴性、单数与复数。复数一般加 -s，部分词有特殊复数形式（-al → -aux, -eau → -eaux）。名词的性决定冠词与形容词的配合形式。",
+ examForms:['语法单选','完形填空'],
+ traps:[{t:"按中文意思猜性 ❌",why:"中文名词没有性，不能靠“桌子是死物”这类逻辑推断，必须连同冠词背。"},
+   {t:"chevals ❌ → chevaux",why:"-al 结尾的名词复数要变 -aux。"},
+   {t:"les maisons 写成 les maison",why:"复数名词必须加 -s，中文“房子们”不加词尾，容易漏。"}],
+ examples:[{fr:"Les chevaux courent dans le champ.",zh:"马在田野里奔跑。",from:'TFS-8 真题同源'},
+   {fr:"C'est un vieux bateau.",zh:"这是一条旧船。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'大聪明学姐',title:'法语名词阴阳性记忆法',search:'大聪明学姐 名词 阴阳性 记忆 法语'},
+   {up:'chacha法语',title:'法语语法最全总结（名词性数）',search:'chacha法语 名词 性数 复数 法语'}],extra:'《法语语法系统复习》· 「名词特殊复数表」'},
+ exercises:[{q:"Le cheval → les ___",opts:['chevaux','chevals','chevaules','chevales'],ans:0,exp:"-al 结尾名词复数变 -aux：chevaux。",wrong:"其余都是按普通加 -s 规则生造的形式。",cat:'名词性数错误'},
+   {q:"下列哪个名词是阴性？",opts:['la table','le problème','le jardin','le livre'],ans:0,exp:"table 是阴性名词：la table。",wrong:"problème / jardin / livre 都是阳性名词。",cat:'名词性数错误'}]},
+
+/* ===== E 介词与搭配（3 张） ===== */
+{id:'E1',category:'E',nameFr:'Prépositions + infinitif',nameZh:'介词后接不定式',star:'yellow',
+ plainIntro:"有些说法后面要接“动词原形”，靠介词搭桥——比如“冒着……的风险”是 au risque de + inf.，“终于下决心做”是 se résoudre à + inf.。只要记住：介词后面放原形，动词不许变位。",
+ plainExample:{fr:"Il s'est résolu à partir.",zh:"他终于下决心离开。"},
+ formation:[["常见结构","avant de + inf.（在……之前）；pour + inf.（为了）；sans + inf.（没有做）；après + inf.（在……之后）"],
+   ["高风险搭配","au risque de + inf.（冒着……风险）；se résoudre à + inf.（决心做）；s'attendre à + inf.（预料会）；être disposé à + inf.（愿意做）；avoir du mal à + inf.（难以做）"],
+   ["铁律","介词后接动词必须用不定式，不能变位；也不能省略介词"],
+   ["过去不定式","强调先于主句完成时，用 après avoir / être + 过去分词：après avoir fini"]],
+ rule:"Certaines prépositions et locutions 介词及短语后接动词时须用不定式。常见如 avant de, pour, sans, au risque de, se résoudre à, s'attendre à 等。若要表达“先于主句完成”，用过去不定式 infinitif passé（après avoir fait）。",
+ examForms:['语法单选','完形填空','翻译时态与结构选择'],
+ traps:[{t:"Je suis content de je pars ❌ → de partir",why:"介词后面必须接不定式，不能用变位动词。"},
+   {t:"Il a agi au risque de perdre son emploi 里的 de 漏掉 ❌",why:"au risque de 是固定结构，de 不能省。"},
+   {t:"après avoir fini 写成 après ayant fini ❌",why:"过去不定式用 avoir 的原形，不是分词 arbitrario。",}],
+ examples:[{fr:"Il a agi au risque de perdre son emploi.",zh:"他冒着失业的风险行事。",from:'TFS-8 真题同源'},
+   {fr:"Elle s'est résolue à dire la vérité.",zh:"她终于下决心说出真相。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'喜欢小熊软糖的学姐',title:'介词后接不定式搭配讲解',search:'喜欢小熊软糖的学姐 介词 不定式 搭配'},
+   {up:'岑今Celia法语老师',title:'法语不定式精讲系列',search:'岑今Celia法语老师 infinitif 介词 精讲'}],extra:'《法语语法系统复习》· 「介词 + inf. 高频搭配表」'},
+ exercises:[{q:"Il s'est résolu ___ (partir).",opts:['à partir','de partir','partir','pour partir'],ans:0,exp:"se résoudre à + inf. 是固定搭配：à partir。",wrong:"de / pour 不是该动词的搭配；直接接原形少了介词。",cat:'介词后接不定式错误'},
+   {q:"Il a pris ce risque ___ perdre tout.",opts:['au risque de','au risque à','en risque de','avec risque de'],ans:0,exp:"au risque de + inf. 表示“冒着……的风险”。",wrong:"其余介词组合都不成立。",cat:'介词后接不定式错误'}]},
+
+{id:'E2',category:'E',nameFr:'Prépositions de lieu / de temps',nameZh:'地点与时间介词',star:'yellow',
+ plainIntro:"地点介词回答“在哪／去哪”：à、dans、en、chez；时间介词回答“何时／多久”：à、en、dans、depuis、pendant。中文都翻译成“在”，法语却分得很细，要按“点是地点还是范围、时间是点还是段”来选。",
+ plainExample:{fr:"Je vais à Paris en juillet.",zh:"我七月去巴黎。"},
+ formation:[["地点 à / en / au / aux","城市前用 à（à Paris）；阴性国家或元元音开头地区用 en（en France）；阳性国家用 au（au Japon）；复数用 aux（aux États-Unis）"],
+   ["地点 dans / chez / sur / sous","dans 表在……里面或大范围（dans la maison, dans le jardin）；chez 表在某人家里（chez Marie）；sur 在……上；sous 在……下"],
+   ["时间 à / en / dans","à 表时刻（à huit heures）；en 表月份、年份、季节（en juillet, en 2020, en été）；dans 表“多久以后”（dans trois jours）"],
+   ["时间 depuis / pendant / pour","depuis 自从（持续到现在）；pendant 持续了多久（已结束）；pour 打算持续多久"],
+   ["对比口诀","depuis 看现在，pendant 看过去，pour 看打算"]],
+ rule:"Les prépositions de lieu et de temps：地点常用 à, en, au, dans, chez, sur, sous；时间常用 à, en, dans, depuis, pendant, pour, avant, après。区别核心在于名词搭配与“时间点 / 时间段”的观念差异。",
+ examForms:['语法单选','完形填空','翻译时态与结构选择'],
+ traps:[{t:"J'ai vécu à Paris depuis trois ans 与 pendant trois ans 混用",why:"depuis 强调一直住到现在；pendant 强调过去住了三年、现已结束，时间视角不同。"},
+   {t:"en Japon ❌ → au Japon",why:"阳性国家名前用 au，阴性或元音开头用 en。"},
+   {t:"Je vais dans Paris ❌ → à Paris",why:"城市名前用 à，不用 dans。"}],
+ examples:[{fr:"J'ai vécu à Paris pendant trois ans.",zh:"我在巴黎住了三年。",from:'TFS-8 真题同源'},
+   {fr:"Elle est en Chine depuis deux ans.",zh:"她在中国已经两年了。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'大聪明学姐',title:'法语地点与时间介词辨析',search:'大聪明学姐 地点介词 时间介词 法语 辨析'},
+   {up:'chacha法语',title:'法语语法最全总结（介词）',search:'chacha法语 介词 à dans en depuis pendant'}],extra:'《法语语法系统复习》· 「介词搭配速查表」'},
+ exercises:[{q:"Je vais ___ France ___ juillet.",opts:['en / en','au / en','à / en','en / au'],ans:0,exp:"阴性国家 France 用 en；月份 juillet 用 en：en France, en juillet。",wrong:"au 用于阳性国家；à 用于城市或时刻。",cat:'介词选错'},
+   {q:"J'ai travaillé ici ___ trois ans, mais maintenant je suis parti.",opts:['pendant','depuis','pour','dans'],ans:0,exp:"“已经离开”说明动作结束，用 pendant 表过去持续的一段。",wrong:"depuis 持续到现在；pour 表打算；dans 表多久以后。",cat:'介词选错'}]},
+
+{id:'E3',category:'E',nameFr:'Verbes + prépositions',nameZh:'动词与介词固定搭配',star:'gray',
+ plainIntro:"有些动词后面必须跟某个固定介词，像“配对”一样——penser à（想到）、dépendre de（取决于）、s'intéresser à（对……感兴趣）。这些搭配是约定俗成的，不能照中文直译，只能成组记。",
+ plainExample:{fr:"Je pense à toi.",zh:"我想着你。"},
+ formation:[["常见 à 搭配","penser à（想到）；s'intéresser à（感兴趣）；se habituer à（习惯于）；réussir à + inf.（成功做到）；commencer à + inf.（开始做）"],
+   ["常见 de 搭配","dépendre de（取决于）；parler de（谈论）；avoir besoin de（需要）；se souvenir de（记得）；être fier de（为……自豪）；oublier de + inf.（忘了做）"],
+   ["其他搭配","croire en（相信）；se fâcher contre（生某人气）；travailler pour（为……工作）；participer à（参加）"],
+   ["名词化延续","动词的介词常延续到名词：une discussion sur ce sujet, une réponse à la question"],
+   ["学习法","按“动词 + 介词 + 名词/inf.”整块背，不要拆开翻译"]],
+ rule:"Certains verbes construisent leur complément avec une préposition fixe（动词与介词固定搭配），如 penser à, dépendre de, s'intéresser à, parler de, avoir besoin de 等。这些搭配属约定俗成，需连同动词整体记忆，不能直接从中文翻译推出。",
+ examForms:['语法单选','完形填空','翻译时态与结构选择'],
+ traps:[{t:"Je dépend à toi ❌ → Je dépends de toi",why:"dépendre 固定搭配 de，不能换成 à。"},
+   {t:"Je pense de lui（想说他“想到他”）❌ → Je pense à lui",why:"penser à 表想到、思念；penser de 表对……的看法，意义不同。"},
+   {t:"Je m'intéresse pour la littérature ❌ → à la littérature",why:"s'intéresser 固定搭配 à。"}],
+ examples:[{fr:"Tout dépend de toi.",zh:"一切取决于你。",from:'TFS-8 真题同源'},
+   {fr:"Je m'intéresse à la littérature française.",zh:"我对法国文学感兴趣。",from:'TFS-8 真题同源'}],
+ resources:{bilibili:[{up:'喜欢小熊软糖的学姐',title:'动词与介词固定搭配讲解',search:'喜欢小熊软糖的学姐 动词 介词 搭配 penser à dépendre de'},
+   {up:'大聪明学姐',title:'法语语法梳理：动词介词搭配',search:'大聪明学姐 动词 介词 固定搭配 法语'}],extra:'《法语语法系统复习》· 「动词 + 介词搭配表」'},
+ exercises:[{q:"Je m'intéresse ___ la littérature.",opts:['à','de','pour','sur'],ans:0,exp:"s'intéresser à 是固定搭配：à la littérature。",wrong:"de / pour / sur 都不是该动词的搭配。",cat:'动词与介词搭配错误'},
+   {q:"Tout dépend ___ toi.",opts:['de','à','sur','avec'],ans:0,exp:"dépendre de 表示“取决于”：dépend de toi。",wrong:"其余介词不与 dépendre 搭配。",cat:'动词与介词搭配错误'}]},
+];
+
+const COMPARE_GROUPS=[
+/* ===== 预置高频对比组（10 组） ===== */
+{id:'g1',tab:'Imparfait vs Passé composé',aName:'Imparfait',bName:'Passé composé',
+ core:'一个是过去的“背景慢镜头”，一个是过去的“完成快门”——持续、习惯、描写用 imparfait；一次性、已完成、推进事件用 passé composé。',
+ headers:['对比维度','Imparfait 未完成过去时','Passé composé 复合过去时'],
+ rows:[['核心用法','描写背景、习惯、持续状态、心理','叙述一次性、有结果的完成动作'],
+   ['时间感','没有明确终点，像一条线','有明确起止，像一个点'],
+   ['常见触发词','quand, chaque jour, souvent, toujours, pendant que','hier, une fois, soudain, tout à coup, tout de suite'],
+   ['配合默契','Il pleuvait quand je suis sorti.（背景 + 突发）','同一句里突发动作用它']],
+ exA:{fr:'Il pleuvait quand je suis sorti.',zh:'我出门的时候正下着雨。',from:'TFS-8 真题同源'},
+ exB:{fr:'Il a plu toute la nuit.',zh:'雨下了一整夜（已经停了）。',from:'TFS-8 真题同源'},
+ question:{q:'Hier, je ___ (lire) un livre quand le téléphone a sonné.',a:'lisais',b:'ai lu',ans:'A',exp:'“电话响时我正在读书”是持续的背景动作，用 imparfait：lisais；电话响是一次性动作用 passé composé。',wrong:'选 B（ai lu）会把“正在读”变成“读完了”，破坏“被打断”的语境。',cat:'时态选错'}},
+
+{id:'g2',tab:'Conditionnel présent vs Futur simple',aName:'Conditionnel présent',bName:'Futur simple',
+ core:'都含“会／将要”的意思，但 futur simple 说“预计会发生”，conditionnel présent 说“在某种条件下才会、或者礼貌地推测”。',
+ headers:['对比维度','Conditionnel présent','Futur simple'],
+ rows:[['核心用法','假设结果、愿望、礼貌请求、新闻推测','陈述将来的事实、计划、预测'],
+   ['确定性','不确定，需要条件支撑','比较确定'],
+   ['常见触发词','si + imparfait, je voudrais, j’aimerais, peut-être','demain, bientôt, l’année prochaine'],
+   ['典型句','Si j’avais le temps, je viendrais.','Je viendrai demain.']],
+ exA:{fr:'Si j’avais le temps, je voyagerais.',zh:'要是有时间，我会去旅行。',from:'TFS-8 真题同源'},
+ exB:{fr:'Demain, je partirai à Lyon.',zh:'明天我要去里昂。',from:'TFS-8 真题同源'},
+ question:{q:'Si j’avais le temps, je ___ plus souvent.',a:'voyagerais',b:'voyagerai',ans:'A',exp:'si + imparfait 的非真实条件，主句用 conditionnel présent：voyagerais。',wrong:'选 B（voyagerai）是简单将来，用于真实条件（si j’ai le temps），在这里不合语法。',cat:'条件式误用'}},
+
+{id:'g3',tab:'Conditionnel passé vs Plus-que-parfait',aName:'Conditionnel passé',bName:'Plus-que-parfait',
+ core:'plus-que-parfait 讲“过去真的已经做完了”；conditionnel passé 讲“本来会做，但没做成”，或者对过去的推测。',
+ headers:['对比维度','Conditionnel passé','Plus-que-parfait'],
+ rows:[['核心用法','未实现的假设、遗憾、责备、推测','过去某时之前已完成的事实'],
+   ['是否真实','非真实／没发生','真实发生过'],
+   ['常见触发词','si + plus-que-parfait, j’aurais aimé, j’aurais dû','quand, avant, déjà, après'],
+   ['典型句','Si j’avais su, je serais venu.','Quand je suis arrivé, il était déjà parti.']],
+ exA:{fr:'Je serais venu si tu m’avais appelé.',zh:'你要是叫我，我本来会来的。',from:'TFS-8 真题同源'},
+ exB:{fr:'Il était déjà parti quand je suis arrivé.',zh:'我到的时候他已经走了。',from:'TFS-8 真题同源'},
+ question:{q:'Si j’avais su, je ___ (ne pas venir).',a:'ne serais pas venu',b:'ne suis pas venu',ans:'A',exp:'过去非真实条件：si + plus-que-parfait → conditionnel passé，ne serais pas venu。',wrong:'选 B 是直陈式的复合过去，表示“真的没来”，与“早知道就会来”的假设语义相反。',cat:'假设句式混淆'}},
+
+{id:'g4',tab:'Subjonctif présent vs Subjonctif passé',aName:'Subjonctif présent',bName:'Subjonctif passé',
+ core:'现在虚拟说“希望/要求现在或将来发生”；过去虚拟说“希望、遗憾的事已经完成”，动作先于主句。',
+ headers:['对比维度','Subjonctif présent','Subjonctif passé'],
+ rows:[['核心用法','主观愿望、要求、怀疑、情感','从句动作先于主句完成'],
+   ['时间指向','现在或将来','过去'],
+   ['常见触发词','il faut que, je veux que, bien que','je suis content que, je regrette que'],
+   ['典型句','Il faut que tu sois là demain.','Je suis content que tu sois venu.']],
+ exA:{fr:'Il faut que tu sois là demain.',zh:'你明天必须到场。',from:'TFS-8 真题同源'},
+ exB:{fr:'Je suis content que tu sois venu.',zh:'我很高兴你来了。',from:'TFS-8 真题同源'},
+ question:{q:'Je regrette que tu ___ (manquer) le train.',a:'aies manqué',b:'manques',ans:'A',exp:'“错过火车”已经发生且先于主句的遗憾，用 subjonctif passé：aies manqué。',wrong:'选 B 是现在虚拟，表示“希望你错过”，语义不通。',cat:'虚拟式误用'}},
+
+{id:'g5',tab:'Subjonctif vs Conditionnel',aName:'Subjonctif',bName:'Conditionnel',
+ core:'虚拟式在 que 从句里表达“有人要求/希望某事成立”；条件式在主句或独立句里表达“那样的话会怎样”。一个管“要求”，一个管“结果”。',
+ headers:['对比维度','Subjonctif 虚拟式','Conditionnel 条件式'],
+ rows:[['所在位置','que 引导的从句','主句或独立句'],
+   ['核心意思','愿望、要求、怀疑、情感','假设结果、礼貌、推测'],
+   ['常见触发词','vouloir que, il faut que, bien que','si + imparfait, je voudrais, j’aimerais'],
+   ['典型句','Je veux que tu viennes.','Tu viendrais si tu pouvais.']],
+ exA:{fr:'Je veux que tu viennes.',zh:'我要你来。',from:'TFS-8 真题同源'},
+ exB:{fr:'Tu viendrais si tu pouvais.',zh:'你要是能来就会来。',from:'TFS-8 真题同源'},
+ question:{q:'Il faut que tu ___ (faire) tes devoirs.',a:'fasses',b:'ferais',ans:'A',exp:'il faut que 触发虚拟式：fasses。',wrong:'选 B 是条件式，但这里不是“会做”，而是“要求你做”。',cat:'虚拟式误用'}},
+
+{id:'g6',tab:'dont / où / ce qui / ce que',aName:'dont / où',bName:'ce qui / ce que',
+ core:'dont 替代 de + 先行词，où 替代地点/时间状语；ce qui 泛指“……的事”并作主语，ce que 泛指并作宾语。有没有先行词是分水岭。',
+ headers:['对比维度','dont / où（有先行词）','ce qui / ce que（无先行词）'],
+ rows:[['代替对象','dont = de + 名词；où = 地点/时间','ce qui = 作主语的事；ce que = 作宾语的事'],
+   ['先行词','必须有','没有，泛指一切的“那件事”'],
+   ['判断方法','从句缺 de 补语或缺地点状语','从句缺主语用 ce qui，缺宾语用 ce que'],
+   ['典型句','le livre dont je parle / la ville où j’habite','ce qui est arrivé / ce que je veux']],
+ exA:{fr:'Voici la raison pour laquelle je suis venu.',zh:'这就是我来的原因。',from:'TFS-8 真题同源'},
+ exB:{fr:'Ce qui m’inquiète, c’est son silence.',zh:'让我担心的是他的沉默。',from:'TFS-8 真题同源'},
+ question:{q:'___ est arrivé reste un mystère.',a:'Ce qui',b:'Ce que',ans:'A',exp:'est arrivé 缺主语，用 ce qui。',wrong:'选 B 的 ce que 只能作宾语，这里没有宾语位置。',cat:'关系代词选错'}},
+
+{id:'g7',tab:'en / y / le·la·les',aName:'en / y',bName:'le / la / les',
+ core:'le/la/les 直接替掉动词的宾语；en 替 de 引出的东西或数量；y 替 à 引出的地点或事物。先看清动词后面原本需要什么介词。',
+ headers:['对比维度','en / y','le / la / les'],
+ rows:[['代替对象','en = de + 名词或数量；y = à + 地点/事物','直接宾语“它／他们”'],
+   ['判断方法','parler de → en；aller à → y','voir qch → le/la/les'],
+   ['位置','都在动词前，排队时 en / y 靠后','在 me/te/se 之后，lui/leur 之前'],
+   ['典型句','J’en ai acheté deux. / J’y vais.','Je le lis. / Je les ai vus.']],
+ exA:{fr:'J’ai acheté des pommes, j’en ai mangé une.',zh:'我买了苹果，吃了一个。',from:'TFS-8 真题同源'},
+ exB:{fr:'Ces livres, je les ai lus.',zh:'这些书我都读过了。',from:'TFS-8 真题同源'},
+ question:{q:'Tu parles de ce livre ? Oui, j’___ parle.',a:'en',b:'y',ans:'A',exp:'parler de qch → en 代替 de + ce livre。',wrong:'选 B 的 y 代替 à + 地点/事物，parler 需要的是 de。',cat:'代词类型选错'}},
+
+{id:'g8',tab:'Participe présent vs Gérondif',aName:'Participe présent',bName:'Gérondif',
+ core:'现在分词相当于“正在……的”，像形容词；副动词是 en + 现在分词，表示“一边……一边／通过……方式”。有没有 en 是关键。',
+ headers:['对比维度','Participe présent','Gérondif（en + 分词）'],
+ rows:[['形式','词干 + -ant','en + 现在分词'],
+   ['功能','作定语或状语，修饰名词','表同时、方式、条件、原因'],
+   ['配合','作形容词用时性数配合','永远不配合'],
+   ['主语','无严格要求','逻辑主语必须和主句一致']],
+ exA:{fr:'Une fille souriante est entrée.',zh:'一个笑盈盈的女孩进来了。',from:'TFS-8 真题同源'},
+ exB:{fr:'Elle est entrée en souriant.',zh:'她笑着走了进来。',from:'TFS-8 真题同源'},
+ question:{q:'Il a appris le français ___ (regarder) des films.',a:'en regardant',b:'regardant',ans:'A',exp:'表“通过看电影这种方式”，用副动词 en regardant。',wrong:'选 B 少了 en，就不能表达“通过……方式”。',cat:'副动词误用'}},
+
+{id:'g9',tab:'Voix active vs Voix passive',aName:'Voix active',bName:'Voix passive',
+ core:'主动句的主语是“做事的人”，被动句的主语是“被作用的东西”。变被动后，过去分词必须跟新的主语做性数配合。',
+ headers:['对比维度','Voix active 主动','Voix passive 被动'],
+ rows:[['主语','动作发出者','动作承受者'],
+   ['结构','动词 + 直接宾语','être + 过去分词 + par/de'],
+   ['配合','没有分词配合','分词与主语性数配合'],
+   ['限制','任何及物或不及物动词','只有及物动词才能变被动']],
+ exA:{fr:'Le chat a mangé le poisson.',zh:'猫吃了那条鱼。',from:'TFS-8 真题同源'},
+ exB:{fr:'Le poisson a été mangé par le chat.',zh:'那条鱼被猫吃了。',from:'TFS-8 真题同源'},
+ question:{q:'La lettre ___ (écrire) par Marie hier.',a:'a été écrite',b:'a écrit',ans:'A',exp:'被动语态需要 être + 分词，lettre 是阴性单数，配合成 a été écrite。',wrong:'选 B 是主动语态，且不能与 par Marie 搭配。',cat:'被动语态配合错误'}},
+
+{id:'g10',tab:'si 三种假设链条',aName:'现在假设',bName:'过去假设',
+ core:'现在假设：si + imparfait → conditionnel présent；过去假设：si + plus-que-parfait → conditionnel passé；混合假设把两边交叉搭配。si 从句永远不能用条件式。',
+ headers:['对比维度','现在假设','过去假设 / 混合'],
+ rows:[['si 从句','imparfait','plus-que-parfait'],
+   ['主句','conditionnel présent','conditionnel passé'],
+   ['混合情况','si + imparfait → conditionnel passé（现在→过去结果）','si + plus-que-parfait → conditionnel présent（过去→现在结果）'],
+   ['铁律','从句不用 conditionnel，也不用 futur','主句才用 conditionnel']],
+ exA:{fr:'Si j’étais riche, je voyagerais.',zh:'如果我有钱，我就去旅行。',from:'TFS-8 真题同源'},
+ exB:{fr:'Si j’avais su, je serais venu.',zh:'要是早知道，我本来会来。',from:'TFS-8 真题同源'},
+ question:{q:'Si tu ___ (avoir) le temps, tu viendrais.',a:'avais',b:'aurais',ans:'A',exp:'主句是 conditionnel présent，si 从句用 imparfait：avais。',wrong:'选 B 是条件式，si 引导条件从句时禁用。',cat:'假设句式混淆'}}
+];
+
+/* ================= 存储 ================= */
+const P='tfs8_grammar_';
+function getLS(k,def){try{const v=localStorage.getItem(P+k);return v==null?def:JSON.parse(v)}catch(e){return def}}
+function setLS(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){toast('存储空间不足')}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function allPoints(){return GRAMMAR_POINTS.concat(getLS('custom',[]))}
+function findPoint(id){return allPoints().find(p=>p.id===id)}
+function localDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function touchStreak(){const t=localDate(new Date());const s=getLS('streak',{count:0,last:''});if(s.last===t)return;const y=localDate(new Date(Date.now()-86400000));s.count=s.last===y?s.count+1:1;s.last=t;setLS('streak',s)}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2200)}
+
+/* ================= 发音封装（唯一入口） ================= */
+let frVoice=null,voiceStatus='unknown',voiceModalShown=false;
+function pickFrench(voices){
+  const fr=voices.filter(v=>/^fr(-|$)/i.test(v.lang));
+  if(!fr.length){voiceStatus='none';return}
+  fr.sort((a,b)=>((a.lang||'').toLowerCase()==='fr-fr'?0:1)-((b.lang||'').toLowerCase()==='fr-fr'?0:1));
+  for(const v of fr){if((v.lang||'').toLowerCase()==='fr-fr'){frVoice=v;voiceStatus='ready';return}}
+  frVoice=fr[0];voiceStatus='ready';
+}
+function detectVoice(){
+  if(!('speechSynthesis' in window)){voiceStatus='none';return}
+  const voices=speechSynthesis.getVoices();
+  if(!voices||voices.length===0){
+    voiceStatus='empty';
+    setTimeout(()=>{
+      const v2=speechSynthesis.getVoices();
+      if(!v2||v2.length===0){voiceStatus='none'}
+      else pickFrench(v2);
+    },1500);
+    return;
+  }
+  pickFrench(voices);
+}
+function showVoiceModal(){if(voiceModalShown)return;voiceModalShown=true;document.getElementById('voiceModal').classList.remove('hidden')}
+function closeVoiceModal(){voiceModalShown=false;document.getElementById('voiceModal').classList.add('hidden')}
+function speakFrench(text,rate){
+  if(voiceStatus!=='ready'||!frVoice||!('speechSynthesis' in window)){showVoiceModal();return}
+  try{
+    const u=new SpeechSynthesisUtterance(String(text));
+    u.voice=frVoice;u.lang=frVoice.lang||'fr-FR';u.rate=rate||0.92;u.pitch=1;
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }catch(e){showVoiceModal()}
+}
+function speakFrenchSeq(texts,rate){
+  if(voiceStatus!=='ready'||!frVoice||!('speechSynthesis' in window)){showVoiceModal();return}
+  try{
+    speechSynthesis.cancel();
+    (texts||[]).forEach(t=>{
+      const u=new SpeechSynthesisUtterance(String(t));
+      u.voice=frVoice;u.lang=frVoice.lang||'fr-FR';u.rate=rate||0.92;u.pitch=1;
+      speechSynthesis.speak(u);
+    });
+  }catch(e){showVoiceModal()}
+}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>detectVoice()}
+detectVoice();
+
+/* ================= 记录工具 ================= */
+function logAnswer(pointId,correct,cat){
+  const log=getLS('quizlog',[]);log.push({pointId,correct,cat,time:Date.now()});setLS('quizlog',log);
+}
+function addMistake(pointId,question,cat,type){
+  const m=getLS('mistakes',[]);
+  m.push({id:'m'+Date.now()+Math.floor(Math.random()*1000),pointId,question,cat,type:type||'练习',time:Date.now()});
+  setLS('mistakes',m);
+}
+function statFor(pointId){
+  const log=getLS('quizlog',[]).filter(x=>x.pointId===pointId);
+  const done=log.length,ok=log.filter(x=>x.correct).length;
+  const mistakes=getLS('mistakes',[]).filter(x=>x.pointId===pointId).length;
+  const notes=getLS('notes',{})[pointId]||{};
+  return {done,ok,rate:done?Math.round(ok/done*100):null,mistakes,hasNote:!!(notes.cue||notes.summary)};
+}
+
+/* ================= 视图状态 ================= */
+let currentView='overview',currentPointId=null;
+let filterCat='all',filterStar='all',mistakeFilter='all';
+let quizState={questions:[],idx:0,correct:0,answers:[],title:'',finished:false};
+let activeCompare='g1',customCompare=null,resetArmed=false;
+
+const VIEWS=[
+  {id:'overview',label:'语法总览',icon:'📚'},
+  {id:'compare',label:'辨析对比',icon:'⚖️'},
+  {id:'mistakes',label:'错题本',icon:'📕'},
+  {id:'quiz',label:'随机刷题',icon:'✏️'},
+  {id:'data',label:'学习数据',icon:'📊'},
+  {id:'add',label:'新增卡片',icon:'➕'},
+  {id:'settings',label:'设置',icon:'⚙️'}
+];
+
+function renderNav(){
+  document.getElementById('sideNav').innerHTML=VIEWS.map(v=>
+    `<button class="navitem ${currentView===v.id?'on':''}" data-act="nav" data-view="${v.id}"><span class="ic">${v.icon}</span>${v.label}</button>`).join('');
+  const bottom=VIEWS.filter(v=>['overview','compare','mistakes','quiz','settings'].includes(v.id));
+  document.getElementById('bottomNav').innerHTML=bottom.map(v=>
+    `<button class="${currentView===v.id?'on':''}" data-act="nav" data-view="${v.id}"><span class="ic">${v.icon}</span>${v.label}</button>`).join('');
+}
+function go(view,id){currentView=view;if(id)currentPointId=id;renderNav();render();window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ================= 渲染：总览 ================= */
+function renderOverview(){
+  const pts=allPoints();
+  const mastery=getLS('mastery',{}),notes=getLS('notes',{}),mistakes=getLS('mistakes',[]);
+  const mastered=pts.filter(p=>mastery[p.id]==='mastered').length;
+  const noteCount=Object.keys(notes).filter(k=>notes[k]&&(notes[k].cue||notes[k].summary)).length;
+  let h=`<div class="page-head"><div><h1>语法总览驾驶舱</h1><div class="sub">专八语法 = 五大块，红色是必须拿下的重点。点“去学习”进入 9 段卡片。</div></div></div>`;
+  h+=`<div class="stat-grid">
+    <div class="stat"><div class="num">${mastered}<span style="font-size:14px;color:#B0A0A8"> / ${pts.length}</span></div><div class="lbl">已掌握语法点</div></div>
+    <div class="stat"><div class="num">${mistakes.length}</div><div class="lbl">错题总数</div></div>
+    <div class="stat"><div class="num">${noteCount}</div><div class="lbl">笔记条数</div></div>
+    <div class="stat"><div class="num">${getLS('streak',{count:0}).count}</div><div class="lbl">连续学习天数</div></div>
+  </div>`;
+  h+=`<div class="filters"><span class="filter-label">五大类：</span>`;
+  h+=`<button class="chip ${filterCat==='all'?'on':''}" data-act="fcat" data-v="all">全部</button>`;
+  for(const k of Object.keys(CATS))h+=`<button class="chip ${filterCat===k?'on':''}" data-act="fcat" data-v="${k}">${CATS[k].name}</button>`;
+  h+=`<span class="filter-label">星级：</span>`;
+  h+=`<button class="chip ${filterStar==='all'?'on':''}" data-act="fstar" data-v="all">全部</button>`;
+  for(const s of ['red','yellow','gray'])h+=`<button class="chip ${filterStar===s?'on':''}" data-act="fstar" data-v="${s}">${STAR_LABEL[s]}</button>`;
+  h+=`</div>`;
+  for(const ck of Object.keys(CATS)){
+    if(filterCat!=='all'&&filterCat!==ck)continue;
+    const list=pts.filter(p=>p.category===ck&&(filterStar==='all'||p.star===filterStar))
+      .sort((a,b)=>STAR_ORDER[a.star]-STAR_ORDER[b.star]);
+    if(!list.length)continue;
+    const c=CATS[ck];
+    h+=`<div class="cat-card"><div class="cat-title"><span class="cat-badge" style="background:${c.color}">${c.name}</span><span class="dot" style="background:${c.color}"></span><span class="sub">${list.length} 个语法点 · 红→黄→灰排序</span></div>`;
+    for(const p of list){
+      const st=mastery[p.id]||'unlearned';
+      const stLabel={unlearned:'未学',learning:'学习中',mastered:'已掌握'}[st];
+      h+=`<div class="gp-row">
+        <span class="star ${p.star}">${STAR_LABEL[p.star]}</span>
+        <span class="gp-name"><span class="fr">${esc(p.nameFr)}</span><span class="zh">${esc(p.nameZh)}</span></span>
+        <span class="gp-desc">${esc(p.plainIntro||'（待补充）').slice(0,52)}${(p.plainIntro||'').length>52?'…':''}</span>
+        <span class="mastery-chip ${st}">${stLabel}</span>
+        <button class="mini-btn" data-act="open" data-id="${esc(p.id)}">去学习 →</button>
+      </div>`;
+    }
+    h+=`</div>`;
+  }
+  return h;
+}
+
+/* ================= 渲染：详情 9 段 ================= */
+function formationHTML(f){
+  if(!f)return '<div class="sub">（待补充）</div>';
+  if(typeof f==='string')return '<ul class="clean">'+f.split('\n').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+  const isTable=f.some(x=>Array.isArray(x));
+  if(isTable){
+    return `<table class="tb"><tbody>${f.map(x=>Array.isArray(x)?`<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`:`<tr><td colspan="2">${esc(x)}</td></tr>`).join('')}</tbody></table>`;
+  }
+  return '<ul class="clean">'+f.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+}
+function speakBtn(t){return `<button class="speak" data-act="speak" data-fr="${esc(t)}" title="法语朗读">🔊</button>`}
+function examHTML(p){
+  const set=p.examForms||[];
+  return `<div class="exam-chips">${EXAM_FORMS.map(f=>`<span class="exam-chip ${set.includes(f)?'yes':'no'}">${set.includes(f)?'✓ ':'✕ '}${f}</span>`).join('')}</div>`;
+}
+function examplesHTML(ex){
+  if(!ex||!ex.length)return '<div class="sub">（待补充例句）</div>';
+  return ex.map(e=>`<div class="ex-item">
+    <div class="frline">${esc(e.fr)} ${speakBtn(e.fr)}</div>
+    <div class="zhline">${esc(e.zh)}</div>
+    <div style="margin-top:5px"><span class="badge" style="background:#B06B85">${esc(e.from||'TFS-8 真题同源')}</span></div>
+  </div>`).join('');
+}
+function resourcesHTML(r){
+  r=r||{};
+  const bili=(r.bilibili||[]).map(b=>`<div style="margin-bottom:9px">
+      <div style="font-weight:700;font-size:13.5px">📺 ${esc(b.up)} ｜ ${esc(b.title)}</div>
+      <div class="sub">搜索词：</div><span class="copyword">${esc(b.search)}</span><button class="mini-btn" data-act="copy" data-t="${esc(b.search)}">复制</button>
+    </div>`).join('');
+  return `<details class="res"><summary>⑦ B 站 + 补充资源（点击展开）</summary>
+    <div style="margin-top:12px">${bili||'<div class="sub">（待补充）</div>'}
+      <div class="warnbox">📚 补充学习资源：${esc(r.extra||'—')}</div>
+    </div>
+  </details>`;
+}
+function exercisesHTML(p,prefix){
+  const ex=p.exercises||[];
+  if(!ex.length)return '<div class="sub">（待补充练习）</div>';
+  return ex.map((q,qi)=>`<div class="ex-item">
+    <div class="ex-q">${qi+1}. ${esc(q.q)}</div>
+    <div class="opts">${q.opts.map((o,oi)=>`<button class="opt" data-act="${prefix}ex" data-id="${esc(p.id)}" data-qi="${qi}" data-oi="${oi}">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`).join('')}</div>
+    <div class="ansbox" id="${prefix}ans-${esc(p.id)}-${qi}"></div>
+  </div>`).join('');
+}
+function renderDetail(){
+  const p=findPoint(currentPointId);
+  if(!p)return '<div class="sub">未找到该语法点。<button class="big-btn" data-act="nav" data-view="overview">返回总览</button></div>';
+  const c=CATS[p.category]||CATS.A;
+  const mastery=getLS('mastery',{})[p.id]||'unlearned';
+  const notes=getLS('notes',{})[p.id]||{};
+  const formationTitle=(p.category==='A')?'构成方式（助动词 + 分词 + 配合）':'结构 / 形式（公式 · 条件 · 顺序表）';
+  const plainEg=p.plainExample?`<div class="plain-eg"><div class="frline">${esc(p.plainExample.fr)} ${speakBtn(p.plainExample.fr)}</div><div class="zhline">${esc(p.plainExample.zh)}</div></div>`:'';
+  let h=`<button class="back" data-act="nav" data-view="overview">← 语法总览</button>
+  <div class="detail-title"><span class="tagcat" style="background:${c.color}">${c.name}</span><span class="star ${p.star}">${STAR_LABEL[p.star]}</span><h1 style="margin:0">${esc(p.nameFr)} · ${esc(p.nameZh)}</h1></div>
+  <div class="sub" style="margin-bottom:12px">专八语法卡片 · 严格 9 段结构 · 大白话在第一段</div>
+  <div class="mastery-row"><span class="sub" style="font-weight:700">掌握状态：</span>
+    ${[['unlearned','未学'],['learning','学习中'],['mastered','已掌握']].map(([v,l])=>`<button class="mbtn ${mastery===v?'on':''}" data-act="mastery" data-id="${esc(p.id)}" data-v="${v}">${l}</button>`).join('')}
+  </div>
+
+  <div class="sec sec-plain"><div class="sec-h"><span class="no">①</span>大白话通俗讲解</div><div class="sec-b">
+    <div class="plain-text">${esc(p.plainIntro||'（待补充）')}</div>${plainEg}
+  </div></div>
+
+  <div class="sec"><div class="sec-h"><span class="no">②</span>${formationTitle}</div><div class="sec-b">${formationHTML(p.formation)}</div></div>
+
+  <div class="sec"><div class="sec-h"><span class="no">③</span>标准语法术语与规范用法</div><div class="sec-b">${esc(p.rule||'（待补充）').split('\n').map(x=>`<div style="margin-bottom:6px">${esc(x)}</div>`).join('')}</div></div>
+
+  <div class="sec"><div class="sec-h"><span class="no">④</span>专八考查形式</div><div class="sec-b">${examHTML(p)}</div></div>
+
+  <div class="sec"><div class="sec-h"><span class="no">⑤</span>真题级易错陷阱</div><div class="sec-b">
+    ${(p.traps||[]).map(t=>`<div class="trap"><div>${esc(typeof t==='string'?t:t.t)}</div>${t.why?`<div class="why">为什么容易错：${esc(t.why)}</div>`:''}</div>`).join('')||'<div class="sub">（待补充）</div>'}
+  </div></div>
+
+  <div class="sec"><div class="sec-h"><span class="no">⑥</span>真题同源例句（法语 + 中文 + 朗读 + 来源）</div><div class="sec-b">${examplesHTML(p.examples)}</div></div>
+
+  <div class="sec"><div class="sec-h"><span class="no">⑦</span>B 站 + 补充学习资源</div><div class="sec-b">${resourcesHTML(p.resources)}</div></div>
+
+  <div class="sec"><div class="sec-h"><span class="no">⑧</span>微练习（做完立即出答案 + 解析）</div><div class="sec-b">${exercisesHTML(p,'d')}</div></div>
+
+  <div class="sec"><div class="sec-h"><span class="no">⑨</span>康奈尔笔记栏（自动保存）</div><div class="sec-b">
+    <div class="cornell"><div><label>线索关键词</label><textarea data-note="cue" data-id="${esc(p.id)}" placeholder="例：虚拟式 → 愿望/要求/怀疑">${esc(notes.cue||'')}</textarea></div>
+    <div><label>我的总结</label><textarea data-note="summary" data-id="${esc(p.id)}" placeholder="用自己的话总结这条语法">${esc(notes.summary||'')}</textarea></div></div>
+  </div></div>
+
+  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="big-btn" data-act="more3" data-id="${esc(p.id)}">再来 3 题（刷题）</button>
+    <button class="chip" data-act="nav" data-view="compare">去辨析对比台</button>
+  </div>`;
+  return h;
+}
+
+/* ================= 渲染：辨析对比 ================= */
+function cmpView(core,headers,rows,exA,exB,question,title){
+  let h=`<div class="page-head"><div><h1>语法辨析对比</h1><div class="sub">核心区别一句话 + 对照表 + 真题同源对比例句 + 二选一辨析题。做完要能说出“什么时候不能互换”。</div></div></div>`;
+  h+=`<div class="cmp-presets">${COMPARE_GROUPS.map(g=>`<button class="preset ${activeCompare===g.id?'on':''}" data-act="cmp" data-g="${esc(g.id)}">${esc(g.tab||g.aName+' vs '+g.bName)}</button>`).join('')}</div>`;
+  if(title)h+=`<h2>${esc(title)}</h2>`;
+  h+=`<div class="core">💡 核心区别：${esc(core)}</div>`;
+  h+=`<table class="tb"><thead><tr>${headers.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  h+=`<div class="cmp-grid" style="margin-top:14px">
+    <div class="cmp-side"><h3>${esc(headers[1]||'A')}</h3><div class="frline">${esc(exA&&exA.fr||'—')} ${exA&&exA.fr?speakBtn(exA.fr):''}</div><div class="zhline">${esc(exA&&exA.zh||'')}</div><div style="margin-top:6px"><span class="badge" style="background:#B06B85">${esc((exA&&exA.from)||'TFS-8 真题同源')}</span></div></div>
+    <div class="cmp-side"><h3>${esc(headers[2]||'B')}</h3><div class="frline">${esc(exB&&exB.fr||'—')} ${exB&&exB.fr?speakBtn(exB.fr):''}</div><div class="zhline">${esc(exB&&exB.zh||'')}</div><div style="margin-top:6px"><span class="badge" style="background:#B06B85">${esc((exB&&exB.from)||'TFS-8 真题同源')}</span></div></div>
+  </div>`;
+  if(question){
+    h+=`<div class="sec"><div class="sec-h"><span class="no">?</span>二选一辨析题</div><div class="sec-b">
+      <div class="ex-q">${esc(question.q)}</div>
+      <div class="opts">
+        <button class="opt" data-act="cmpans" data-g="${esc(activeCompare)}" data-o="A">A. ${esc(question.a)}</button>
+        <button class="opt" data-act="cmpans" data-g="${esc(activeCompare)}" data-o="B">B. ${esc(question.b)}</button>
+      </div><div class="ansbox" id="cmpans"></div>
+    </div></div>`;
+  }
+  // 自选对比
+  h+=`<div class="setting-box" style="margin-top:16px"><h2>自选两个语法点对比</h2>
+    <div class="form-grid"><div><label>语法点 A</label><select id="cmpA">${allPoints().map(p=>`<option value="${esc(p.id)}">${esc(p.nameZh)}（${esc(p.nameFr)}）</option>`).join('')}</select></div>
+    <div><label>语法点 B</label><select id="cmpB">${allPoints().map((p,i)=>`<option value="${esc(p.id)}" ${i===1?'selected':''}>${esc(p.nameZh)}（${esc(p.nameFr)}）</option>`).join('')}</select></div></div>
+    <div style="margin-top:12px"><button class="big-btn" data-act="customcmp">生成临时对比</button></div>
+  </div>`;
+  return h;
+}
+function renderCompare(){
+  if(customCompare){
+    const c=customCompare;
+    return cmpView(c.core,c.headers,c.rows,c.exA,c.exB,c.question,'自选对比：'+c.aName+' × '+c.bName);
+  }
+  const g=COMPARE_GROUPS.find(x=>x.id===activeCompare)||COMPARE_GROUPS[0];
+  return cmpView(g.core,[g.headers[0],g.aName,g.bName],g.rows,g.exA,g.exB,g.question);
+}
+
+/* ================= 渲染：错题本 ================= */
+function renderMistakes(){
+  const ms=getLS('mistakes',[]).slice().sort((a,b)=>b.time-a.time);
+  let h=`<div class="page-head"><div><h1>语法错题本</h1><div class="sub">只收语法相关错题。错因按五大类结构化，可聚合排行。答错自动汇入。</div></div></div>`;
+  const counts={};ms.forEach(m=>counts[m.cat]=(counts[m.cat]||0)+1);
+  const rank=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  const max=rank.length?rank[0][1]:1;
+  h+=`<div class="setting-box"><h2>高频错因排行</h2>${rank.length?rank.map(([k,v])=>`<div style="display:flex;align-items:center;gap:10px;margin:7px 0">
+      <span style="width:190px;font-size:12.5px;font-weight:700">${esc(k)}</span>
+      <div style="flex:1;background:#FFF3F7;border-radius:8px;height:12px"><div class="rankbar" style="width:${v/max*100}%"></div></div>
+      <strong style="width:26px;text-align:right;color:var(--red)">${v}</strong>
+    </div>`).join(''):'<div class="sub">暂无错题数据</div>'}</div>`;
+  h+=`<div class="filters"><span class="filter-label">按错因筛选：</span><button class="chip ${mistakeFilter==='all'?'on':''}" data-act="mfilter" data-v="all">全部</button>`;
+  ALL_MISTAKE_CATS.forEach(cat=>{if(counts[cat])h+=`<button class="chip ${mistakeFilter===cat?'on':''}" data-act="mfilter" data-v="${esc(cat)}">${esc(cat)}</button>`});
+  h+=`</div>`;
+  const list=ms.filter(m=>mistakeFilter==='all'||m.cat===mistakeFilter);
+  h+=list.length?list.map(m=>{const p=findPoint(m.pointId);return `<div class="mistake-item">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <strong>${esc(p?p.nameZh+' · '+p.nameFr:m.pointId)}</strong>
+      <span class="badge" style="background:${p?CATS[p.category].color:'#888'}">${esc(m.cat)}</span>
+    </div>
+    <div style="margin-top:6px;font-size:13.5px">${esc(m.question)}</div>
+    <div class="sub" style="margin-top:5px">${esc(m.type)} · ${new Date(m.time).toLocaleString('zh-CN')}</div>
+  </div>`}).join(''):'<div class="setting-box sub">该筛选下暂无错题。去卡片练习或刷题吧。</div>';
+  return h;
+}
+
+/* ================= 渲染：刷题舱 ================= */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(cat,pointId,count,n){
+  const pts=allPoints().filter(p=>cat==='all'||p.category===cat);
+  let bank=[];
+  pts.forEach(p=>(p.exercises||[]).forEach((q,qi)=>bank.push({pointId:p.id,qi,q})));
+  bank=shuffle(bank).slice(0,count||5);
+  quizState={questions:bank,idx:0,correct:0,answers:[],title:pointId?('针对「'+(findPoint(pointId)||{}).nameZh+'」'):(cat==='all'?'全部语法':CATS[cat].name),finished:false};
+  currentView='quiz';renderNav();render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderQuiz(){
+  if(!quizState.questions.length){
+    return `<div class="page-head"><div><h1>随机刷题舱</h1><div class="sub">题目全部来自语法题库，不含听力与作文。答完立即出解析，答错自动入错题本。</div></div></div>
+    <div class="setting-box"><h2>开始一组</h2>
+      <div class="form-grid"><div><label>题目范围</label><select id="quizCat"><option value="all">全部语法</option>${Object.keys(CATS).map(k=>`<option value="${k}">${CATS[k].name}</option>`).join('')}</select></div>
+      <div><label>题量</label><select id="quizCount"><option value="5">5 题</option><option value="10">10 题</option></select></div></div>
+      <div style="margin-top:14px"><button class="big-btn" data-act="quizstart">开始刷题 →</button></div>
+    </div>`;
+  }
+  if(quizState.finished){
+    const total=quizState.questions.length,rate=Math.round(quizState.correct/total*100);
+    const wrongPts=[...new Set(quizState.answers.filter(a=>!a.ok).map(a=>a.pointId))];
+    let h=`<div class="page-head"><div><h1>本次刷题结果</h1><div class="sub">${esc(quizState.title)}</div></div></div>
+      <div class="stat-grid"><div class="stat"><div class="num">${rate}%</div><div class="lbl">本次正确率</div></div>
+      <div class="stat"><div class="num">${quizState.correct}/${total}</div><div class="lbl">答对 / 总题</div></div></div>`;
+    h+=`<div class="setting-box"><h2>建议复习的语法点</h2>${wrongPts.length?wrongPts.map(id=>{const p=findPoint(id);return `<button class="chip" data-act="open" data-id="${esc(id)}">${esc(p?p.nameZh+' · '+p.nameFr:id)} →</button>`}).join(' '):'<div class="sub">全对，很棒！保持节奏。</div>'}</div>`;
+    h+=`<div style="display:flex;gap:10px"><button class="big-btn" data-act="quizagain">再刷一组</button><button class="chip" data-act="quizreset">返回选题</button></div>`;
+    return h;
+  }
+  const item=quizState.questions[quizState.idx],p=findPoint(item.pointId),q=item.q;
+  const n=quizState.idx+1,total=quizState.questions.length;
+  return `<div class="page-head"><div><h1>随机刷题舱</h1><div class="sub">${esc(quizState.title)} · 第 ${n}/${total} 题</div></div></div>
+    <div class="sec"><div class="sec-h"><span class="no">${n}</span>${esc(p?p.nameZh:item.pointId)} <span class="star ${p?p.star:'gray'}" style="margin-left:auto">${STAR_LABEL[p?p.star:'gray']}</span></div>
+    <div class="sec-b"><div class="ex-q">${esc(q.q)}</div>
+      <div class="opts">${q.opts.map((o,oi)=>`<button class="opt" data-act="qans" data-oi="${oi}">${String.fromCharCode(65+oi)}. ${esc(o)}</button>`).join('')}</div>
+      <div class="ansbox" id="qans"></div>
+    </div></div>`;
+}
+
+/* ================= 渲染：学习数据 ================= */
+function renderData(){
+  const pts=allPoints(),mastery=getLS('mastery',{}),notes=getLS('notes',{}),mistakes=getLS('mistakes',[]),log=getLS('quizlog',[]);
+  let h=`<div class="page-head"><div><h1>学习数据与掌握度</h1><div class="sub">全部来自你的实际点击与作答。正确率低于 60% 或错题 ≥3 的语法点会标红提醒。</div></div></div>
+    <div class="stat-grid"><div class="stat"><div class="num">${getLS('streak',{count:0}).count}</div><div class="lbl">连续学习天数</div></div>
+    <div class="stat"><div class="num">${pts.filter(p=>mastery[p.id]==='mastered').length}</div><div class="lbl">已掌握</div></div>
+    <div class="stat"><div class="num">${mistakes.length}</div><div class="lbl">错题数</div></div></div>`;
+  for(const ck of Object.keys(CATS)){
+    const list=pts.filter(p=>p.category===ck);
+    if(!list.length)continue;
+    const read=list.filter(p=>getLS('read',[]).includes(p.id)).length;
+    const noteN=list.filter(p=>statFor(p.id).hasNote).length;
+    const l=log.filter(x=>list.some(p=>p.id===x.pointId));
+    const rate=l.length?Math.round(l.filter(x=>x.correct).length/l.length*100):null;
+    const mis=list.reduce((s,p)=>s+statFor(p.id).mistakes,0);
+    h+=`<div class="setting-box"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="margin:0"><span class="cat-badge" style="background:${CATS[ck].color}">${CATS[ck].name}</span></h2>
+      <div class="sub">已读 ${read}/${list.length} · 笔记 ${noteN} · 练习正确率 ${rate==null?'—':rate+'%'} · 错题 ${mis}</div></div>
+      <div style="margin-top:10px">${list.map(p=>{const s=statFor(p.id);const warn=(s.rate!=null&&s.rate<60)||s.mistakes>=3;return `<button class="chip ${warn?'on':''}" data-act="open" data-id="${esc(p.id)}" style="margin:3px">${STAR_LABEL[p.star]} ${esc(p.nameZh)} ${warn?'⚠️优先复习':''} ${s.rate==null?'':s.rate+'%'}</button>`}).join('')}</div>
+    </div>`;
+  }
+  return h;
+}
+
+/* ================= 渲染：新增卡片 ================= */
+function renderAdd(){
+  return `<div class="page-head"><div><h1>语法卡片扩展入口</h1><div class="sub">新增卡片字段与内置卡片一致（9 段结构），归并入对应大类并按星级排序，可进入详情、参与刷题与错题统计。</div></div></div>
+  <form id="addCardForm" class="setting-box">
+    <div class="form-grid">
+      <div><label>大类</label><select name="category">${Object.keys(CATS).map(k=>`<option value="${k}">${CATS[k].name}</option>`).join('')}</select></div>
+      <div><label>星级</label><select name="star"><option value="red">🔴 重点</option><option value="yellow">🟡 常考</option><option value="gray">⚪ 了解</option></select></div>
+      <div><label>法语名</label><input type="text" name="nameFr" required placeholder="例：Conditionnel passé"></div>
+      <div><label>中文名</label><input type="text" name="nameZh" required placeholder="例：条件式过去时"></div>
+      <div class="full"><label>① 大白话通俗讲解</label><textarea class="fld" name="plainIntro" rows="2" required placeholder="小学生能听懂的类比"></textarea></div>
+      <div><label>入门例句 · 法语</label><input type="text" name="egFr" placeholder="Je voudrais un café."></div>
+      <div><label>入门例句 · 中文</label><input type="text" name="egZh" placeholder="我想要一杯咖啡。"></div>
+      <div class="full"><label>② 形式 / 构成（每行一条；用「标签|内容」可生成表格）</label><textarea class="fld" name="formation" rows="3" placeholder="助动词|avoir 或 être&#10;分词|-er → é&#10;配合|être 与主语配合"></textarea></div>
+      <div class="full"><label>③ 标准术语与规范用法</label><textarea class="fld" name="rule" rows="2"></textarea></div>
+      <div class="full"><label>④ 专八考查形式（勾选）</label><div>${EXAM_FORMS.map(f=>`<label style="display:inline-flex;gap:4px;align-items:center;margin-right:12px;font-weight:500"><input type="checkbox" name="exam" value="${f}"> ${f}</label>`).join('')}</div></div>
+      <div class="full"><label>⑤ 易错陷阱（每行一条，用「错误说法 → 正确说法 || 为什么错」）</label><textarea class="fld" name="traps" rows="3"></textarea></div>
+      <div class="full"><label>⑥ 真题同源例句（每行一条：法语 || 中文）</label><textarea class="fld" name="examples" rows="3"></textarea></div>
+      <div class="full"><label>⑦ B 站资源（每行一条：UP || 标题 || 搜索词）</label><textarea class="fld" name="bili" rows="2"></textarea></div>
+      <div class="full"><label>⑦ 补充资源（MOOC / 书目）</label><input type="text" name="extra" placeholder="《法语语法系统复习》"></div>
+      <div class="full"><label>⑧ 微练习（JSON 数组，含 q / opts / ans(从0开始) / exp / wrong / cat）</label><textarea class="fld" name="exercises" rows="4" placeholder='[{"q":"Je ___ (aller) demain.","opts":["irai","iras","irons","iront"],"ans":0,"exp":"je → irai","wrong":"词尾看错","cat":"时态选错"}]'></textarea></div>
+    </div>
+    <div style="margin-top:14px"><button class="big-btn" type="submit">保存并加入总览</button></div>
+  </form>`;
+}
+
+/* ================= 渲染：设置 ================= */
+function renderSettings(){
+  let bytes=0;for(const k in localStorage)if(k.startsWith(P))bytes+=localStorage.getItem(k).length*2;
+  return `<div class="page-head"><div><h1>数据管理与设置</h1><div class="sub">导出完整 JSON / 导入恢复 / 清空用户数据。重置只清笔记、错题与作答记录，不动语法卡片内容。</div></div></div>
+  <div class="setting-box"><h2>备份与恢复</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="big-btn" data-act="export">导出完整 JSON 备份</button><button class="chip" data-act="import">导入 JSON 恢复</button></div>
+    <div class="warnbox">备份包含：掌握状态、笔记、错题、刷题记录、阅读记录、连续天数、手动新增卡片。所有键统一前缀 <code>tfs8_grammar_</code>。</div>
+  </div>
+  <div class="setting-box"><h2>存储占用</h2><div class="sub">localStorage 已用约 <strong style="color:var(--red);font-size:20px">${(bytes/1024).toFixed(1)} KB</strong>（按 UTF-16 估算）。</div></div>
+  <div class="setting-box"><h2>重置用户数据</h2>
+    <div class="sub">对应对话指令「重置」。点击后需二次确认，只清空笔记与错题等用户数据，不删除内置语法卡片，也不删除手动新增的卡片。</div>
+    <div style="margin-top:12px"><button class="${resetArmed?'big-btn':'chip'}" data-act="reset" style="${resetArmed?'background:#F86C6B;color:#fff':''}">${resetArmed?'⚠️ 再点一次确认清空':'清空笔记与错题'}</button></div>
+  </div>`;
+}
+
+/* ================= 主渲染 ================= */
+function render(){
+  const m=document.getElementById('main');
+  const map={overview:renderOverview,detail:renderDetail,compare:renderCompare,mistakes:renderMistakes,quiz:renderQuiz,data:renderData,add:renderAdd,settings:renderSettings};
+  m.innerHTML=(map[currentView]||renderOverview)();
+  if(currentView==='detail'&&currentPointId&&!getLS('read',[]).includes(currentPointId)){
+    const r=getLS('read',[]);r.push(currentPointId);setLS('read',r);
+  }
+}
+renderNav();render();
+
+/* ================= 事件 ================= */
+function answerDetail(btn){
+  const id=btn.dataset.id,qi=+btn.dataset.qi,oi=+btn.dataset.oi,p=findPoint(id),q=p.exercises[qi];
+  const box=document.getElementById('dans-'+id+'-'+qi);
+  const opts=box.parentElement.querySelectorAll('.opt');
+  opts.forEach((o,i)=>{o.classList.remove('right','wrong');if(i===q.ans)o.classList.add('right');else if(i===oi)o.classList.add('wrong')});
+  const ok=oi===q.ans;
+  box.innerHTML=`<div class="exp"><strong>${ok?'✅ 正确':'❌ 错误'}</strong>｜正确答案 ${String.fromCharCode(65+q.ans)}. ${esc(q.opts[q.ans])}<br>${esc(q.exp)}<br><span style="color:#C94A4A">干扰项说明：${esc(q.wrong)}</span></div>`;
+  logAnswer(id,ok,q.cat);if(!ok)addMistake(id,q.q,q.cat,'卡片微练习');
+  if(!ok)toast('已自动收入错题本');
+}
+function answerQuiz(oi){
+  const item=quizState.questions[quizState.idx],q=item.q,ok=oi===q.ans;
+  quizState.answers.push({pointId:item.pointId,ok});
+  if(ok)quizState.correct++;else addMistake(item.pointId,q.q,q.cat,'随机刷题');
+  logAnswer(item.pointId,ok,q.cat);
+  const box=document.getElementById('qans');
+  const opts=document.querySelectorAll('[data-act="qans"]');
+  opts.forEach((o,i)=>{o.classList.remove('right','wrong');if(i===q.ans)o.classList.add('right');else if(i===oi)o.classList.add('wrong')});
+  box.innerHTML=`<div class="exp"><strong>${ok?'✅ 正确':'❌ 错误'}</strong>｜正确答案 ${String.fromCharCode(65+q.ans)}. ${esc(q.opts[q.ans])}<br>${esc(q.exp)}<br><span style="color:#C94A4A">干扰项说明：${esc(q.wrong)}</span><br><button class="big-btn" style="margin-top:8px" data-act="qnext">${quizState.idx+1>=quizState.questions.length?'查看结果 →':'下一题 →'}</button></div>`;
+  if(!ok)toast('已自动收入错题本');
+}
+function buildCustomCompare(){
+  const a=findPoint(document.getElementById('cmpA').value),b=findPoint(document.getElementById('cmpB').value);
+  if(!a||!b||a.id===b.id){toast('请选择两个不同的语法点');return}
+  const exA=a.examples&&a.examples[0],exB=b.examples&&b.examples[0];
+  customCompare={
+    aName:a.nameFr,bName:b.nameFr,
+    core:`自选对比：${a.nameZh} 侧重「${(a.plainIntro||'').slice(0,40)}」；${b.nameZh} 侧重「${(b.plainIntro||'').slice(0,40)}」。找出两者不能互换的语境。`,
+    headers:['对比维度',a.nameZh,b.nameZh],
+    rows:[['大白话定位',a.plainIntro||'—',b.plainIntro||'—'],
+          ['结构 / 形式',(a.formation||[]).map(x=>Array.isArray(x)?x.join('：'):x).join('；').slice(0,180)||'—',(b.formation||[]).map(x=>Array.isArray(x)?x.join('：'):x).join('；').slice(0,180)||'—'],
+          ['典型例句',(exA&&exA.fr)||'—',(exB&&exB.fr)||'—']],
+    exA:exA||{fr:'—',zh:''},exB:exB||{fr:'—',zh:''},
+    question:{q:`下列哪一句更体现「${a.nameZh}」的典型用法？`,a:(exA&&exA.fr)||'—',b:(exB&&exB.fr)||'—',ans:'A',exp:`第一句体现「${a.nameZh}」：${a.plainIntro||''}`,wrong:`第二句体现的是「${b.nameZh}」，语境不同不能互换。`,cat:(a.exercises&&a.exercises[0]&&a.exercises[0].cat)||'时态选错'}
+  };
+  activeCompare='custom';render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function exportJSON(){
+  const data={_app:'tfs8_grammar_workbench',_version:1,exportedAt:new Date().toISOString()};
+  for(const k in localStorage){if(k.startsWith(P))data[k]=localStorage.getItem(k)}
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='tfs8_grammar_backup_'+localDate(new Date())+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('备份已导出');
+}
+function importJSON(file){
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      let n=0;for(const k in d){if(k.startsWith(P)){localStorage.setItem(k,typeof d[k]==='string'?d[k]:JSON.stringify(d[k]));n++}}
+      toast('已恢复 '+n+' 项数据');renderNav();render();
+    }catch(e){toast('JSON 解析失败')}
+  };
+  r.readAsText(file);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act;
+  switch(act){
+    case 'menu':document.getElementById('sidebar').classList.add('open');document.getElementById('drawerMask').classList.add('show');break;
+    case 'closedrawer':document.getElementById('sidebar').classList.remove('open');document.getElementById('drawerMask').classList.remove('show');break;
+    case 'nav':go(b.dataset.view);break;
+    case 'open':go('detail',b.dataset.id);break;
+    case 'speak':speakFrench(b.dataset.fr);break;
+    case 'copy':if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.t).then(()=>toast('搜索词已复制'));else toast('请手动复制：'+b.dataset.t);break;
+    case 'fcat':filterCat=b.dataset.v;render();break;
+    case 'fstar':filterStar=b.dataset.v;render();break;
+    case 'mastery':{const m=getLS('mastery',{});m[b.dataset.id]=b.dataset.v;setLS('mastery',m);render();toast('掌握状态已更新');break}
+    case 'dex':answerDetail(b);break;
+    case 'more3':startQuiz('all',b.dataset.id,3);break;
+    case 'cmp':activeCompare=b.dataset.g;customCompare=null;render();break;
+    case 'customcmp':buildCustomCompare();break;
+    case 'cmpans':{
+      const g=customCompare||COMPARE_GROUPS.find(x=>x.id===activeCompare),ok=b.dataset.o===g.question.ans;
+      const opts=document.querySelectorAll('[data-act="cmpans"]');
+      opts.forEach(o=>{o.classList.remove('right','wrong');if(o.dataset.o===g.question.ans)o.classList.add('right');else if(o===b)o.classList.add('wrong')});
+      document.getElementById('cmpans').innerHTML=`<div class="exp"><strong>${ok?'✅ 正确':'❌ 错误'}</strong>｜正确答案 ${g.question.ans}<br>${esc(g.question.exp)}<br><span style="color:#C94A4A">不能互换的原因：${esc(g.question.wrong)}</span></div>`;
+      const pid=(customCompare?customCompare.aName:activeCompare)||'compare';
+      logAnswer('CMP_'+pid,ok,g.question.cat||'关系代词选错');if(!ok)addMistake('CMP_'+pid,g.question.q,g.question.cat||'关系代词选错','辨析题');
+      if(!ok)toast('已自动收入错题本');break;
+    }
+    case 'mfilter':mistakeFilter=b.dataset.v;render();break;
+    case 'quizstart':startQuiz(document.getElementById('quizCat').value,null,+document.getElementById('quizCount').value);break;
+    case 'qans':answerQuiz(+b.dataset.oi);break;
+    case 'qnext':quizState.idx++;if(quizState.idx>=quizState.questions.length)quizState.finished=true;render();window.scrollTo({top:0,behavior:'smooth'});break;
+    case 'quizagain':startQuiz('all',null,5);break;
+    case 'quizreset':quizState={questions:[],idx:0,correct:0,answers:[],title:'',finished:false};render();break;
+    case 'export':exportJSON();break;
+    case 'import':document.getElementById('importFile').click();break;
+    case 'reset':{
+      if(!resetArmed){resetArmed=true;render();toast('请再次点击确认');setTimeout(()=>{if(resetArmed){resetArmed=false;if(currentView==='settings')render()}},6000);break}
+      ['notes','mistakes','quizlog','read'].forEach(k=>localStorage.removeItem(P+k));
+      resetArmed=false;render();toast('用户数据已清空，语法卡片未改动');break;
+    }
+    case 'redetect':closeVoiceModal();voiceStatus='unknown';frVoice=null;detectVoice();setTimeout(()=>{if(voiceStatus==='ready')toast('法语语音已就绪');else showVoiceModal()},2000);break;
+    case 'closemodal':closeVoiceModal();break;
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.note){
+    const notes=getLS('notes',{}),id=t.dataset.id;notes[id]=notes[id]||{cue:'',summary:''};notes[id][t.dataset.note]=t.value;setLS('notes',notes);
+  }
+});
+document.getElementById('importFile').addEventListener('change',e=>{if(e.target.files[0])importJSON(e.target.files[0]);e.target.value=''});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='addCardForm')return;
+  e.preventDefault();
+  const f=new FormData(e.target),get=k=>String(f.get(k)||'').trim();
+  const parseLines=(s,fn)=>s.split('\n').map(x=>x.trim()).filter(Boolean).map(fn);
+  const formation=parseLines(get('formation'),line=>{
+    if(line.includes('|')){const i=line.indexOf('|');return [line.slice(0,i).trim(),line.slice(i+1).trim()]}return line;
+  });
+  const traps=parseLines(get('traps'),line=>{
+    if(line.includes('||')){const i=line.indexOf('||');return {t:line.slice(0,i).trim(),why:line.slice(i+2).trim()}}return {t:line,why:''};
+  });
+  const examples=parseLines(get('examples'),line=>{
+    const i=line.indexOf('||');return i>=0?{fr:line.slice(0,i).trim(),zh:line.slice(i+2).trim(),from:'TFS-8 真题同源'}:{fr:line,zh:'',from:'TFS-8 真题同源'};
+  });
+  const bilibili=parseLines(get('bili'),line=>{
+    const a=line.split('||').map(x=>x.trim());return {up:a[0]||'',title:a[1]||'',search:a[2]||a[1]||a[0]||''};
+  });
+  let exercises=[];try{exercises=JSON.parse(get('exercises')||'[]')}catch(err){toast('微练习 JSON 格式有误');return}
+  const custom=getLS('custom',[]);
+  const card={id:'U'+Date.now(),category:get('category'),star:get('star'),nameFr:get('nameFr'),nameZh:get('nameZh'),
+    plainIntro:get('plainIntro'),plainExample:{fr:get('egFr'),zh:get('egZh')},formation,rule:get('rule'),
+    examForms:f.getAll('exam'),traps,examples,resources:{bilibili,extra:get('extra')},exercises};
+  custom.push(card);setLS('custom',custom);toast('卡片已加入总览');go('detail',card.id);
+});
+</script>
+</body>
+</html>

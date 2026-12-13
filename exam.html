@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>法语专八真题备考 · 每日计划工作台（至 2027-03-20）</title>
+<style>
+:root{
+  --pink:#FFBFD4; --pinkL:#FFE6EF; --pinkXL:#FFF5F9;
+  --white:#fff; --green:#52C41A; --orange:#FF9843; --red:#F86C6B; --blue:#4096FF;
+  --tx:#2f2b2e; --mut:#9a8f96; --line:#f4dfe7;
+  --sh:0 6px 22px rgba(255,150,185,.18);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  background:linear-gradient(135deg,#FFF5F9 0%,#FFE9F1 100%);color:var(--tx);font-size:14px;line-height:1.6;
+}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#f5c7d8;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* 布局 */
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:236px;flex:none;position:fixed;inset:0 auto 0 0;z-index:60;
+  background:linear-gradient(170deg,#FFD3E1 0%,#FFBFD4 45%,#FFC9DA 100%);
+  padding:22px 14px;display:flex;flex-direction:column;overflow-y:auto;
+  box-shadow:4px 0 24px rgba(240,150,185,.18);
+}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.logo .mark{width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:21px;box-shadow:var(--sh)}
+.logo h1{font-size:14.5px;font-weight:800;line-height:1.3;color:#7d3a55}
+.logo small{display:block;font-size:10.5px;font-weight:500;color:#a35a76;margin-top:2px}
+.navgrp{font-size:11px;font-weight:700;color:#b4607f;padding:12px 10px 6px;letter-spacing:1px}
+.navitem{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:12px;margin-bottom:3px;color:#6e3b50;font-weight:600;font-size:13px;transition:.18s;width:100%;text-align:left}
+.navitem:hover{background:rgba(255,255,255,.45)}
+.navitem.on{background:#fff;color:#d0447a;box-shadow:var(--sh)}
+.navitem .ic{width:20px;text-align:center;font-size:14px}
+.sidefoot{margin-top:auto;padding:14px 8px 4px;font-size:11px;color:#a25270;border-top:1px solid rgba(255,255,255,.6)}
+.main{margin-left:236px;flex:1;min-width:0;padding:0 26px 60px;max-width:1500px}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;padding:16px 0 14px;background:linear-gradient(180deg,#FFF5F9 78%,rgba(255,245,249,0));backdrop-filter:blur(4px)}
+.topbar h2{font-size:19px;font-weight:800;color:#5d2f44}
+.topbar .sub{font-size:12px;color:var(--mut);margin-left:4px}
+.spacer{flex:1}
+.btn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:12px;font-weight:600;color:#9d5477;transition:.15s}
+.btn:hover{border-color:var(--pink);background:var(--pinkXL)}
+.btn.pri{background:var(--pink);color:#7d3a55;border-color:var(--pink)}
+.btn.sm{padding:4px 9px;font-size:11px;border-radius:8px}
+.btn.gh{background:#fff}
+.menuBtn{display:none;font-size:20px;padding:4px 8px}
+.cd-chip{background:#fff;border:1px solid var(--pink);border-radius:20px;padding:5px 13px;font-size:12px;font-weight:800;color:#d0447a;white-space:nowrap}
+
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh);border:1px solid #FFF0F5}
+.card h3{font-size:15px;font-weight:800;margin-bottom:12px;color:#5d2f44;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);flex:none}
+.muted{color:var(--mut);font-size:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600;background:var(--pinkL);color:#b4507b;margin:2px 4px 2px 0}
+.tag.blue{background:#e9f3ff;color:#2b7bdc}.tag.green{background:#ecf9e3;color:#4a9e14}
+.tag.orange{background:#fff1e6;color:#d97726}.tag.red{background:#feecec;color:#d95353}.tag.gray{background:#f3f1f2;color:#9a8f96}
+
+/* 驾驶舱 */
+.hero{background:linear-gradient(120deg,#fff 0%,#FFF0F6 100%);border-radius:22px;padding:22px 24px;box-shadow:var(--sh);border:1px solid #FFE4EE;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ring{width:118px;height:118px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .txt{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .txt b{font-size:25px;color:#d0447a;line-height:1}
+.ring .txt span{font-size:10.5px;color:var(--mut)}
+.heroInfo{flex:1;min-width:230px}
+.heroInfo h3{font-size:18px;color:#5d2f44;margin-bottom:4px}
+.heroInfo .big{font-size:14px;font-weight:700;color:#d0447a;margin:7px 0}
+.bar{height:9px;border-radius:9px;background:#FBE4ED;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#FF9FC0,#FFBFD4)}
+.bar i.g{background:linear-gradient(90deg,#8FD96A,#52C41A)}
+.bar i.o{background:linear-gradient(90deg,#FFC08A,#FF9843)}
+.bar i.r{background:linear-gradient(90deg,#FA9E9D,#F86C6B)}
+.bar i.b{background:linear-gradient(90deg,#8CC3FF,#4096FF)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:#fff;border-radius:15px;padding:13px;text-align:center;box-shadow:var(--sh);border:1px solid #FFF0F5}
+.stat b{display:block;font-size:21px;font-weight:800;color:#d0447a;line-height:1.25}
+.stat span{font-size:11px;color:var(--mut)}
+.stageTrack{display:flex;gap:4px;margin-top:10px}
+.stageTrack div{flex:1;text-align:center;font-size:10.5px;padding:6px 2px;border-radius:8px;background:#FFF3F8;color:#b06a89;font-weight:600}
+.stageTrack div.on{background:var(--pink);color:#7d3a55}
+.stageTrack div.past{background:#EAF7DF;color:#4a9e14}
+.notice{border-radius:12px;padding:10px 13px;font-size:12.5px;margin:10px 0;background:#EAF3FF;border-left:3px solid var(--blue);color:#3f6fa8}
+.notice.warn{background:#FFF4E8;border-color:var(--orange);color:#a8641f}
+.notice.ok{background:#EEF9E4;border-color:var(--green);color:#4a9e14}
+
+/* 计划任务卡 */
+.daybar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.daybar input[type=date]{width:auto;padding:6px 9px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:12px}
+.planHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(100deg,#FFF3F8,#fff);border:1px solid #FFE0EC;border-radius:14px;padding:11px 14px;margin-bottom:10px}
+.planHead .ttl{font-weight:800;color:#5d2f44;font-size:14px}
+.planHead .mini{margin-left:auto;font-size:12px;color:#a35a76;font-weight:700}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:13px;margin-bottom:7px;background:#fff;transition:.15s}
+.task:hover{border-color:var(--pink)}
+.task.done{background:#F1FAE9;border-color:#CDE9B6}
+.task.skip{background:#FFF8F1;border-color:#FFD9B5;opacity:.82}
+.task.carry{background:#F3F8FF;border-color:#CFE4FF}
+.chk{width:24px;height:24px;flex:none;border-radius:8px;border:2px solid var(--pink);background:#fff;color:var(--pink);font-size:14px;font-weight:800;line-height:1;display:grid;place-items:center;transition:.15s}
+.chk.on{background:var(--green);border-color:var(--green);color:#fff}
+.task .tb{flex:1;min-width:0}
+.task .hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.task .nm{font-weight:800;font-size:13px;color:#5d2f44}
+.task .mins{font-size:11px;color:#b4507b;background:var(--pinkL);padding:1px 7px;border-radius:8px;font-weight:700}
+.task .src{font-size:10.5px;color:var(--mut)}
+.task .ops{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:none}
+.task .ops button{font-size:10.5px;color:#a35a76;padding:2px 6px;border-radius:7px;border:1px solid var(--line);background:#fff}
+.task .ops button:hover{border-color:var(--pink)}
+.task details{margin-top:4px}
+.task summary{font-size:11px;color:#a35a76;cursor:pointer;list-style:none}
+.task summary::-webkit-details-marker{display:none}
+.task summary:before{content:"▸ ";color:#c98bad}
+.task details[open] summary:before{content:"▾ "}
+.task .body{font-size:11.5px;color:#5f555b;margin-top:5px;line-height:1.6}
+.task .body ul{margin:5px 0 0 16px}
+.task .body li{margin:2px 0}
+.taskAct{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px;padding:9px 12px;background:#FFF8FB;border-radius:12px;border:1px dashed var(--line)}
+
+/* 表格 / 手风琴 */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 9px;text-align:center}
+.tbl th{background:var(--pinkL);color:#a34a75;font-weight:700}
+.tbl td:first-child{background:#FFF8FB;color:#a35a76;font-weight:700;white-space:nowrap}
+.tbl tr:hover td{background:#FFF5F9}
+.accordion{border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;background:#fff}
+.accHead{padding:12px 15px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;color:#5d2f44;background:linear-gradient(90deg,#FFF7FA,#fff)}
+.accHead:hover{background:var(--pinkXL)}
+.accHead .ar{margin-left:auto;color:#c98bad;transition:.2s}
+.accBody{padding:0 15px 15px;display:none}
+.acc.open .accBody{display:block}
+.acc.open .ar{transform:rotate(90deg)}
+.formRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.formRow label{font-size:12px;color:#a35a76;font-weight:700}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;outline:none;font-size:12.5px}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--pink)}
+input[type=number]{border:1px solid var(--line);border-radius:9px;padding:6px 8px;width:72px;background:#fff;outline:none;font-size:12.5px}
+.formRow select{width:auto;min-width:120px;padding:6px 8px}
+textarea{resize:vertical;min-height:62px}
+
+/* 专项舱 tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:7px 12px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;color:#a35a76}
+.tab.on{background:var(--pink);border-color:var(--pink);color:#7d3a55}
+.strat{background:#FFF8FB;border-left:3px solid var(--pink);border-radius:10px;padding:11px 13px;font-size:12.5px;color:#5f555b;margin-bottom:10px}
+.cklist{display:grid;gap:6px;margin-top:8px}
+.ckline{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.ckline.on{background:#F1FAE9;border-color:#BEE6A0;color:#4a9e14;font-weight:700}
+.ckline .bx{width:17px;height:17px;border-radius:5px;border:2px solid var(--pink);display:grid;place-items:center;font-size:11px;color:#fff;flex:none}
+.ckline.on .bx{background:var(--green);border-color:var(--green)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{padding:4px 10px;border-radius:18px;background:#fff;border:1px solid var(--line);font-size:11.5px;font-weight:600;color:#a35a76;cursor:pointer}
+.chip:hover{border-color:var(--pink);background:var(--pinkXL)}
+
+/* 步骤条 */
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.step{padding:3px 9px;border-radius:8px;font-size:10.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:#a9a0a5}
+.step.on{background:#EAF7DF;border-color:#BEE6A0;color:#4a9e14}
+.step.dis{opacity:.45;cursor:not-allowed}
+.rec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.rec .rhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#5d2f44}
+.rec .rhd .ok{margin-left:auto;font-size:11px;color:#4a9e14;background:#EAF7DF;padding:2px 8px;border-radius:8px}
+
+/* 诊断 / 排行 */
+.diagRow{display:flex;align-items:center;gap:9px;margin:8px 0;font-size:12px}
+.diagRow .lb{width:76px;flex:none;font-weight:700;color:#5d2f44}
+.diagRow .tr{flex:1;height:15px;background:#FFF0F5;border-radius:9px;overflow:hidden}
+.diagRow .tr i{display:block;height:100%;border-radius:9px}
+.diagRow .vl{width:78px;text-align:right;font-weight:700;color:#b4507b}
+.spark{width:100%;height:130px;border-radius:12px;background:#FFF8FB;border:1px solid var(--line)}
+.advice{border-left:3px solid var(--orange);background:#FFF8F0;border-radius:10px;padding:10px 12px;font-size:12.5px;margin:7px 0;color:#8a5a2b}
+.advice b{color:#b8641a}
+.hot{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px}
+.hot .lb{width:150px;flex:none;color:#5d2f44;font-weight:600}
+.hot .tr{flex:1;height:14px;background:#FFF0F5;border-radius:8px;overflow:hidden}
+.hot .tr i{display:block;height:100%;background:linear-gradient(90deg,#FFBFD4,#F86C6B);border-radius:8px}
+.hot .n{width:28px;text-align:right;font-weight:800;color:#d0447a}
+
+/* 模态 */
+.modalWrap{display:none;position:fixed;inset:0;background:rgba(90,40,60,.38);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modalWrap.show{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:720px;width:100%;max-height:88vh;overflow:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(90,40,60,.28)}
+.modal h3{color:#5d2f44;margin-bottom:10px;font-size:17px}
+.modal .mhd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.modal .mhd button{margin-left:auto;font-size:20px;color:#b06a89}
+
+/* 发音（法语 TTS，增量新增，不影响其他模块） */
+.fr-play{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border:1px solid #CFE4FF;border-radius:8px;background:#F3F8FF;color:#2b7bdc;font-size:11px;font-weight:700;cursor:pointer;margin:2px 4px 2px 0}
+.fr-play:hover{border-color:var(--blue);background:#E9F3FF}
+.fr-play[disabled],.fr-play.disabled{opacity:.45;cursor:not-allowed;border-color:#e3e3e3;background:#f5f5f5;color:#999}
+.voicePanel{background:linear-gradient(120deg,#F3F8FF,#fff);border:1px solid #DCE9FF;border-radius:14px;padding:13px 15px;margin-bottom:12px}
+.voicePanel h3{font-size:14px;margin-bottom:8px}
+.voiceRow{display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid var(--line);border-radius:9px;margin:4px 0;font-size:12px;background:#fff;cursor:pointer}
+.voiceRow:hover{border-color:var(--blue)}
+.voiceRow.on{background:#EAF3FF;border-color:#9CC7FF}
+.voiceRow .nm{flex:1;font-weight:700;color:#3f6fa8}
+.voiceRow .lg{font-family:monospace;font-size:11px;color:#2b7bdc}
+.sentBox{border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin:7px 0;background:#FFF8FB}
+.sentBox .st{font-size:12.5px;color:#4a4045;line-height:1.6}
+.sentBox .ops{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.dictCtrl{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:9px 0;padding:9px 11px;border-radius:12px;background:#FFF4E9;border:1px solid #FFE0C2}
+.dictState{font-size:12px;font-weight:700;color:#b8641a;margin-left:auto}
+.cd{font-family:monospace;font-size:12px;color:#d0447a;font-weight:800}
+
+/* 底部导航 */
+.bottomNav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:70;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(230,140,175,.12)}
+.bottomNav .in{display:flex;justify-content:space-around;padding:6px 3px calc(6px + env(safe-area-inset-bottom))}
+.bottomNav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#a35a76;font-weight:600;padding:3px}
+.bottomNav button.on{color:#d0447a}
+.bottomNav button span.ic{font-size:17px}
+.mask{display:none;position:fixed;inset:0;background:rgba(90,40,60,.3);z-index:55}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);background:#5d2f44;color:#fff;padding:10px 20px;border-radius:12px;font-size:13px;z-index:200;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;color:var(--mut);padding:26px;font-size:13px}
+.tiny{font-size:11px;color:var(--mut)}
+.sep{height:1px;background:var(--line);margin:12px 0}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mb8{margin-bottom:8px}
+
+@media(max-width:1080px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){
+  .sidebar{transform:translateX(-100%);transition:.25s;width:250px}
+  .sidebar.open{transform:none}
+  .mask.show{display:block}
+  .main{margin-left:0;padding:0 12px 84px}
+  .menuBtn{display:block}
+  .bottomNav{display:block}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .topbar h2{font-size:16px}.topbar .sub{display:none}
+  .hero{padding:16px;gap:14px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .card{padding:15px 14px}
+  .task{padding:7px 9px;margin-bottom:5px}
+  .task .body{font-size:11px}
+  .cd-chip{font-size:11px;padding:4px 10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><div class="mark">🎯</div><div><h1>专八真题备考工作台</h1><small>每日计划 · 执行驱动至 2027.3.20</small></div></div>
+    <div class="navgrp">执行主线</div>
+    <button class="navitem on" data-go="dash"><span class="ic">🚀</span>备考驾驶舱</button>
+    <button class="navitem" data-go="plan"><span class="ic">📅</span>每日专项计划</button>
+    <button class="navitem" data-go="labs"><span class="ic">🧪</span>七题型专项舱</button>
+    <button class="navitem" data-go="papers"><span class="ic">📚</span>真题精刷台</button>
+    <div class="navgrp">诊断复盘</div>
+    <button class="navitem" data-go="mock"><span class="ic">📝</span>模考与诊断</button>
+    <button class="navitem" data-go="wrong"><span class="ic">🔍</span>错因复盘库</button>
+    <button class="navitem" data-go="weekly"><span class="ic">📊</span>每周数据报告</button>
+    <button class="navitem" data-go="journal"><span class="ic">📓</span>学习日志</button>
+    <div class="navgrp">系统</div>
+    <button class="navitem" data-go="settings"><span class="ic">⚙️</span>策略与数据设置</button>
+    <div class="sidefoot">七题型满分构成：听写10 / 听力10 / 词汇语法20 / 法译汉12.5 / 汉译法12.5 / 阅读20 / 写作15<br>数据仅保存在本机浏览器</div>
+  </aside>
+  <div class="mask" id="mask"></div>
+  <div class="main">
+    <div class="topbar">
+      <button class="menuBtn" id="menuBtn">☰</button>
+      <h2 id="pageTitle">备考驾驶舱</h2><span class="sub" id="pageSub"></span>
+      <div class="spacer"></div>
+      <div class="cd-chip" id="cdChip">⏳</div>
+      <button class="btn" onclick="go('settings')">💾 备份</button>
+    </div>
+    <div id="content"></div>
+  </div>
+</div>
+<nav class="bottomNav"><div class="in">
+  <button data-go="plan"><span class="ic">📅</span>今日计划</button>
+  <button data-go="labs"><span class="ic">🧪</span>专项舱</button>
+  <button data-go="mock"><span class="ic">📝</span>模考</button>
+  <button data-go="weekly"><span class="ic">📊</span>周报</button>
+  <button data-go="settings"><span class="ic">⚙️</span>设置</button>
+</div></nav>
+<div class="modalWrap" id="modalWrap"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   第一部分：常量与纯逻辑（可在 Node 中独立测试）
+   ============================================================ */
+const TARGET_DATE = "2027-03-20";
+const DATA_VERSION = 1;
+
+const TYPES = [
+  {key:"dict",  name:"听写",     icon:"✍️", max:10,   short:"听写"},
+  {key:"listen",name:"听力",     icon:"🎧", max:10,   short:"听力"},
+  {key:"vocab", name:"词汇语法", icon:"🔤", max:20,   short:"词汇语法"},
+  {key:"frzh",  name:"法译汉",   icon:"🇫🇷", max:12.5, short:"法译汉"},
+  {key:"zhfr",  name:"汉译法",   icon:"🇨🇳", max:12.5, short:"汉译法"},
+  {key:"read",  name:"阅读理解", icon:"📖", max:20,   short:"阅读"},
+  {key:"write", name:"写作",     icon:"✒️", max:15,   short:"写作"}
+];
+const TKEY = TYPES.map(t=>t.key);
+
+const REASONS = {
+  dict:  ["性数配合错误","动词变位错误","连诵未识别","拼写错误"],
+  listen:["关键词漏听","连读弱读未识别","信息定位错误","笔记要点遗漏"],
+  vocab: ["近义辨析错误","固定搭配不熟","介词错误"],
+  frzh:  ["语义偏差","语法错误","表达不地道","漏译"],
+  zhfr:  ["语义偏差","语法错误","表达不地道","漏译"],
+  read:  ["偷换概念","过度推断","justification 引用不当"],
+  write: ["论点不清","逻辑跳跃","语法错误","词汇贫乏"]
+};
+
+const STAGE_DEF = [
+  {key:"foundation",name:"基础构建期",from:0,   to:.30,
+   weights:{dict:.20,listen:.18,vocab:.22,frzh:.12,zhfr:.10,read:.12,write:.06},
+   desc:"夯实词法句法底盘，听写与词汇语法占比最高，建立题型操作规范。"},
+  {key:"intensive", name:"专项强化期",from:.30, to:.60,
+   weights:{dict:.15,listen:.15,vocab:.18,frzh:.15,zhfr:.13,read:.15,write:.09},
+   desc:"七题型专项逐个击破，翻译与阅读比重上升，写作开始框架化训练。"},
+  {key:"papers",    name:"真题精刷期",from:.60, to:.85,
+   weights:{dict:.12,listen:.13,vocab:.18,frzh:.16,zhfr:.15,read:.16,write:.10},
+   desc:"以真题套卷为驱动，做—对—析—提炼四步闭环，按年套精刷。"},
+  {key:"sprint",    name:"冲刺模考期",from:.85, to:1,
+   weights:{dict:.10,listen:.12,vocab:.14,frzh:.16,zhfr:.16,read:.14,write:.18},
+   desc:"全真 3 小时模考 + 写作与翻译冲刺，按诊断报告倾斜时间。"}
+];
+
+const TOPICS = ["环境保护与可持续发展","人工智能与就业","高等教育改革","社交媒体与隐私",
+  "全球化与文化认同","城市交通与住房","公共健康与生活方式","性别平等","文化遗产保护","数字鸿沟"];
+
+const CONNECTORS = ["d'abord","ensuite","en outre","de plus","toutefois","cependant",
+  "par conséquent","ainsi","en revanche","néanmoins","en somme","pour conclure"];
+
+const FOCUS = {
+  dict:["名词性数配合","动词变位与时态","连诵连读识别","拼写与听辨"],
+  listen:["数字与时间信息","场景与地点判断","说话人态度","主旨与细节定位"],
+  vocab:["近义辨析","固定搭配","介词搭配","逻辑连词"],
+  frzh:["长句切分","代词指代还原","时态体貌转换","生僻词上下文猜义"],
+  zhfr:["冠词与性数","动词时态配合","介词与代词","换一种说法绕词"],
+  read:["题干关键词定位","识别偷换概念","区分事实与观点","justification 原文引用规范"]
+};
+
+/* ---------- 日期工具 ---------- */
+function dstr(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),n=String(d.getDate()).padStart(2,"0");return y+"-"+m+"-"+n}
+function parseD(s){const a=String(s).split("-").map(Number);return new Date(a[0],a[1]-1,a[2])}
+function dayDiff(a,b){return Math.round((parseD(b)-parseD(a))/86400000)}
+function addDays(s,n){const d=parseD(s);d.setDate(d.getDate()+n);return dstr(d)}
+function todayStr(){return dstr(new Date())}
+function weekMonday(s){const d=parseD(s),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return dstr(d)}
+function fmtMD(s){const a=String(s).split("-");return a[1]+"/"+a[2]}
+
+/* ---------- 阶段与配比 ---------- */
+function stageInfo(date,start){
+  const total=Math.max(1,dayDiff(start,TARGET_DATE));
+  const idx=dayDiff(start,date);
+  const r=idx/total;
+  let st;
+  if(r<0) st=STAGE_DEF[0];
+  else if(r>=1) st=STAGE_DEF[3];
+  else st=STAGE_DEF.find(x=>r>=x.from&&r<x.to)||STAGE_DEF[3];
+  return {key:st.key,name:st.name,desc:st.desc,weights:st.weights,totalDays:total,index:idx,
+          remaining:Math.max(0,dayDiff(date,TARGET_DATE))};
+}
+function stageDates(start){
+  const total=Math.max(1,dayDiff(start,TARGET_DATE));
+  return STAGE_DEF.map((s,i)=>({key:s.key,name:s.name,desc:s.desc,weights:s.weights,
+    from:i===0?start:addDays(start,Math.round(total*s.from)),
+    to:i===STAGE_DEF.length-1?TARGET_DATE:addDays(start,Math.round(total*s.to)-1)}));
+}
+function allocate(total,weights){
+  const raw=TKEY.map(k=>total*(weights[k]||0));
+  const mins=raw.map(v=>Math.floor(v));
+  let diff=total-mins.reduce((a,b)=>a+b,0);
+  const order=raw.map((v,i)=>({i,f:v-Math.floor(v)})).sort((a,b)=>b.f-a.f);
+  for(let j=0;j<diff;j++) mins[order[j%order.length].i]++;
+  const out={};TKEY.forEach((k,i)=>out[k]=mins[i]);return out;
+}
+
+/* ---------- 七题型任务生成（带专八操作要点） ---------- */
+function taskFor(key,stageKey,idx){
+  const f=(arr)=>arr[((idx%arr.length)+arr.length)%arr.length];
+  const focus={dict:f(FOCUS.dict),listen:f(FOCUS.listen),vocab:f(FOCUS.vocab),
+               frzh:f(FOCUS.frzh),zhfr:f(FOCUS.zhfr),read:f(FOCUS.read)};
+  const topic=TOPICS[((idx%TOPICS.length)+TOPICS.length)%TOPICS.length];
+  const base={
+    dict:{title:"填空式听写 · 20空限时训练",
+      detail:"150词左右短文，20个填空（每空0.5分），录音播2遍；听写前2分钟扫视全文预判词性，第1遍填确定项，第2遍补空，最后2分钟检查。今日聚焦点："+focus.dict+"。",
+      checks:["2分钟读题：逐空标注预判词性 n./v./adj.","核对名词性数与冠词配合（un/une/-s）","核对动词变位与时态配合","留意连诵连读处（如 un~ami、il~a）并复听","2分钟检查：20空写满、无空项"]},
+    listen:{title:"Section A 情景对话 + Section B 短文听力",
+      detail:"放音前3分钟看题，划出题干关键词（who/when/where/why）并预测答案词性；Section A 为情景对话短题，Section B 为短文理解题。今日聚焦点："+focus.listen+"。",
+      checks:["放音前3分钟看题并划关键词","第1遍抓大意，第2遍定位细节","记录数字、地点、态度词","核对选项与原文字面是否一致"]},
+    vocab:{title:"同义替换 + 完形填空混合练习",
+      detail:"10–15 道同义替换 + 完形填空混合练习；近义辨析要比较语义轻重与语域，固定搭配要连同介词一起记忆。今日聚焦点："+focus.vocab+"。",
+      checks:["同义替换：确认词性与搭配对象一致","近义辨析：写出语义/语域差别再选","完形填空：先看上下文逻辑再填空","把错项介词与搭配抄进积累本"]},
+    frzh:{title:"法语短文 → 中文笔译（约10句）",
+      detail:"1段约10句法语短文：先全文浏览抓时态与逻辑，再逐句翻译；表意准确完整，避免法语式中文（不与法语结构硬贴）。今日策略："+focus.frzh+"。",
+      checks:["先全文浏览：标出主谓与时态","长句先切分再翻译，保持中文语序","生僻词按上下文猜义，不卡住","回译检查：避免法语式中文"]},
+    zhfr:{title:"中文短文 → 法语笔译（约10句）",
+      detail:"1段约10句中文短文：评分按“语义单位 + 语法点”扣分（每错扣0.5分，相同错误只计一次）——先求准确、再求流畅；遇不会的词用“换一种说法”绕开。今日策略："+focus.zhfr+"。",
+      checks:["先求准确：逐句核对语义单位无遗漏","语法正确优先于文采：检查性数/冠词/变位","不会的词用 paraphrase 绕开，不硬造","自查：相同错误只算一次，务求零重复"]},
+    read:{title:"专八阅读 + Vrai/Faux & justification",
+      detail:"1篇专八风格文章 + Vrai/Faux 判断题；先看题干划关键词（尤其 toujours/jamais/seulement 等绝对词），带着问题扫读；每题必须引用原文句子作 justification 并标明段落号。今日聚焦点："+focus.read+"。",
+      checks:["先看题干划关键词（含绝对词）","带着问题扫读，定位到段落","判断正误后抄录原文句子作 justification","警惕偷换概念与过度推断"]},
+    write:{title:"议论文微任务 · 提纲先行",
+      detail:"遵循“提纲先行 + 逻辑连接词 + 2–3个论点 + 结论”框架；专八议论文规格 150–200 词，根据给定材料自拟题目陈述观点。今日主题：「"+topic+"」。",
+      checks:["先列提纲：标题 + 2–3 分论点 + 结论句","使用逻辑连接词衔接段落","控制在 150–200 词","结尾回扣观点，不新增论点"]}
+  };
+  const t=base[key];
+  if(key==="write"){
+    if(stageKey==="intensive"){
+      t.title="写作 · 段落展开 + 连接词替换";
+      t.detail="围绕「"+topic+"」写一段正文（主题句+论据+小结约120词），并把至少5处简单连接词替换为高级逻辑连接词。遵循提纲先行 + 逻辑连接词 + 2–3个论点 + 结论框架，专八议论文规格 150–200 词。";
+      t.checks=["主题句明确，指向分论点","至少5处逻辑连接词替换","论据具体，不空泛","小结句回扣本段论点"];
+    }else if(stageKey==="papers"){
+      t.title="真题写作 · 完整150–200词议论文";
+      t.detail="按真题给定材料自拟题目，完整写一篇 150–200 词议论文：提纲先行，2–3 个论点，逻辑连接词衔接，结论收束。今日主题：「"+topic+"」。";
+      t.checks=["3分钟列提纲再动笔","2–3个论点，每段一个中心","逻辑连接词自然衔接","150–200词，限时45分钟"];
+    }else if(stageKey==="sprint"){
+      t.title="冲刺写作 · 全真限时模考";
+      t.detail="全真写作模考：根据材料自拟题目，按提纲先行 + 逻辑连接词 + 2–3个论点 + 结论框架写 150–200 词，严格限时 45 分钟；写完后按语法/性数/拼写逐行自检。今日主题：「"+topic+"」。";
+      t.checks=["严格限时45分钟","150–200词达标","提纲+论点+结论结构完整","写后逐行自检语法与拼写"];
+    }
+  }
+  if(key==="dict"&&stageKey==="papers"){
+    t.title="真题听写 · 20空精刷";
+    t.detail="选一套真题听写：150词左右、20空、每空0.5分，录音2遍，2分钟读题+2分钟检查；逐空标注错因（性数/变位/连诵/拼写）。今日聚焦："+focus.dict+"。";
+  }
+  if(key==="dict"&&stageKey==="sprint"){
+    t.title="听写全真计时 · 得分率统计";
+    t.detail="严格按 2分钟读题→录音2遍→2分钟检查 完成一套20空听写，统计得分率（每空0.5分）。今日聚焦："+focus.dict+"。";
+  }
+  return t;
+}
+function generatePlan(date,start,totalMin){
+  const st=stageInfo(date,start);
+  const minutes=allocate(totalMin,st.weights);
+  const idx=dayDiff(start,date);
+  const tasks=TYPES.map(t=>{const x=taskFor(t.key,st.key,idx);return {key:t.key,name:t.name,icon:t.icon,min:minutes[t.key],title:x.title,detail:x.detail,checks:x.checks}});
+  return {date:date,stage:st,minutes:minutes,tasks:tasks};
+}
+
+function adviceFor(key){
+  const M={
+    dict:{t:"听写：下周每日倾斜 15 分钟，补性数/变位",a:["每天加练 1 篇 20 空填空听写，严格 2 分钟读题 + 2 遍录音 + 2 分钟检查","逐空标注错因（性数配合 / 动词变位 / 连诵 / 拼写），只重错空","把连诵连读处做成听辨清单，反复复听 3 遍"]},
+    listen:{t:"听力：下周每日倾斜 15 分钟，强化放音前看题节奏",a:["每次练习强制放音前 3 分钟看题并划关键词","Section A 抓场景与态度，Section B 记数字与主旨","错题回听时对着原文标出连读弱读处"]},
+    vocab:{t:"词汇语法：下周每日倾斜 15 分钟，近义辨析 + 固定搭配双线",a:["每天 15 道同义替换 + 完形混合，错题写语义/语域差别","把固定搭配连同介词一起抄写并造句","周内复盘介词错误高频项"]},
+    frzh:{t:"法译汉：下周每日倾斜 15 分钟，先全文浏览再逐句",a:["每天 1 段 10 句法译汉，限时并回译检查","长句先切分主干再译，避免法语式中文","整理生僻词上下文猜义案例"]},
+    zhfr:{t:"汉译法：下周每日倾斜 15 分钟，语法正确优先于文采",a:["每天 1 段 10 句汉译法，按语义单位逐句自查","冠词/性数/变位三查，相同错误不重复扣","训练“换一种说法”绕词，不硬造生僻表达"]},
+    read:{t:"阅读：下周每日倾斜 15 分钟，规范 Vrai/Faux + justification",a:["每天 1 篇带 5 道 Vrai/Faux，先看题干划绝对词","每道题必须抄录原文句子并标段落号","归类偷换概念 / 过度推断两类错题"]},
+    write:{t:"写作：下周每日倾斜 15 分钟，提纲 + 连接词 + 论点 + 结论",a:["每天 1 个微任务：提纲 / 段落展开 / 连接词替换轮换","周末限时 45 分钟写 150–200 词完整议论文","建立 10 大常考主题素材库并各储备 3 个论点"]}
+  };
+  return M[key];
+}
+function diagnose(mock){
+  const rates=TYPES.map(t=>{const s=Number(mock.scores[t.key]||0);return {key:t.key,name:t.name,score:s,max:t.max,rate:t.max?s/t.max:0}});
+  const weak=[...rates].sort((a,b)=>a.rate-b.rate).slice(0,2);
+  return {rates,weak,advice:weak.map(w=>adviceFor(w.key))};
+}
+
+/* ============================================================
+   第二部分：状态与持久化
+   ============================================================ */
+const KEY="tfs8_execution_v1";
+const DEFAULT={
+  version:DATA_VERSION,startDate:"",dailyMinutes:120,
+  plan:{}, carry:{}, papers:{}, mocks:[], errors:[], journal:{}, labChecks:{}, drillNotes:{}
+};
+let S=load();
+function load(){
+  try{const x=JSON.parse(localStorage.getItem(KEY));return Object.assign(JSON.parse(JSON.stringify(DEFAULT)),x||{})}catch(e){return JSON.parse(JSON.stringify(DEFAULT))}
+}
+function save(){S.version=DATA_VERSION;localStorage.setItem(KEY,JSON.stringify(S))}
+function ensureStart(){if(!S.startDate){S.startDate=todayStr();save()}}
+function allPapers(){let a=[];TYPES.forEach(t=>(S.papers[t.key]||[]).forEach(p=>a.push(Object.assign({type:t.key},p))));return a}
+
+/* ============================================================
+   第三部分：工具与路由
+   ============================================================ */
+let content=null,CUR="dash",VIEW_DATE="",WEEK_DATE="",LAB_TAB="dict",EF={type:"all",reason:"all"};
+const TITLES={dash:"备考驾驶舱",plan:"每日专项计划",labs:"七题型专项训练舱",papers:"真题精刷记录台",
+  mock:"模考与诊断报告",wrong:"错因复盘库",weekly:"每周数据报告",journal:"学习日志与状态追踪",settings:"阶段策略与数据管理"};
+const SUBS={dash:"今天做什么 · 一眼可见",plan:"动态计算至 2027-03-20 · 七题型全覆盖",
+  labs:"题型特有策略与操作清单",papers:"做 → 对 → 析 → 提炼 四步闭环",mock:"3小时全真模考 · 下一周倾斜建议",
+  wrong:"结构化错因 · 高频排行",weekly:"数据驱动 · 强项与待加练",journal:"三天联动 · 明日优先事项自动提醒",settings:"配比调整 · JSON 备份恢复"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),1900)}
+function go(m){
+  CUR=m;
+  document.querySelectorAll("[data-go]").forEach(b=>b.classList.toggle("on",b.dataset.go===m));
+  document.getElementById("pageTitle").textContent=TITLES[m];
+  document.getElementById("pageSub").textContent=SUBS[m]||"";
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("mask").classList.remove("show");
+  render();window.scrollTo(0,0);
+}
+function render(){
+  document.getElementById("cdChip").textContent="⏳ 距考试 "+Math.max(0,dayDiff(todayStr(),TARGET_DATE))+" 天";
+  const f={dash:renderDash,plan:renderPlan,labs:renderLabs,papers:renderPapers,mock:renderMock,
+    wrong:renderWrong,weekly:renderWeekly,journal:renderJournal,settings:renderSettings}[CUR];
+  content.innerHTML=f();
+  if(CUR==="wrong")refreshReasonSelects();
+}
+function showModal(html){document.getElementById("modal").innerHTML=html;document.getElementById("modalWrap").classList.add("show")}
+function closeModal(){document.getElementById("modalWrap").classList.remove("show")}
+
+/* 进度统计 */
+function recOf(date){return S.plan[date]||{done:{},skipped:{}}}
+function doneCount(date){const p=generatePlan(date,S.startDate,S.dailyMinutes),r=recOf(date);return p.tasks.filter(t=>r.done[t.key]).length}
+function weekCompletion(ws){
+  const today=todayStr();let done=0,plan=0,days=0;
+  for(let i=0;i<7;i++){
+    const d=addDays(ws,i);
+    if(d>today||d<S.startDate)continue;
+    const p=generatePlan(d,S.startDate,S.dailyMinutes),r=recOf(d);
+    days++;
+    p.tasks.forEach(t=>{if(r.skipped[t.key])return;plan++;if(r.done[t.key])done++});
+  }
+  return {done,plan,rate:plan?done/plan:0,days};
+}
+function streak(){
+  let n=0,d=todayStr();
+  for(let i=0;i<400;i++){
+    if(doneCount(d)>0){n++;d=addDays(d,-1)}else{if(i===0){d=addDays(d,-1);continue}break}
+  }
+  return n;
+}
+function ring(pct,label,sub){
+  const R=48,C=2*Math.PI*R,off=C*(1-pct/100);
+  return '<div class="ring"><svg width="118" height="118" viewBox="0 0 118 118">'+
+    '<circle cx="59" cy="59" r="'+R+'" fill="none" stroke="#FBE4ED" stroke-width="10"/>'+
+    '<circle cx="59" cy="59" r="'+R+'" fill="none" stroke="#FF9FC0" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+off+'"/>'+
+    '</svg><div class="txt"><b>'+label+'</b><span>'+sub+'</span></div></div>';
+}
+
+/* ============================================================
+   模块1：备考倒计时与阶段驾驶舱
+   ============================================================ */
+function renderDash(){
+  const today=todayStr(),st=stageInfo(today,S.startDate);
+  const plan=generatePlan(today,S.startDate,S.dailyMinutes),r=recOf(today);
+  const done=plan.tasks.filter(t=>r.done[t.key]).length;
+  const pct=Math.round(done/7*100);
+  const wc=weekCompletion(weekMonday(today));
+  const prevJ=S.journal[addDays(today,-1)];
+  const stages=stageDates(S.startDate);
+  let sh="";stages.forEach(x=>{const cls=x.key===st.key?"on":(x.key<st.key?"past":"");sh+='<div class="'+cls+'">'+x.name+"</div>"});
+  let list="";
+  plan.tasks.forEach(t=>{
+    const isDone=!!r.done[t.key],isSkip=!!r.skipped[t.key];
+    list+='<div class="task '+(isDone?"done":"")+" "+(isSkip?"skip":"")+'">'+
+      '<button class="chk '+(isDone?"on":"")+'" onclick="toggleTask(\''+today+'\',\''+t.key+'\')" title="勾选完成">'+(isDone?"✓":"")+'</button>'+
+      '<div class="tb"><div class="hd"><span>'+t.icon+'</span><span class="nm">'+t.name+'</span>'+
+      '<span class="mins">'+t.min+' 分钟</span><span class="src">'+esc(t.title)+'</span></div>'+
+      '<details><summary>专八操作要点</summary><div class="body">'+esc(t.detail)+
+      '<ul>'+t.checks.map(c=>"<li>"+esc(c)+"</li>").join("")+'</ul></div></details></div>'+
+      '<div class="ops"><button onclick="toggleTask(\''+today+'\',\''+t.key+'\')">'+(isDone?"撤销":"完成")+'</button>'+
+      '<button onclick="go(\'plan\')">详情</button></div></div>';
+  });
+  return '<div class="grid">'+
+    '<div class="hero">'+ring(pct,done+"/7","今日题型")+
+      '<div class="heroInfo"><h3>🎯 距 2027年3月20日 考试还有 <span style="color:#d0447a">'+st.remaining+'</span> 天</h3>'+
+      '<div class="big">当前阶段：'+st.name+' · 今日总时长 '+S.dailyMinutes+' 分钟</div>'+
+      '<div class="muted">'+esc(st.desc)+'</div>'+
+      '<div class="bar"><i style="width:'+Math.min(100,Math.round((st.index+1)/st.totalDays*100))+'%"></i></div>'+
+      '<div class="stageTrack">'+sh+'</div></div></div>'+
+    '<div class="g4">'+
+      stat("本周完成率",Math.round(wc.rate*100)+"%","已完成 "+wc.done+"/"+wc.plan+" 项")+
+      stat("连续执行",streak()+" 天","当日至少完成1项")+
+      stat("今日进度",done+"/7","预计 "+S.dailyMinutes+" 分钟")+
+      stat("真题套数",allPapers().length,"含各题型记录")+
+    '</div>'+
+    (prevJ&&prevJ.tomorrow?'<div class="notice warn">📌 昨日日志中的「明日优先事项」：'+esc(prevJ.tomorrow)+'</div>':"")+
+    '<div class="card"><h3><span class="dot"></span>今日七题型任务清单 <span class="tag blue">'+fmtMD(today)+'</span>'+
+      '<button class="btn sm" style="margin-left:auto" onclick="go(\'plan\')">进入每日计划 →</button></h3>'+list+'</div>'+
+    '<div class="card"><h3><span class="dot"></span>阶段说明</h3><div class="notice">'+esc(STAGE_DEF.find(x=>x.key===st.key).desc)+
+      '</div><div class="muted">各阶段七题型配比不同，可在「设置」中调整当前阶段每日总时长（90/120/150 分钟），系统按配比重新分配。</div></div>'+
+    '</div>';
+}
+function stat(b,s,t){return '<div class="stat"><b>'+b+'</b><span>'+s+" · "+t+'</span></div>'}
+
+/* ============================================================
+   模块2：每日专项计划（核心）
+   ============================================================ */
+function renderPlan(){
+  if(!VIEW_DATE)VIEW_DATE=todayStr();
+  const today=todayStr(),plan=generatePlan(VIEW_DATE,S.startDate,S.dailyMinutes);
+  const r=recOf(VIEW_DATE),carry=S.carry[VIEW_DATE]||[];
+  const st=plan.stage;
+  const done=plan.tasks.filter(t=>r.done[t.key]).length;
+  const prevJ=S.journal[addDays(VIEW_DATE,-1)];
+  let rows="";
+  plan.tasks.forEach(t=>{
+    const isDone=!!r.done[t.key],isSkip=!!r.skipped[t.key];
+    const carried=carry.some(c=>c.key===t.key);
+    rows+=taskRow(VIEW_DATE,t,isDone,isSkip,carried?"顺延/补做入今日":"");
+  });
+  carry.forEach((c,i)=>{
+    if(TKEY.indexOf(c.key)<0)return;
+    const src=plan.tasks.find(x=>x.key===c.key);if(!src)return;
+    const cc=Object.assign({},src,{min:0});
+    rows+='<div class="task carry"><button class="chk '+(r.done[c.key]?"on":"")+'" onclick="toggleTask(\''+VIEW_DATE+'\',\''+c.key+'\')">'+(r.done[c.key]?"✓":"")+'</button>'+
+      '<div class="tb"><div class="hd"><span class="tag blue">'+esc(c.reason||"顺延")+'</span><span class="nm">'+src.icon+" "+src.name+'</span>'+
+      '<span class="src">来自 '+fmtMD(c.from||VIEW_DATE)+' · 补做清单</span></div>'+
+      '<details><summary>操作要点</summary><div class="body">'+esc(src.detail)+'</div></details></div>'+
+      '<div class="ops"><button onclick="toggleTask(\''+VIEW_DATE+'\',\''+c.key+'\')">'+(r.done[c.key]?"撤销":"完成")+'</button>'+
+      '<button onclick="removeCarry('+i+')">移除</button></div></div>';
+  });
+  return '<div class="grid">'+
+    '<div class="daybar"><button class="btn sm" onclick="goDate(addDays(VIEW_DATE,-1))">← 前一天</button>'+
+      '<input type="date" value="'+VIEW_DATE+'" onchange="goDate(this.value)">'+
+      '<button class="btn sm" onclick="goDate(addDays(VIEW_DATE,1))">后一天 →</button>'+
+      '<button class="btn sm pri" onclick="goDate(todayStr())">回到今天</button>'+
+      '<span class="muted">剩余 '+Math.max(0,dayDiff(VIEW_DATE,TARGET_DATE))+' 天 · 阶段自动判定</span></div>'+
+    (prevJ&&prevJ.tomorrow?'<div class="notice warn">📌 昨日「明日优先事项」提醒：'+esc(prevJ.tomorrow)+'</div>':"")+
+    '<div class="planHead"><span class="ttl">'+fmtMD(VIEW_DATE)+' 七题型计划卡</span>'+
+      '<span class="tag '+(st.key==="sprint"?"orange":"")+'">'+st.name+'</span>'+
+      '<span class="mini">'+done+'/7 完成 · '+S.dailyMinutes+' 分钟</span></div>'+
+    '<div class="card">'+rows+
+      '<div class="taskAct"><div class="muted">进度 '+done+'/7 · 预计 '+S.dailyMinutes+' 分钟'+(carry.length?' · 含 '+carry.length+' 项补做/顺延':'')+'</div>'+
+      '<div><button class="btn sm" onclick="makeupYesterday()">↺ 补做昨日未完成</button> '+
+      '<button class="btn sm" onclick="skipRest()">跳过未完成并顺延</button></div></div></div>'+
+    '<div class="card"><h3><span class="dot"></span>今日阶段配比（分钟分配合计 = '+S.dailyMinutes+'）</h3>'+
+      allocTable(plan.minutes)+'</div>'+
+    '</div>';
+}
+function taskRow(date,t,isDone,isSkip,extra){
+  return '<div class="task '+(isDone?"done":"")+" "+(isSkip?"skip":"")+'">'+
+    '<button class="chk '+(isDone?"on":"")+'" onclick="toggleTask(\''+date+'\',\''+t.key+'\')" title="完成">'+(isDone?"✓":"")+'</button>'+
+    '<div class="tb"><div class="hd"><span>'+t.icon+'</span><span class="nm">'+t.name+'</span>'+
+      '<span class="mins">'+t.min+' 分钟</span>'+(extra?'<span class="tag blue">'+extra+'</span>':"")+(isSkip?'<span class="tag orange">已跳过</span>':"")+
+      '<span class="src">'+esc(t.title)+'</span></div>'+
+      '<details><summary>专八操作要点</summary><div class="body">'+esc(t.detail)+'<ul>'+t.checks.map(c=>"<li>"+esc(c)+"</li>").join("")+'</ul></div></details></div>'+
+    '<div class="ops"><button onclick="toggleTask(\''+date+'\',\''+t.key+'\')">'+(isDone?"撤销":"完成")+'</button>'+
+      '<button onclick="skipTask(\''+date+'\',\''+t.key+'\')">'+(isSkip?"取消跳过":"跳过顺延")+'</button></div></div>';
+}
+function allocTable(mins){
+  let s='<table class="tbl"><tr><th>题型</th>'+TYPES.map(t=>"<th>"+t.short+"</th>").join("")+'<th>合计</th></tr>'+
+    '<tr><td>分钟</td>'+TYPES.map(t=>"<td>"+mins[t.key]+"</td>").join("")+'<td><b>'+TKEY.reduce((a,k)=>a+mins[k],0)+'</b></td></tr></table>';
+  return s;
+}
+function toggleTask(date,key){
+  const r=S.plan[date]||{done:{},skipped:{}};
+  if(r.done[key]){delete r.done[key]}else{r.done[key]=true;delete r.skipped[key]}
+  S.plan[date]=r;save();render();toast(r.done[key]?"已完成，计入题型累计":"已撤销");
+}
+function skipTask(date,key){
+  const r=S.plan[date]||{done:{},skipped:{}};
+  if(r.skipped[key]){
+    delete r.skipped[key];
+    const nx=addDays(date,1);S.carry[nx]=(S.carry[nx]||[]).filter(c=>!(c.key===key&&c.from===date));
+  }else{
+    r.skipped[key]=true;delete r.done[key];
+    const nx=addDays(date,1);const arr=S.carry[nx]||[];
+    if(!arr.some(c=>c.key===key&&c.from===date))arr.push({key:key,from:date,reason:"跳过顺延"});
+    S.carry[nx]=arr;
+  }
+  S.plan[date]=r;save();render();toast(r.skipped[key]?"已跳过并顺延到次日":"已取消跳过");
+}
+function skipRest(){
+  const r=S.plan[VIEW_DATE]||{done:{},skipped:{}};const p=generatePlan(VIEW_DATE,S.startDate,S.dailyMinutes);let n=0;
+  p.tasks.forEach(t=>{if(!r.done[t.key]&&!r.skipped[t.key]){r.skipped[t.key]=true;
+    const nx=addDays(VIEW_DATE,1),arr=S.carry[nx]||[];
+    if(!arr.some(c=>c.key===t.key&&c.from===VIEW_DATE))arr.push({key:t.key,from:VIEW_DATE,reason:"跳过顺延"});
+    S.carry[nx]=arr;n++}});
+  S.plan[VIEW_DATE]=r;save();render();toast("已顺延 "+n+" 项到次日");
+}
+function makeupYesterday(){
+  const y=addDays(VIEW_DATE,-1),p=generatePlan(y,S.startDate,S.dailyMinutes),r=recOf(y);
+  const arr=S.carry[VIEW_DATE]||[];let n=0;
+  p.tasks.forEach(t=>{if(!r.done[t.key]&&!r.skipped[t.key]&&!arr.some(c=>c.key===t.key&&c.from===y)){
+    arr.push({key:t.key,from:y,reason:"补做昨日"});n++}});
+  S.carry[VIEW_DATE]=arr;save();render();toast(n?"已加入 "+n+" 项昨日未完成任务":"昨日任务均已完成或已安排");
+}
+function removeCarry(i){const a=S.carry[VIEW_DATE]||[];a.splice(i,1);S.carry[VIEW_DATE]=a;save();render()}
+function goDate(d){VIEW_DATE=d;render()}
+
+/* ============================================================
+   模块3：阶段策略配置（在设置页渲染，复用组件）
+   ============================================================ */
+function stageConfigHTML(){
+  const st=stageInfo(todayStr(),S.startDate),dates=stageDates(S.startDate);
+  const mins=allocate(S.dailyMinutes,st.weights);
+  let rows=dates.map(x=>{
+    const w=TYPES.map(t=>t.short+" "+Math.round(x.weights[t.key]*100)+"%").join(" · ");
+    return '<div class="rec"><div class="rhd"><span>'+x.name+'</span><span class="tag gray">'+fmtMD(x.from)+' — '+fmtMD(x.to)+'</span>'+
+      (x.key===st.key?'<span class="tag green">当前阶段</span>':"")+'</div><div class="tiny mt8">'+w+'</div>'+
+      '<div class="tiny">'+esc(x.desc)+'</div></div>';
+  }).join("");
+  return '<div class="card"><h3><span class="dot"></span>四阶段起止与七题型配比</h3>'+rows+
+    '<div class="sep"></div><h3>当前阶段每日总时长</h3>'+
+    '<div class="formRow">'+[90,120,150].map(n=>'<button class="btn '+(S.dailyMinutes===n?"pri":"")+'" onclick="setDailyMinutes('+n+')">'+n+' 分钟</button>').join("")+
+    '<span class="muted">调整后按当前阶段配比重新分配，七题型分钟数之和恒等于总时长。</span></div>'+
+    '<div class="notice ok">'+esc(st.name)+' 分配结果：'+allocTable(mins)+'</div></div>';
+}
+function setDailyMinutes(n){S.dailyMinutes=n;save();render();toast("每日总时长已设为 "+n+" 分钟，配比已重算")}
+
+/* ============================================================
+   模块4：真题精刷记录台
+   ============================================================ */
+const PSTEP=[["done","做过"],["checked","对过答案"],["analyzed","分析过错因"],["extracted","提炼过表达"]];
+const PCHECK=[["categorized","错因归类"],["expressions","积累≥5个表达"],["redone","重做错题"]];
+function paperDone(p){return PSTEP.every(x=>p.steps[x[0]])&&PCHECK.every(x=>p.checks[x[0]])&&!!p.reason}
+function renderPapers(){
+  let body="";
+  TYPES.forEach(t=>{
+    const arr=S.papers[t.key]||[],ok=arr.filter(paperDone).length;
+    let recs=arr.map(p=>{
+      let steps="";PSTEP.forEach((s,i)=>{
+        const prev=i===0||p.steps[PSTEP[i-1][0]];
+        steps+='<button class="step '+(p.steps[s[0]]?"on":"")+(prev?"":" dis")+'" '+(prev?"onclick=\"paperStep('"+t.key+"','"+p.id+"','"+s[0]+"')\"":"disabled")+'>'+(i+1)+" "+s[1]+'</button>';
+      });
+      let cks=PCHECK.map(c=>'<label class="ckline '+(p.checks[c[0]]?"on":"")+'" style="display:inline-flex;margin:2px 4px 2px 0">'+
+        '<input type="checkbox" '+(p.checks[c[0]]?"checked":"")+' onchange="paperCheck(\''+t.key+'\',\''+p.id+'\',\''+c[0]+'\')" style="width:auto">'+
+        '<span class="bx">'+(p.checks[c[0]]?"✓":"")+'</span>'+c[1]+'</label>').join("");
+      const reasonSel='<select onchange="paperReason(\''+t.key+'\',\''+p.id+'\',this.value)" style="width:auto;min-width:150px;padding:4px 7px">'+
+        '<option value="">选择错因归类</option>'+REASONS[t.key].map(r=>'<option '+(p.reason===r?"selected":"")+'>'+r+'</option>').join("")+'</select>';
+      return '<div class="rec"><div class="rhd"><span>'+p.year+' 年 · 第 '+p.setNo+' 套</span>'+
+        (paperDone(p)?'<span class="ok">✓ 精刷完成</span>':'<span class="tag orange">进行中</span>')+
+        '<button class="btn sm" style="margin-left:6px" onclick="delPaper(\''+t.key+'\',\''+p.id+'\')">删除</button></div>'+
+        '<div class="steps">'+steps+'</div><div class="formRow" style="margin:5px 0">'+cks+'</div>'+
+        '<div class="formRow" style="margin:4px 0"><label>错因归类</label>'+reasonSel+'<span class="tiny">（选择后自动勾选错因归类项）</span></div></div>';
+    }).join("");
+    body+='<div class="accordion"><div class="accHead" onclick="this.parentNode.classList.toggle(\'open\')">'+
+      '<span>'+t.icon+'</span><span>'+t.name+'</span><span class="tag gray">已记录 '+arr.length+' 套</span>'+
+      '<span class="tag green">精刷完成 '+ok+' 套</span><span class="ar">›</span></div>'+
+      '<div class="accBody"><div class="formRow"><label>年份</label><input type="number" id="py_'+t.key+'" value="2024" min="2000" max="2030">'+
+      '<label>第几套</label><input type="number" id="ps_'+t.key+'" value="1" min="1" max="20">'+
+      '<button class="btn sm pri" onclick="addPaper(\''+t.key+'\')">+ 添加真题</button></div>'+
+      (recs||'<div class="empty">暂无记录，先添加一套真题</div>')+'</div></div>';
+  });
+  const all=allPapers(),done=all.filter(p=>paperDone(p)).length;
+  return '<div class="grid"><div class="notice">精刷不是“做完打勾”：每套必须依次完成 <b>做过 → 对过答案 → 分析过错因 → 提炼过表达</b> 四步，并勾选错因归类、积累≥5个表达、重做错题，才计为「精刷完成」。</div>'+
+    '<div class="g4">'+stat("真题记录",all.length,"套")+stat("精刷完成",done,"套")+
+    stat("完成率",(all.length?Math.round(done/all.length*100):0)+"%","四步闭环")+stat("覆盖题型",TYPES.filter(t=>(S.papers[t.key]||[]).length).length+"/7","题型")+'</div>'+
+    body+'</div>';
+}
+function pid(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function addPaper(t){
+  const y=document.getElementById("py_"+t).value,n=document.getElementById("ps_"+t).value;
+  if(!y||!n){toast("请填写年份与套数");return}
+  S.papers[t]=S.papers[t]||[];
+  S.papers[t].push({id:pid(),year:y,setNo:n,createdAt:todayStr(),
+    steps:{done:false,checked:false,analyzed:false,extracted:false},
+    checks:{categorized:false,expressions:false,redone:false},reason:""});
+  save();render();toast("已添加真题记录");
+}
+function findPaper(t,id){return (S.papers[t]||[]).find(p=>p.id===id)}
+function paperStep(t,id,s){const p=findPaper(t,id);if(!p)return;p.steps[s]=true;save();render()}
+function paperCheck(t,id,c){const p=findPaper(t,id);if(!p)return;p.checks[c]=!p.checks[c];save();render()}
+function paperReason(t,id,v){const p=findPaper(t,id);if(!p)return;p.reason=v;p.checks.categorized=!!v;save();render()}
+function delPaper(t,id){S.papers[t]=(S.papers[t]||[]).filter(p=>p.id!==id);save();render();toast("已删除")}
+
+/* ============================================================
+   模块5：七题型专项训练舱
+   ============================================================ */
+const LAB={
+  dict:{title:"听写舱",strat:"专八听写：150词左右短文，20个填空（每空0.5分），录音播2遍，考生有2分钟读题准备和2分钟检查时间。训练核心不是“听一段话”，而是预判词性 / 性数配合 / 动词变位 / 连诵连读。",
+    checks:["听写前2分钟扫视全文，逐空预判词性","名词与冠词性数配合逐一核对","动词变位与时态配合核查","连诵连读处做标记并复听","2分钟检查：20空写满"]},
+  listen:{title:"听力舱",strat:"Section A 情景对话短题 + Section B 短文听力。节奏要求：放音前3分钟看题，划题干关键词并预测答案词性；第1遍抓大意，第2遍定位细节。",
+    checks:["放音前3分钟看题划关键词","预测答案词性与场景","数字/地点/态度词做笔记","核对选项与原文字面一致"]},
+  vocab:{title:"词汇语法舱",strat:"同义替换 + 完形填空分项训练，内置近义辨析与固定搭配题。辨析要比较语义轻重、感情色彩与语域；搭配要连同介词整体记忆。",
+    checks:["同义替换确认词性与搭配对象","近义辨析写出语义/语域差别","完形先看上下文逻辑再填空","介词与固定搭配抄写造句"]},
+  frzh:{title:"法译汉舱",strat:"训练“先全文浏览、再逐句翻译”，强调表意准确完整，避免法语式中文；长句先切分主干，代词还原指代，生僻词按上下文猜义。",
+    checks:["全文浏览标出主谓与时态","长句切分，中文语序重排","代词指代还原为具体名词","回译检查，避免法语式中文"]},
+  zhfr:{title:"汉译法舱",strat:"训练“准确优先、语法正确优先”，评分以语义单位 + 语法点扣分（每错扣0.5分，相同错误只计一次）。内置“换一种说法”的绕词策略提示，宁用简单句也不硬造。",
+    checks:["逐句核对语义单位无遗漏","冠词/性数/变位三查","不会的词用 paraphrase 绕开","相同错误不重复出现"]},
+  read:{title:"阅读舱",strat:"节奏：先看题干划关键词（尤其 Vrai/Faux 的绝对词），带着问题扫读；justification 必须引用原文句子并标明段落号，警惕偷换概念与过度推断。",
+    checks:["先看题干划关键词与绝对词","定位到具体段落","判断后抄录原文句子作 justification","区分事实与观点，避免过度推断"]},
+  write:{title:"写作舱",strat:"议论文框架：引言—正文2–3论点—结论；规格 150–200 词，根据给定材料自拟题目陈述观点。提供逻辑连接词库与10大常考主题素材入口。",
+    checks:["提纲先行：标题+2–3论点+结论","每段一个中心论点","逻辑连接词自然衔接","150–200词，写后自检语法"]}
+};
+function renderLabs(){
+  const l=LAB[LAB_TAB],checked=S.labChecks[LAB_TAB]||{};
+  let tabs=TYPES.map(t=>'<button class="tab '+(LAB_TAB===t.key?"on":"")+'" onclick="setLab(\''+t.key+'\')">'+t.icon+" "+t.name+'</button>').join("");
+  let ck=l.checks.map((c,i)=>'<label class="ckline '+(checked[i]?"on":"")+'" onclick="toggleLabCheck(\''+LAB_TAB+'\','+i+')"><span class="bx">'+(checked[i]?"✓":"")+'</span>'+esc(c)+'</label>').join("");
+  let extra="";
+  if(LAB_TAB==="write"){
+    extra='<div class="card mt12"><h3>🧩 议论文框架模板</h3><div class="strat">引言（提出问题/引用材料）→ 正文论点1（主题句+论据+小结）→ 论点2 → 可选论点3 → 结论（回扣观点，不新增论点）</div>'+
+      '<h3>🔗 逻辑连接词库</h3><div class="chips">'+CONNECTORS.map(c=>'<span class="chip" onclick="toast(\'已选用：'+c+'\')">'+c+'</span>').join("")+'</div>'+
+      '<h3>📌 10大常考主题素材入口</h3><div class="chips">'+TOPICS.map((t,i)=>'<span class="chip" onclick="openDrill(\'write\','+i+')">'+esc(t)+'</span>').join("")+'</div></div>';
+  }
+  const voicePanel=LAB_TAB==="dict"?voiceCheckHTML():"";
+  return '<div class="grid"><div class="tabs">'+tabs+'</div>'+voicePanel+
+    '<div class="card"><h3><span class="dot"></span>'+l.title+' · 操作策略</h3>'+
+      '<div class="strat">'+esc(l.strat)+'</div>'+
+      '<h3>✅ 操作清单（勾选状态本地保存）</h3><div class="cklist">'+ck+'</div>'+
+      '<div class="formRow mt12"><button class="btn pri" onclick="openDrill(\''+LAB_TAB+'\',0)">▶ 进入训练入口（生成专项练习）</button>'+
+      '<span class="muted">训练草稿自动保存在本机</span></div></div>'+extra+'</div>';
+}
+function setLab(k){LAB_TAB=k;render()}
+function toggleLabCheck(k,i){S.labChecks[k]=S.labChecks[k]||{};S.labChecks[k][i]=!S.labChecks[k][i];save();render()}
+function saveDrill(k){const el=document.getElementById("drillAnswer");if(el){S.drillNotes[k]=el.value;save();toast("草稿已保存")}}
+function openDrill(k,topicIdx){
+  const topic=TOPICS[topicIdx||0];
+  const D={
+    dict:{h:"填空式听写训练（20空）",body:'<div class="notice">150词左右短文 · 20空（每空0.5分）· 录音播2遍 · 2分钟读题 + 2分钟检查</div>'+
+      '<div class="strat">示例短文（节选，空白处为要填的词）：<br>Les Français ___ (1) de plus en plus de temps à lire des ___ (2) numériques. Hier, une ___ (3) a été publiée par un ___ (4) de recherche : les jeunes ___ (5) davantage d’articles en ligne, mais ils ___ (6) moins de livres. Selon les ___ (7), cette ___ (8) s’explique par le prix des livres et par la ___ (9) des bibliothèques. Le ___ (10) du numérique a ___ (11) de nouvelles habitudes. Il ___ (12) donc nécessaire de ___ (13) la lecture dès l’école. Les enseignants ___ (14) déjà ___ (15) des ateliers, mais les résultat ___ (16) encore limités. ___ (17) faut-il ___ (18) d’autres mesures ? La réponse ___ (19) dans les ___ (20) prochaines années.</div>'+
+      '<div class="tag blue">今日聚焦：'+FOCUS.dict[0]+'</div><div class="tag green">检查点：预判词性 / 性数配合 / 动词变位 / 连诵连读</div>'+
+      timerHTML()+dictationPlayerHTML()},
+    listen:{h:"Section A / B 听力训练",body:'<div class="notice">放音前3分钟看题 · 划题干关键词 · 预测答案词性</div>'+
+      '<div class="strat"><b>Section A（情景对话）</b>：Un client réserve une chambre d’hôtel; il demande le prix, l’horaire d’arrivée et les services inclus.<br>'+
+      '<b>Section B（短文）</b>：Une courte émission radiophonique présente les résultats d’une enquête sur les transports en commun.<br>'+
+      'Q1. Où se passe la conversation ? Q2. Quel est le prix mentionné ? Q3. Quelle est l’attitude du client ?</div>'+
+      frBtn(FR_SAMPLES.listenA,"点读 Section A")+frBtn(FR_SAMPLES.listenB,"点读 Section B")},
+    vocab:{h:"同义替换 + 完形填空混合练习",body:'<div class="strat">'+
+      '1. « important » → <b>essentiel / capital / majeur</b>（辨析语域）<br>'+
+      '2. « expliquer » → <b>exposer / clarifier / justifier</b>（辨析语义）<br>'+
+      '3. Elle s’est ___ à une association. (adherer / adhérer / adhère) <br>'+
+      '4. Il faut ___ compte de cette situation. (prendre / faire / tenir)<br>'+
+      '5. Ce médicament est ___ aux enfants. (interdit / défendu / prohibé)<br>'+
+      '要求：写出近义词之间的语义/语域差别，固定搭配连同介词一起记忆。</div>'+
+      frBtn("important, essentiel, capital, majeur","点读近义词")+frBtn("expliquer, exposer, clarifier, justifier","点读近义词")},
+    frzh:{h:"法译汉训练（约10句）",body:'<div class="strat">Les villes françaises cherchent aujourd’hui à réduire la place de la voiture. Plusieurs municipalités ont décidé de créer des zones à faibles émissions. Cette mesure vise à améliorer la qualité de l’air et à encourager les transports en commun. Toutefois, elle soulève des objections de la part des commerçants, qui craignent une baisse de leur clientèle. Les élus répondent que la santé publique doit primer sur les considérations économiques. À long terme, ils espèrent une transformation durable des habitudes de déplacement.</div>'+
+      '<div class="tag green">先全文浏览 → 再逐句翻译 → 回译检查，避免法语式中文</div>'+
+      frBtn(FR_SAMPLES.frzh,"点读全文")+sentencesHTML(FR_SAMPLES.frzhSentences)},
+    zhfr:{h:"汉译法训练（约10句）",body:'<div class="strat">近年来，人工智能技术发展迅速。许多企业开始使用它来提高工作效率，但一些人担心它会取代人类的工作。专家认为，关键在于如何引导这项技术服务于人类，而不是让人类被技术所支配。因此，加强相关法规和职业培训显得尤为重要。</div>'+
+      '<div class="tag orange">评分：语义单位 + 语法点，每错扣0.5分，相同错误只计一次</div>'+
+      '<div class="tag blue">绕词策略：不会的词用“换一种说法”（paraphrase），语法正确优先于文采</div>'},
+    read:{h:"Vrai / Faux + justification 训练",body:'<div class="strat"><b>Article :</b> Le télétravail s’est généralisé dans de nombreuses entreprises depuis 2020. Une étude récente montre qu’il augmente la productivité de certains salariés, mais qu’il peut aussi créer un sentiment d’isolement. Les auteurs recommandent donc un modèle hybride, alternant présence au bureau et travail à domicile. Toutefois, toutes les entreprises ne sont pas prêtes à adopter ce modèle.</div>'+
+      '<div class="strat">1. Le télétravail a toujours augmenté la productivité. Vrai / Faux<br>'+
+      '2. L’étude recommande de travailler uniquement à domicile. Vrai / Faux<br>'+
+      '3. Certaines entreprises hésitent encore face au modèle hybride. Vrai / Faux<br>'+
+      '<b>Justification</b>：每题必须引用原文句子并标明段落号。</div>'+
+      frBtn(FR_SAMPLES.read,"点读全文")+sentencesHTML(FR_SAMPLES.readSentences)},
+    write:{h:"议论文写作训练 · "+topic,body:'<div class="notice">规格：150–200词 · 根据材料自拟题目 · 提纲先行 + 2–3论点 + 结论</div>'+
+      '<div class="strat">材料：On discute aujourd’hui de la place de « '+esc(topic)+' » dans la société. Faut-il renforcer les actions publiques ou laisser davantage d’initiative aux citoyens ?<br>'+
+      '提纲模板：① 引言（背景+观点） ② 论点1 ③ 论点2 ④ 论点3（可选） ⑤ 结论。<br>'+
+      '逻辑连接词：'+CONNECTORS.slice(0,8).join(" / ")+'</div>'+
+      frBtn(FR_SAMPLES.writePrompt.replace("{T}",esc(topic)),"点读法语题目")}
+  };
+  const d=D[k]||D.dict;
+  showModal('<div class="mhd"><h3>'+d.h+'</h3><button onclick="closeModal()">×</button></div>'+d.body+
+    '<div class="mt12"><label class="tiny">训练草稿（自动保存在本机）</label>'+
+    '<textarea id="drillAnswer" oninput="S.drillNotes[\''+k+'\']=this.value;save()">'+esc(S.drillNotes[k]||"")+'</textarea>'+
+    '<div class="formRow mt8"><button class="btn sm pri" onclick="saveDrill(\''+k+'\')">保存草稿</button>'+
+    '<button class="btn sm" onclick="closeModal()">关闭</button></div></div>');
+  updatePlayButtons();
+}
+function timerHTML(){return '<div class="chips"><span class="chip" onclick="startTimer(120,this)">⏱ 2分钟读题</span>'+
+  '<span class="chip" onclick="startTimer(120,this)">⏱ 2遍录音</span><span class="chip" onclick="startTimer(120,this)">⏱ 2分钟检查</span>'+
+  '<span class="tag blue" id="tick">就绪</span></div>'}
+function startTimer(sec,el){
+  let n=sec;const t=document.getElementById("tick");
+  clearInterval(startTimer._i);
+  startTimer._i=setInterval(()=>{n--;if(t)t.textContent=Math.floor(n/60)+":"+String(n%60).padStart(2,"0");if(n<=0){clearInterval(startTimer._i);if(t)t.textContent="时间到"}},1000);
+  if(el)el.textContent="计时中…";
+}
+
+/* ============================================================
+   发音模块（增量新增）：法语 TTS 唯一入口，严格锁定法语语音
+   —— 业务代码不得直接调用 speechSynthesis.speak()
+   ============================================================ */
+const FR_TEST_SENTENCE="Les étudiants ont pris des notes pendant que le professeur expliquait les règles. En 2027, ils passeront le TFS-8.";
+const FR_INSTALL_IOS="iOS：设置 → 辅助功能 → 朗读内容 → 声音 → 法语";
+const FR_INSTALL_ANDROID="安卓：设置 → 语言和输入 → 文字转语音 → 安装语音数据 → 法语";
+const FR_INSTALL_WIN="Windows：设置 → 时间和语言 → 语音 → 添加语音 → 法语";
+const FR_INSTALL_MAC="macOS：系统设置 → 辅助功能 → 朗读内容 → 系统声音 → 管理声音 → 法语";
+const FR_INSTALL_ALL=FR_INSTALL_IOS+"<br>"+FR_INSTALL_ANDROID+"<br>"+FR_INSTALL_WIN+"<br>"+FR_INSTALL_MAC;
+const FR_NOVOICE_MSG="当前设备未检测到法语语音包，已停止朗读。请安装法语语音后点击“重新检测”。";
+const DICTATION_AUDIO_SENTENCES=[
+  "Les Français passent de plus en plus de temps à lire des journaux numériques.",
+  "Hier, une enquête a été publiée par un institut de recherche : les jeunes lisent davantage d'articles en ligne, mais ils achètent moins de livres.",
+  "Selon les spécialistes, cette tendance s'explique par le prix des livres et par la fermeture des bibliothèques.",
+  "Le développement du numérique a créé de nouvelles habitudes.",
+  "Il est donc nécessaire de promouvoir la lecture dès l'école.",
+  "Les enseignants ont déjà organisé des ateliers, mais les résultats restent encore limités.",
+  "Faut-il prendre d'autres mesures ?",
+  "La réponse se trouvera dans les prochaines années."
+];
+const FR_SAMPLES={
+  listenA:"Un client réserve une chambre d'hôtel; il demande le prix, l'horaire d'arrivée et les services inclus.",
+  listenB:"Une courte émission radiophonique présente les résultats d'une enquête sur les transports en commun.",
+  frzh:"Les villes françaises cherchent aujourd'hui à réduire la place de la voiture. Plusieurs municipalités ont décidé de créer des zones à faibles émissions. Cette mesure vise à améliorer la qualité de l'air et à encourager les transports en commun. Toutefois, elle soulève des objections de la part des commerçants, qui craignent une baisse de leur clientèle. Les élus répondent que la santé publique doit primer sur les considérations économiques. À long terme, ils espèrent une transformation durable des habitudes de déplacement.",
+  read:"Le télétravail s'est généralisé dans de nombreuses entreprises depuis 2020. Une étude récente montre qu'il augmente la productivité de certains salariés, mais qu'il peut aussi créer un sentiment d'isolement. Les auteurs recommandent donc un modèle hybride, alternant présence au bureau et travail à domicile. Toutefois, toutes les entreprises ne sont pas prêtes à adopter ce modèle.",
+  writePrompt:"On discute aujourd'hui de la place de « {T} » dans la société. Faut-il renforcer les actions publiques ou laisser davantage d'initiative aux citoyens ?",
+  frzhSentences:[
+    "Les villes françaises cherchent aujourd'hui à réduire la place de la voiture.",
+    "Plusieurs municipalités ont décidé de créer des zones à faibles émissions.",
+    "Cette mesure vise à améliorer la qualité de l'air et à encourager les transports en commun.",
+    "Toutefois, elle soulève des objections de la part des commerçants, qui craignent une baisse de leur clientèle.",
+    "Les élus répondent que la santé publique doit primer sur les considérations économiques.",
+    "À long terme, ils espèrent une transformation durable des habitudes de déplacement."
+  ],
+  readSentences:[
+    "Le télétravail s'est généralisé dans de nombreuses entreprises depuis 2020.",
+    "Une étude récente montre qu'il augmente la productivité de certains salariés, mais qu'il peut aussi créer un sentiment d'isolement.",
+    "Les auteurs recommandent donc un modèle hybride, alternant présence au bureau et travail à domicile.",
+    "Toutefois, toutes les entreprises ne sont pas prêtes à adopter ce modèle."
+  ]
+};
+let FR_VOICES=[],FR_DEFAULT_URI="",SP_TOKEN=0;
+const SP_TIMERS=new Set();
+
+/* 加固一·2/3：lang 以 fr 开头（不区分大小写，兼容 fr_FR 下划线写法） */
+function isFrenchVoice(v){return !!(v&&typeof v.lang==="string"&&/^fr([-_]|$)/i.test(v.lang))}
+function frRank(v){
+  const l=String(v.lang||"").toLowerCase().replace("_","-");
+  return l==="fr-fr"?0:l==="fr-ca"?1:l==="fr-be"?2:l==="fr-ch"?3:4;
+}
+function getFrenchVoices(){
+  try{
+    const all=(window.speechSynthesis&&window.speechSynthesis.getVoices&&window.speechSynthesis.getVoices())||[];
+    FR_VOICES=all.filter(isFrenchVoice);
+    /* 加固一·3：fr-FR → fr-CA → fr-BE → fr-CH → 任意 fr */
+    FR_VOICES.sort((a,b)=>frRank(a)-frRank(b)||String(a.name).localeCompare(String(b.name)));
+  }catch(e){FR_VOICES=[]}
+  return FR_VOICES;
+}
+/* 加固一·3：返回第一个可用的法语 voice 对象；一个都没有则返回 null（尊重用户自选的法语 voice） */
+function resolveFrenchVoice(){
+  const vs=getFrenchVoices();
+  if(!vs.length)return null;
+  const pref=FR_DEFAULT_URI?vs.find(v=>v.voiceURI===FR_DEFAULT_URI):null;
+  return pref||vs[0]||null;
+}
+function pickFrenchVoice(){return resolveFrenchVoice()}
+function initVoices(){
+  if(typeof window==="undefined"||!window.speechSynthesis)return;
+  try{FR_DEFAULT_URI=localStorage.getItem("tfs8_fr_voice")||""}catch(e){}
+  /* 加固二·1：监听 voices 异步加载，每次触发都刷新缓存的法语 voice 列表 */
+  try{
+    window.speechSynthesis.onvoiceschanged=()=>{getFrenchVoices();refreshVoiceUI()};
+    /* 加固二·1：页面初始化主动 getVoices() 预热（此处仅检测，不 speak） */
+    window.speechSynthesis.getVoices();
+    getFrenchVoices();
+  }catch(e){}
+  /* 加固二·2：首次为空不立即判死，1.5 秒超时二次检查，仍为空才走加固四提示 */
+  if(!FR_VOICES.length)setTimeout(()=>{getFrenchVoices();refreshVoiceUI();if(!FR_VOICES.length)showNoFrenchVoiceModal()},1500);
+  refreshVoiceUI();
+  /* 加固二·4：首次进入明显提示引导用户先点「预热语音引擎」；绝不在 load/setTimeout 内触发 speak */
+  try{
+    if(!sessionStorage.getItem("tfs8_fr_warm_hint")){
+      sessionStorage.setItem("tfs8_fr_warm_hint","1");
+      toast("⚡ 首次使用请到「听写舱」发音自检面板点一次「预热语音引擎」，避免移动端第一次朗读静音");
+    }
+  }catch(e){}
+}
+function recheckFrenchVoices(){
+  getFrenchVoices();refreshVoiceUI();
+  if(FR_VOICES.length){toast("已检测到 "+FR_VOICES.length+" 个法语语音，可以正常朗读了");closeModal()}
+  else toast("仍未检测到法语语音，请按提示安装");
+}
+/* 加固二·4：用户手势解锁——在 click 事件内 getVoices() + 朗读极短 "Test."，供 iOS 首次解锁 */
+function warmupFrench(){
+  try{window.speechSynthesis.getVoices()}catch(e){}
+  getFrenchVoices();refreshVoiceUI();
+  if(!FR_VOICES.length){showNoFrenchVoiceModal();return}
+  speakFrench("Test.",0.9).then(()=>{
+    const t=document.getElementById("frWarmTip");
+    if(t)t.textContent="✅ 语音引擎已预热，可以开始点读（已验证首个法语语音出声）。";
+    toast("语音引擎已预热，可以开始朗读");
+    updatePlayButtons();
+  }).catch(()=>{});
+}
+function showNoFrenchVoiceModal(){
+  updatePlayButtons();
+  showModal('<div class="mhd"><h3>❌ 未检测到法语语音</h3><button onclick="closeModal()">×</button></div>'+
+    '<div class="notice warn">'+FR_NOVOICE_MSG+'</div>'+
+    '<div class="strat"><b>分平台安装路径：</b><br>'+FR_INSTALL_ALL+'</div>'+
+    '<div class="formRow mt12"><button class="btn pri" onclick="recheckFrenchVoices()">🔄 重新检测法语语音</button>'+
+    '<button class="btn" onclick="closeModal()">关闭</button></div>');
+}
+function updatePlayButtons(){
+  const ok=FR_VOICES.length>0;
+  if(typeof document==="undefined")return;
+  document.querySelectorAll(".fr-play").forEach(b=>{b.disabled=!ok;b.title=ok?"法语朗读":"无法语语音包"});
+}
+function setDictState(t){const e=document.getElementById("dictState");if(e)e.textContent=t}
+
+/* 统一朗读入口：cancel() → resolveFrenchVoice() → 为 null 走加固四 → 显式赋 voice/lang/rate → speak() */
+function speakFrench(text,rate){
+  /* 加固一·4/5：每次朗读前解析并校验 voice 对象，显式赋给 utterance.voice，绝不留空只靠 lang 兜底 */
+  const v=resolveFrenchVoice();
+  if(!v){showNoFrenchVoiceModal();return Promise.reject(new Error("NO_FR_VOICE"))}
+  try{
+    /* 加固三·4：播放前先 cancel，避免上一条未结束叠加导致语调错乱 */
+    window.speechSynthesis.cancel();
+    /* 加固三·1：整句一次性交给同一个 voice，禁止拆词后逐词 speak 拼接 */
+    const u=new SpeechSynthesisUtterance(String(text));
+    u.voice=v;u.lang=v.lang;u.rate=(rate==null?0.82:rate);u.pitch=1.0;u.volume=1;
+    return new Promise((resolve,reject)=>{
+      let settled=false;
+      const guard=setTimeout(()=>finish(false),Math.max(9000,String(text).length*260));
+      function finish(ok){
+        if(settled)return;settled=true;
+        clearTimeout(guard);u.onend=null;u.onerror=null;
+        ok?resolve():reject(new Error("TTS_ERROR"));
+      }
+      u.onend=()=>finish(true);
+      u.onerror=()=>finish(false);
+      try{window.speechSynthesis.speak(u)}catch(e){finish(false)}
+    });
+  }catch(e){return Promise.reject(e)}
+}
+function wait(ms,token){
+  return new Promise(res=>{
+    const id=setTimeout(()=>{SP_TIMERS.delete(rec);res(token===SP_TOKEN)},ms);
+    const rec={id,res,ival:false};SP_TIMERS.add(rec);
+  });
+}
+function countdown(sec,cb,token){
+  return new Promise(res=>{
+    let n=sec;if(cb)cb(n);
+    const id=setInterval(()=>{
+      n--;if(cb)cb(n);
+      if(n<=0||token!==SP_TOKEN){clearInterval(id);SP_TIMERS.delete(rec);res(token===SP_TOKEN)}
+    },1000);
+    const rec={id,res,ival:true};SP_TIMERS.add(rec);
+  });
+}
+/* 加固三·2/3：唯一顺序朗读入口。每条都经 speakFrench（内部 resolveFrenchVoice），
+   因此整句点读、单词点读、连读全部使用同一个 voice，无 fr-FR/fr-CA 混用导致的音色跳变。
+   仅在「整句连读 / 单句重复」场景逐条 speak，每条固定间隔 gap（默认 500–800ms）。
+   加固二·3：首次 speak 由按钮 click 同步驱动；后续条目的 Promise 延续同一手势会话。 */
+async function speakFrenchSeq(sentences,gap,rate,token){
+  const tk=token||++SP_TOKEN;
+  try{
+    for(let i=0;i<sentences.length;i++){
+      if(tk!==SP_TOKEN)return false;
+      await speakFrench(sentences[i],rate);
+      if(tk!==SP_TOKEN)return false;
+      if(i<sentences.length-1&&!(await wait(gap||0,tk)))return false;
+    }
+    return tk===SP_TOKEN;
+  }catch(e){return false}
+}
+/* 加固三·3：单句重复——每句重复 repeats 遍，遍间固定间隔 gap（默认 800ms），全部同一个 voice */
+async function speakFrenchWithPause(sentences,gap,repeats,token){
+  const tk=token||++SP_TOKEN,n=repeats||3;
+  try{
+    for(const s of sentences){
+      for(let r=0;r<n;r++){
+        if(tk!==SP_TOKEN)return false;
+        await speakFrench(s,0.82);
+        if(tk!==SP_TOKEN)return false;
+        if(r<n-1&&!(await wait(gap||800,tk)))return false;
+      }
+    }
+    return tk===SP_TOKEN;
+  }catch(e){return false}
+}
+/* 立即终止整个朗读流程（含等待与倒计时），不残留后续朗读 */
+function stopFrench(){
+  SP_TOKEN++;
+  SP_TIMERS.forEach(x=>{x.ival?clearInterval(x.id):clearTimeout(x.id);try{x.res(false)}catch(e){}});
+  SP_TIMERS.clear();
+  try{window.speechSynthesis.cancel()}catch(e){}
+  const cd=document.getElementById("dictCd");if(cd)cd.textContent="";
+  setDictState("已停止");updatePlayButtons();
+}
+
+/* 发音自检面板：语音列表 / 切换默认 / 固定测试句 / 状态与安装路径 */
+function voiceCheckHTML(){
+  getFrenchVoices();
+  const n=FR_VOICES.length;
+  const test='<div class="tiny mt8">测试句：« '+esc(FR_TEST_SENTENCE)+' »（含连诵、鼻化元音、性数配合、法语数字）</div>';
+  if(!n){
+    return '<div class="voicePanel" id="voicePanel"><h3>🔊 听写发音自检</h3>'+
+      '<div class="notice warn">❌ 未检测到法语语音</div>'+
+      '<div class="notice">'+FR_NOVOICE_MSG+'</div>'+
+      '<div class="strat"><b>分平台安装路径：</b><br>'+FR_INSTALL_ALL+'</div>'+
+      '<div class="formRow mt8"><button class="btn sm pri" onclick="recheckFrenchVoices()">🔄 重新检测法语语音</button>'+
+      '<button class="btn sm" onclick="warmupFrench()">⚡ 预热语音引擎</button>'+
+      '<button class="btn sm fr-play" disabled title="无法语语音包">🔊 试听测试句</button></div>'+test+'</div>';
+  }
+  const rows=FR_VOICES.map((v,i)=>{
+    const on=(v.voiceURI===FR_DEFAULT_URI||(!FR_DEFAULT_URI&&i===0));
+    return '<div class="voiceRow '+(on?"on":"")+'" onclick="setFrenchVoice(this,\''+encodeURIComponent(v.voiceURI)+'\')">'+
+      '<span class="bx">'+(on?"●":"○")+'</span><span class="nm">'+esc(v.name)+'</span><span class="lg">'+esc(v.lang)+'</span></div>';
+  }).join("");
+  return '<div class="voicePanel" id="voicePanel"><h3>🔊 听写发音自检 <span class="tag green">✅ 已检测到 '+n+' 个法语语音</span></h3>'+
+    rows+'<div class="notice" id="frWarmTip">⚡ 首次使用请先点「⚡ 预热语音引擎」完成 iOS / 移动端解锁，避免第一次点击朗读静音。</div>'+
+    '<div class="formRow mt8"><button class="btn sm pri fr-play" onclick="speakFrench(FR_TEST_SENTENCE,0.9)">🔊 试听测试句</button>'+
+    '<button class="btn sm" onclick="warmupFrench()">⚡ 预热语音引擎</button>'+
+    '<button class="btn sm" onclick="recheckFrenchVoices()">🔄 重新检测法语语音</button></div>'+test+'</div>';
+}
+function refreshVoiceUI(){
+  const p=document.getElementById("voicePanel");
+  if(p)p.outerHTML=voiceCheckHTML();
+  updatePlayButtons();
+}
+function setFrenchVoice(el,uri){
+  FR_DEFAULT_URI=decodeURIComponent(uri);
+  try{localStorage.setItem("tfs8_fr_voice",FR_DEFAULT_URI)}catch(e){}
+  refreshVoiceUI();toast("已切换默认法语语音");
+}
+function frBtn(text,label,onclick){
+  return '<button class="btn sm fr-play" data-fr="'+esc(text)+'" title="法语朗读" onclick="'+(onclick||"speakFrench(this.dataset.fr,0.82)")+'">🔊 '+esc(label)+'</button>';
+}
+function sentencesHTML(arr){
+  return arr.map((s,i)=>'<div class="sentBox"><div class="st">'+(i+1)+'. '+esc(s)+'</div>'+
+    '<div class="ops">'+frBtn(s,"逐句播放")+
+    frBtn(s,"重复3遍","speakFrenchWithPause([this.dataset.fr],800,3)")+'</div></div>').join("");
+}
+function dictationPlayerHTML(){
+  return '<div class="card mt12"><h3><span class="dot"></span>🎧 听写播放（专八节奏 · 法语语音）</h3>'+
+    '<div class="dictCtrl"><button class="btn pri" onclick="startDictation()">▶ 开始听写</button>'+
+    '<button class="btn fr-play" onclick="playDictationFull()">▶ 播放全文</button>'+
+    '<button class="btn" onclick="stopFrench()">⏹ 停止</button>'+
+    '<span class="cd" id="dictCd"></span><span class="dictState" id="dictState">就绪</span></div>'+
+    '<div class="tiny">第一遍 rate 0.80 / 句间 1.2s；间隔 10s；第二遍 rate 0.85 / 句间 1.0s；提示音 rate 0.9。提示音与正文使用同一个法语语音。准备 2 分钟可点“停止”跳过。</div>'+
+    '<h3>逐句点读 / 单句重复 3 遍（间隔 800ms）</h3>'+sentencesHTML(DICTATION_AUDIO_SENTENCES)+'</div>';
+}
+function playDictationFull(){
+  if(!pickFrenchVoice()){showNoFrenchVoiceModal();return}
+  setDictState("全文播放中…");
+  speakFrench(DICTATION_AUDIO_SENTENCES.join(" "),0.82).then(()=>setDictState("全文播放完成"),()=>setDictState("已中止"));
+}
+/* 状态机：准备提示 → 2分钟准备 → 第一遍 → 10秒间隔 → 提示 → 第二遍 → 检查提示 */
+async function startDictation(){
+  if(!pickFrenchVoice()){showNoFrenchVoiceModal();return}
+  const token=++SP_TOKEN;
+  const cd=t=>{const e=document.getElementById("dictCd");if(e)e.textContent=t};
+  try{
+    setDictState("准备提示…");
+    await speakFrench("Préparez-vous, la dictée commence dans deux minutes.",0.9);
+    if(token!==SP_TOKEN)return;
+    setDictState("读题准备 2 分钟");
+    if(!(await countdown(120,n=>cd(String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")),token)))return;
+    cd("");
+    setDictState("第一遍（rate 0.80）…");
+    if(!(await speakFrenchSeq(DICTATION_AUDIO_SENTENCES,1200,0.80,token)))return;
+    if(token!==SP_TOKEN)return;
+    setDictState("间隔 10 秒…");
+    if(!(await countdown(10,n=>cd(n+"s"),token)))return;
+    cd("");
+    setDictState("第二遍提示…");
+    await speakFrench("Deuxième lecture.",0.9);
+    if(token!==SP_TOKEN)return;
+    setDictState("第二遍（rate 0.85）…");
+    if(!(await speakFrenchSeq(DICTATION_AUDIO_SENTENCES,1000,0.85,token)))return;
+    if(token!==SP_TOKEN)return;
+    setDictState("检查提示…");
+    await speakFrench("Vous avez deux minutes pour vérifier.",0.9);
+    if(token!==SP_TOKEN)return;
+    setDictState("已完成 · 检查 2 分钟");
+  }catch(e){setDictState("已中止")}
+}
+
+/* ============================================================
+   模块6：模考与诊断报告
+   ============================================================ */
+function renderMock(){
+  let form='<div class="card"><h3><span class="dot"></span>记录一次全真模考（8:30–11:30，3小时）</h3>'+
+    '<div class="formRow"><label>日期</label><input type="date" id="mkDate" value="'+todayStr()+'"><label>备注</label><input type="text" id="mkNote" placeholder="如：第3套真题模拟" style="max-width:220px"></div>'+
+    '<table class="tbl"><tr><th>题型</th>'+TYPES.map(t=>"<th>"+t.short+"<br><span class=\"tiny\">满分"+t.max+"</span></th>").join("")+'<th>总分</th></tr>'+
+    '<tr><td>得分</td>'+TYPES.map(t=>'<td><input type="number" id="mk_'+t.key+'" min="0" max="'+t.max+'" step="0.5" placeholder="0"></td>').join("")+
+    '<td id="mkTotal">—</td></tr></table>'+
+    '<div class="formRow mt12"><button class="btn pri" onclick="saveMock()">保存并生成诊断报告</button>'+
+    '<span class="muted">可输入各题型总分（也可先算各小题小计再填入）</span></div></div>';
+  let latest="";
+  if(S.mocks.length){
+    const m=S.mocks[S.mocks.length-1],dg=diagnose(m),total=TKEY.reduce((a,k)=>a+Number(m.scores[k]||0),0);
+    let bars=dg.rates.map(x=>'<div class="diagRow"><span class="lb">'+x.name+'</span><span class="tr"><i class="'+(x.rate<.6?"r":x.rate<.8?"o":"g")+'" style="width:'+Math.round(x.rate*100)+'%"></i></span>'+
+      '<span class="vl">'+x.score+'/'+x.max+' · '+Math.round(x.rate*100)+'%</span></div>').join("");
+    let adv=dg.advice.map(a=>'<div class="advice"><b>'+esc(a.t)+'</b><ul style="margin:5px 0 0 18px">'+a.a.map(s=>"<li>"+esc(s)+"</li>").join("")+'</ul></div>').join("");
+    latest='<div class="card"><h3><span class="dot"></span>最新诊断报告 · '+m.date+' <span class="tag red">最拖后腿：'+dg.weak.map(w=>w.name).join(" / ")+'</span></h3>'+
+      '<div class="notice ok">总分 <b>'+total+'/100</b> · 得分率最低两项：'+dg.weak.map(w=>w.name+"("+Math.round(w.rate*100)+"%)").join("、")+
+      ' · 下一周请把时间向这两项倾斜（总时长不变，从强项挪出）。</div>'+bars+
+      '<h3>📌 下一周倾斜建议（可执行）</h3>'+adv+'</div>';
+  }
+  return '<div class="grid">'+form+latest+trendCard()+'</div>';
+}
+function trendCard(){
+  if(!S.mocks.length)return '<div class="card"><div class="empty">暂无模考记录</div></div>';
+  const arr=S.mocks.slice(-12),totals=arr.map(m=>TKEY.reduce((a,k)=>a+Number(m.scores[k]||0),0));
+  const W=600,H=120,pad=16;
+  const pts=totals.map((v,i)=>{const x=pad+(arr.length===1?(W-2*pad)/2:i*(W-2*pad)/(arr.length-1));const y=H-pad-(v/100)*(H-2*pad);return x+","+y}).join(" ");
+  let rows=arr.map(m=>{const v=TKEY.reduce((a,k)=>a+Number(m.scores[k]||0),0);
+    return '<div class="diagRow"><span class="lb">'+m.date+'</span><span class="tag '+(v>=80?"green":v>=70?"orange":"red")+'">'+v+' 分</span>'+
+      '<span class="muted">'+esc(m.note||"")+'</span><button class="btn sm" style="margin-left:auto" onclick="delMock(\''+m.id+'\')">删除</button></div>'}).join("");
+  return '<div class="card"><h3><span class="dot"></span>模考分数趋势（最近 '+arr.length+' 次）</h3>'+
+    '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+
+    '<polyline points="'+pts+'" fill="none" stroke="#FF9FC0" stroke-width="3" stroke-linejoin="round"/>'+
+    arr.map((m,i)=>{const v=totals[i],x=pad+(arr.length===1?(W-2*pad)/2:i*(W-2*pad)/(arr.length-1)),y=H-pad-(v/100)*(H-2*pad);
+      return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="#d0447a"/>'}).join("")+'</svg>'+rows+'</div>';
+}
+function saveMock(){
+  const scores={};let bad=false;
+  TYPES.forEach(t=>{const el=document.getElementById("mk_"+t.key),v=el.value===""?0:Number(el.value);
+    if(v<0||v>t.max)bad=true;scores[t.key]=v});
+  if(bad){toast("分数超出题型满分范围");return}
+  S.mocks.push({id:pid(),date:document.getElementById("mkDate").value||todayStr(),
+    note:document.getElementById("mkNote").value,scores:scores});
+  save();render();toast("模考已保存，诊断报告已生成");
+}
+function delMock(id){S.mocks=S.mocks.filter(m=>m.id!==id);save();render()}
+
+/* ============================================================
+   模块7：错因复盘库
+   ============================================================ */
+function refreshReasonSelects(){
+  const a=document.getElementById("addReason"),f=document.getElementById("fReason"),at=document.getElementById("addType");
+  const type=at&&REASONS[at.value]?at.value:"dict";
+  const list=type==="all"?TKEY.reduce((acc,k)=>acc.concat(REASONS[k]),[]):REASONS[type];
+  if(a)a.innerHTML=list.map(r=>'<option>'+r+'</option>').join("");
+  const ft=REASONS[EF.type]?EF.type:"all";
+  const fl=ft==="all"?TKEY.reduce((acc,k)=>acc.concat(REASONS[k]),[]):REASONS[ft];
+  if(f)f.innerHTML='<option value="all">全部错因</option>'+fl.map(r=>'<option '+(EF.reason===r?"selected":"")+'>'+r+'</option>').join("");
+}
+function renderWrong(){
+  let add='<div class="card"><h3><span class="dot"></span>记录错题（错因结构化，便于聚合）</h3>'+
+    '<div class="formRow"><label>题型</label><select id="addType" onchange="refreshReasonSelects()">'+TYPES.map(t=>'<option value="'+t.key+'">'+t.name+'</option>').join("")+'</select>'+
+    '<label>错因</label><select id="addReason"></select>'+
+    '<label>日期</label><input type="date" id="errDate" value="'+todayStr()+'"></div>'+
+    '<input type="text" id="errNote" placeholder="错题干/出处/简要说明（选填）">'+
+    '<div class="formRow mt8"><button class="btn pri" onclick="addError()">+ 添加错题</button></div></div>';
+  let filt='<div class="card"><h3>筛选与高频错因排行</h3><div class="formRow">'+
+    '<label>题型</label><select onchange="EF.type=this.value;EF.reason=\'all\';render()"><option value="all"'+(EF.type==="all"?" selected":"")+'>全部</option>'+
+    TYPES.map(t=>'<option value="'+t.key+'" '+(EF.type===t.key?"selected":"")+'>'+t.name+'</option>').join("")+'</select>'+
+    '<label>错因</label><select id="fReason" onchange="EF.reason=this.value;render()"></select>'+
+    '<button class="btn sm" onclick="EF={type:\'all\',reason:\'all\'};render()">重置</button></div>';
+  const agg={};S.errors.forEach(e=>agg[e.reason]=(agg[e.reason]||0)+1);
+  const hot=Object.keys(agg).sort((a,b)=>agg[b]-agg[a]).slice(0,8);
+  const max=hot.length?agg[hot[0]]:1;
+  filt+='<h3>🔥 高频错因排行</h3>'+(hot.length?hot.map(r=>'<div class="hot"><span class="lb">'+esc(r)+'</span><span class="tr"><i style="width:'+(agg[r]/max*100)+'%"></i></span><span class="n">'+agg[r]+'</span></div>').join(""):'<div class="empty">暂无错题数据</div>')+'</div>';
+  let list=S.errors.filter(e=>(EF.type==="all"||e.type===EF.type)&&(EF.reason==="all"||e.reason===EF.reason));
+  let rows=list.length?list.slice().reverse().map(e=>'<div class="rec"><div class="rhd"><span class="tag">'+typeName(e.type)+'</span>'+
+    '<span class="tag red">'+esc(e.reason)+'</span><span class="tiny">'+e.date+'</span>'+
+    '<button class="btn sm" style="margin-left:auto" onclick="delError(\''+e.id+'\')">删除</button></div>'+
+    (e.note?'<div class="tiny mt8">'+esc(e.note)+'</div>':"")+'</div>').join(""):'<div class="empty">没有符合条件的错题</div>';
+  return '<div class="grid">'+add+filt+'<div class="card"><h3><span class="dot"></span>错题清单（'+list.length+' 条）</h3>'+rows+'</div></div>';
+}
+function typeName(k){const t=TYPES.find(x=>x.key===k);return t?t.name:k}
+function addError(){
+  const type=document.getElementById("addType").value,reason=document.getElementById("addReason").value;
+  S.errors.push({id:pid(),type:type,reason:reason,date:document.getElementById("errDate").value||todayStr(),
+    note:document.getElementById("errNote").value});
+  save();render();toast("错题已记录");
+}
+function delError(id){S.errors=S.errors.filter(e=>e.id!==id);save();render()}
+
+/* ============================================================
+   模块8：每周数据报告
+   ============================================================ */
+function weekStats(ws){
+  const we=addDays(ws,6),today=todayStr();
+  const per={};TYPES.forEach(t=>per[t.key]={done:0,plan:0,rate:0,errors:0});
+  for(let i=0;i<7;i++){
+    const d=addDays(ws,i);if(d>today||d<S.startDate)continue;
+    const p=generatePlan(d,S.startDate,S.dailyMinutes),r=recOf(d);
+    p.tasks.forEach(t=>{if(r.skipped[t.key])return;per[t.key].plan++;if(r.done[t.key])per[t.key].done++});
+  }
+  TYPES.forEach(t=>per[t.key].rate=per[t.key].plan?per[t.key].done/per[t.key].plan:0);
+  S.errors.forEach(e=>{if(e.date>=ws&&e.date<=we&&per[e.type])per[e.type].errors++});
+  const papers=allPapers().filter(p=>p.createdAt>=ws&&p.createdAt<=we);
+  const mocks=S.mocks.filter(m=>m.date>=ws&&m.date<=we);
+  const activeDays=Array.from({length:7},(_,i)=>addDays(ws,i)).filter(d=>d<=today&&d>=S.startDate).length;
+  let strong=null,weak=null;
+  if(activeDays>0){
+    const score=t=>per[t.key].rate*100-per[t.key].errors*6;
+    strong=TYPES.slice().sort((a,b)=>score(b)-score(a))[0];
+    weak=TYPES.slice().sort((a,b)=>score(a)-score(b))[0];
+  }
+  return {ws,we,per,papers,mocks,activeDays,strong,weak};
+}
+function renderWeekly(){
+  if(!WEEK_DATE)WEEK_DATE=weekMonday(todayStr());
+  const ws=weekMonday(WEEK_DATE),w=weekStats(ws);
+  let rows=TYPES.map(t=>{const p=w.per[t.key],color=p.rate>=.8?"g":p.rate>=.5?"o":"r";
+    return '<div class="diagRow"><span class="lb">'+t.icon+" "+t.short+'</span><span class="tr"><i class="'+color+'" style="width:'+Math.round(p.rate*100)+'%"></i></span>'+
+      '<span class="vl">'+Math.round(p.rate*100)+'% · 错因'+p.errors+'条</span></div>'}).join("");
+  const avg=w.mocks.length?Math.round(w.mocks.reduce((a,m)=>a+TKEY.reduce((x,k)=>x+Number(m.scores[k]||0),0),0)/w.mocks.length):null;
+  const summary=w.strong&&w.weak?
+    '本周强项是 <b>'+w.strong.name+'</b>（完成率 '+Math.round(w.per[w.strong.key].rate*100)+'%，错因 '+w.per[w.strong.key].errors+' 条），'+
+    '需要加练的是 <b>'+w.weak.name+'</b>（完成率 '+Math.round(w.per[w.weak.key].rate*100)+'%，错因 '+w.per[w.weak.key].errors+' 条）。':
+    '该周尚未开始，暂无数据。';
+  return '<div class="grid">'+
+    '<div class="daybar"><button class="btn sm" onclick="WEEK_DATE=addDays(weekMonday(WEEK_DATE),-7);render()">← 上周</button>'+
+      '<input type="date" value="'+WEEK_DATE+'" onchange="WEEK_DATE=this.value;render()">'+
+      '<button class="btn sm" onclick="WEEK_DATE=addDays(weekMonday(WEEK_DATE),7);render()">下周 →</button>'+
+      '<span class="muted">'+fmtMD(ws)+' — '+fmtMD(w.we)+' · 统计 '+w.activeDays+' 个有效日</span></div>'+
+    '<div class="notice ok">📈 '+summary+'<br><span class="tiny">判定依据：完成率（权重）+ 错因条数（每条扣6），数据驱动而非随机推荐。</span></div>'+
+    '<div class="g4">'+stat("任务完成","—","详见下表")+stat("真题记录",w.papers.length,"套（本周）")+
+      stat("模考次数",w.mocks.length,"次")+stat("平均总分",avg===null?"—":avg+" 分","满分100")+'</div>'+
+    '<div class="card"><h3><span class="dot"></span>本周七题型任务完成率与错因分布</h3>'+rows+'</div>'+
+    '<div class="card"><h3><span class="dot"></span>本周错题按错因聚合</h3>'+weekHot(w)+'</div></div>';
+}
+function weekHot(w){
+  const agg={};S.errors.forEach(e=>{if(e.date>=w.ws&&e.date<=w.we)agg[e.reason]=(agg[e.reason]||0)+1});
+  const ks=Object.keys(agg).sort((a,b)=>agg[b]-agg[a]);
+  if(!ks.length)return '<div class="empty">本周暂无错因记录</div>';
+  const max=agg[ks[0]];
+  return ks.map(k=>'<div class="hot"><span class="lb">'+esc(k)+'</span><span class="tr"><i style="width:'+(agg[k]/max*100)+'%"></i></span><span class="n">'+agg[k]+'</span></div>').join("");
+}
+
+/* ============================================================
+   模块9：学习日志与状态追踪
+   ============================================================ */
+function renderJournal(){
+  const today=todayStr(),d=VIEW_DATE&&VIEW_DATE!==today?VIEW_DATE:today;
+  const j=S.journal[d]||{best:"",stuck:"",tomorrow:""};
+  const ws=weekMonday(WEEK_DATE||today);
+  let days="";for(let i=0;i<7;i++){
+    const x=addDays(ws,i),e=S.journal[x];
+    days+='<div class="rec"><div class="rhd"><span>'+fmtMD(x)+'</span>'+(e?'<span class="tag green">已记录</span>':'<span class="tag gray">未记录</span>')+'</div>'+
+      (e?'<div class="tiny mt8">✅ 最好：'+esc(e.best||"—")+'</div><div class="tiny">⚠️ 卡壳：'+esc(e.stuck||"—")+'</div><div class="tiny">📌 明日优先：'+esc(e.tomorrow||"—")+'</div>':"")+'</div>';
+  }
+  return '<div class="grid"><div class="card"><h3><span class="dot"></span>每日三问 · '+fmtMD(d)+'</h3>'+
+    '<div class="daybar"><input type="date" value="'+d+'" onchange="VIEW_DATE=this.value;render()">'+
+    '<button class="btn sm" onclick="VIEW_DATE=todayStr();render()">今天</button></div>'+
+    '<label class="tiny">今天完成得最好的一个任务</label><textarea oninput="setJournal(\''+d+'\',\'best\',this.value)">'+esc(j.best)+'</textarea>'+
+    '<label class="tiny mt8">今天最卡壳的一个点</label><textarea oninput="setJournal(\''+d+'\',\'stuck\',this.value)">'+esc(j.stuck)+'</textarea>'+
+    '<label class="tiny mt8">明天的优先事项（会自动显示在次日计划卡片顶部）</label><textarea oninput="setJournal(\''+d+'\',\'tomorrow\',this.value)">'+esc(j.tomorrow)+'</textarea>'+
+    '<div class="notice ok mt12">日志永久保存在本地；前一天写下的「明天的优先事项」会在第二天计划卡片顶部显示提醒。</div></div>'+
+    '<div class="card"><h3><span class="dot"></span>本周日志聚合</h3>'+days+'</div></div>';
+}
+function setJournal(d,f,v){S.journal[d]=S.journal[d]||{best:"",stuck:"",tomorrow:""};S.journal[d][f]=v;save()}
+
+/* ============================================================
+   模块10：数据管理与备份
+   ============================================================ */
+function renderSettings(){
+  const bytes=new Blob([JSON.stringify(S)]).size;
+  return '<div class="grid">'+stageConfigHTML()+
+    '<div class="card"><h3><span class="dot"></span>数据管理与备份</h3>'+
+    '<div class="notice">导出完整 JSON（含计划完成记录、真题精刷状态、模考成绩、错因库、日志、阶段配置），再导入即可完整恢复。</div>'+
+    '<div class="formRow"><button class="btn pri" onclick="exportData()">⬇ 导出 JSON 备份</button>'+
+    '<button class="btn" onclick="document.getElementById(\'importFile\').click()">⬆ 导入 JSON 备份</button>'+
+    '<input type="file" id="importFile" accept="application/json,.json" style="display:none" onchange="importData(event)">'+
+    '<button class="btn" onclick="resetData()">♻ 清空全部数据</button></div>'+
+    '<div class="formRow mt12"><span class="tag blue">localStorage 占用：'+(bytes/1024).toFixed(2)+' KB</span>'+
+    '<span class="tag gray">键名：'+KEY+'</span><span class="tag gray">计划天数：'+Object.keys(S.plan).length+'</span>'+
+    '<span class="tag gray">模考：'+S.mocks.length+' 次</span><span class="tag gray">错题：'+S.errors.length+' 条</span></div></div>'+
+    '<div class="card"><h3><span class="dot"></span>考试信息锚点</h3><div class="muted">'+
+    '考试日期：'+TARGET_DATE+' · 满分构成：听写10 + 听力10 + 词汇语法20（同义替换10 + 完形填空10）+ 法译汉12.5 + 汉译法12.5 + 阅读20 + 写作15 = <b>100 分</b>。<br>'+
+    '全真模考时间：8:30–11:30（3小时）。</div></div></div>';
+}
+function exportData(){
+  const payload={app:"tfs8-execution-workbench",version:DATA_VERSION,exportedAt:new Date().toISOString(),data:S};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="专八备考工作台备份_"+todayStr()+".json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);toast("备份已导出");
+}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const x=JSON.parse(rd.result),d=x&&x.data?x.data:x;
+      if(!d||typeof d!=="object")throw new Error("格式错误");
+      if(!confirm("导入将覆盖当前全部数据，确认继续？"))return;
+      S=Object.assign(JSON.parse(JSON.stringify(DEFAULT)),d);
+      ensureStart();save();VIEW_DATE=todayStr();WEEK_DATE=weekMonday(todayStr());render();toast("导入成功，数据已完整恢复");
+    }catch(err){toast("导入失败：JSON 格式不正确")}
+    e.target.value="";
+  };
+  rd.readAsText(f);
+}
+function resetData(){
+  if(!confirm("将清空全部本地数据且不可恢复，确认继续？"))return;
+  S=JSON.parse(JSON.stringify(DEFAULT));ensureStart();save();VIEW_DATE=todayStr();render();toast("数据已清空");
+}
+
+/* ============================================================
+   启动
+   ============================================================ */
+if(typeof document!=="undefined"){
+  ensureStart();
+  content=document.getElementById("content");
+  VIEW_DATE=todayStr();WEEK_DATE=weekMonday(todayStr());
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+  document.getElementById("menuBtn").onclick=()=>{document.getElementById("sidebar").classList.add("open");document.getElementById("mask").classList.add("show")};
+  document.getElementById("mask").onclick=()=>{document.getElementById("sidebar").classList.remove("open");document.getElementById("mask").classList.remove("show")};
+  document.getElementById("modalWrap").onclick=(e)=>{if(e.target.id==="modalWrap")closeModal()};
+  TYPES.forEach(t=>{const el=document.getElementById("mk_"+t.key);if(el)el.oninput=()=>{
+    let sum=0;TYPES.forEach(x=>{const y=document.getElementById("mk_"+x.key);sum+=y&&y.value?Number(y.value):0});
+    const td=document.getElementById("mkTotal");if(td)td.textContent=sum;
+  }});
+  go("dash");
+  initVoices();
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={TARGET_DATE,TYPES,STAGE_DEF,stageInfo,stageDates,allocate,taskFor,generatePlan,adviceFor,diagnose,TKEY,
+    isFrenchVoice,getFrenchVoices,resolveFrenchVoice,pickFrenchVoice,speakFrench,speakFrenchSeq,speakFrenchWithPause,
+    warmupFrench,recheckFrenchVoices,stopFrench,showNoFrenchVoiceModal,
+    startDictation,voiceCheckHTML,dictationPlayerHTML,FR_TEST_SENTENCE,DICTATION_AUDIO_SENTENCES,
+    FR_INSTALL_ALL,FR_NOVOICE_MSG,
+    setFR:(v)=>{FR_VOICES=v},setURI:(u)=>{FR_DEFAULT_URI=u},setToken:(t)=>{SP_TOKEN=t},getToken:()=>SP_TOKEN};
+}
+</script>
+</body>
+</html>
